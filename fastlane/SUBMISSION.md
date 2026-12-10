@@ -1,34 +1,28 @@
 # Submitting Carina Glide
 
-Everything is automated except two things Apple only allows on the web.
+Status (Dec 10, 2026, 3:25 AM PT): the app record, listing in 10 languages, screenshots
+(iPhone 6.9" and 6.3", iPad 13", iPhone Duo outer display), pricing (free, all territories),
+age rating (4+), content rights, review notes and build 12 (1.0.11) are all in App Store Connect,
+and build 12 is in TestFlight for the "Carina Glide Testers" internal group.
 
-## 1. Create the app record (App Store Connect › Apps › + › New App)
+## What's left (web only; Apple has no API for these)
 
-| Field | Value |
-|---|---|
-| Platforms | iOS |
-| Name | Carina Glide |
-| Primary language | English (U.S.) |
-| Bundle ID | Carina Glide - com.jirofeingold.carinaglide (already registered) |
-| SKU | com.jirofeingold.carinaglide |
-| User access | Full access |
+In App Store Connect › Apps › Carina Glide:
 
-## 2. App Privacy (the new app › App Privacy)
+1. **App Privacy** › Get Started › "No, we do not collect data from this app" › Save › **Publish**.
+2. **App Information** › complete the two compliance questionnaires Apple shows there
+   (one about security, one declaring AI-generated content). Carina Glide has no accounts, no
+   network features and no generative AI: it shows a NASA photograph.
 
-Get Started › "No, we do not collect data from this app" › Save › Publish.
-The privacy policy URL is filled in by the listing upload:
-https://jiroikedafeingold.github.io/carina-glide/privacy.html
-
-## 3. Ship it
+## Then submit
 
 ```sh
-Scripts/ship.sh
+source ~/Projects/AppStoreConnect/credentials.env
+python3 -I Scripts/app_store_setup.py submit
 ```
 
-That sets the price (free), availability (all territories), content rights, the 4+ age rating
-answers, and a TestFlight internal group with you in it; archives and uploads build to TestFlight;
-uploads the listing, review notes and screenshots; then submits the version for review with
-automatic release after approval.
+The open review submission is reused; the script prints any remaining blocker by name.
 
-Listing text lives in `fastlane/metadata/`, screenshots in `fastlane/screenshots/en-US/`
-(iPhone 6.9" 1320x2868 and iPad 13" 2752x2064).
+## Releasing a new build later
+
+`Scripts/ship.sh` runs everything: configure, TestFlight build, listing, Duo screenshots, submit.
