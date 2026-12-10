@@ -1,0 +1,60 @@
+default_platform(:ios)
+
+platform :ios do
+  def asc_api_key
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: ENV.fetch("ASC_KEY_PATH"),
+      in_house: false
+    )
+  end
+
+  desc "Archive, sign (cloud signing via the API key) and upload a build to TestFlight"
+  lane :beta do
+    api_key = asc_api_key
+    xcargs = [
+      "-allowProvisioningUpdates",
+      "-authenticationKeyPath '#{ENV.fetch('ASC_KEY_PATH')}'",
+      "-authenticationKeyID #{ENV.fetch('ASC_KEY_ID')}",
+      "-authenticationKeyIssuerID #{ENV.fetch('ASC_ISSUER_ID')}"
+    ].join(" ")
+    build_app(
+      project: "Carina Explorer.xcodeproj",
+      scheme: "Carina Explorer",
+      export_method: "app-store",
+      output_directory: "build",
+      output_name: "CarinaGlide.ipa",
+      xcargs: xcargs,
+      export_xcargs: xcargs
+    )
+    upload_to_testflight(
+      api_key: api_key,
+      ipa: "build/CarinaGlide.ipa",
+      skip_waiting_for_build_processing: false,
+      distribute_external: false,
+      changelog: "Fly through NASA's Roman Space Telescope image of the Carina Nebula. Try tilting to dive and glide, resting a finger to open Settings, and the In Hand and Tabletop modes."
+    )
+  end
+
+  desc "Upload the full App Store listing and screenshots (no binary, no submission)"
+  lane :metadata do |options|
+    deliver(
+      api_key: asc_api_key,
+      app_version: options[:version],
+      skip_binary_upload: true,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      run_precheck_before_submit: false,
+      force: true,
+      app_review_information: {
+        first_name: "Jiro",
+        last_name: "Feingold",
+        phone_number: "5038419579",
+        email_address: "jiro@feingold5.com",
+        demo_required: false,
+        notes: File.read(File.join(__dir__, "review_notes.txt"))
+      }
+    )
+  end
+end

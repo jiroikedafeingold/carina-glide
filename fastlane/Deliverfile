@@ -1,0 +1,10 @@
+# First release of Carina Glide: the full listing is uploaded (name, subtitle, description,
+# keywords, promo text, URLs, categories, copyright) plus screenshots. For later updates, trim
+# metadata/en-US/ back to release_notes.txt so the listing is not overwritten (see README in
+# ~/Projects/AppStoreConnect).
+app_identifier("com.jirofeingold.carinaglide")
+skip_binary_upload(true)
+overwrite_screenshots(true)
+submit_for_review(false)      # submission happens in Scripts/app_store_setup.py once everything is set
+force(true)
+run_precheck_before_submit(false)
