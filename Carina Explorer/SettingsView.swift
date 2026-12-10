@@ -21,15 +21,6 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    WhyItMattersNote()
-                    NavigationLink {
-                        ImageCreditsView()
-                    } label: {
-                        CreditsRow()
-                    }
-                }
-
-                Section {
                     Button("Bookmark This View", systemImage: "bookmark") {
                         guard var view = controller.currentView() else { return }
                         view.name = String(localized: "Bookmark \(bookmarks.bookmarks.count + 1)",
@@ -156,6 +147,15 @@ struct SettingsView: View {
                     }
                 } footer: {
                     Text("Carina Glide \(appVersion). An independent app, not affiliated with or endorsed by NASA.")
+                }
+
+                Section {
+                    WhyItMattersNote()
+                    NavigationLink {
+                        ImageCreditsView()
+                    } label: {
+                        CreditsRow()
+                    }
                 }
             }
             .navigationTitle("Carina Glide")
