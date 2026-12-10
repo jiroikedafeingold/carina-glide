@@ -15,6 +15,10 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
+                    WhyItMattersNote()
+                }
+
+                Section {
                     NavigationLink {
                         ImageCreditsView()
                     } label: {
@@ -108,6 +112,28 @@ struct SettingsView: View {
 
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+}
+
+/// A short note on the value of space exploration and science. Figures are from NASA's
+/// FY2025 economic impact report (released December 2026) and NASA's Technology Transfer page.
+private struct WhyItMattersNote: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("NASA costs less than half of one percent of the federal budget, yet in fiscal 2025 its work generated $73.7 billion in U.S. economic output. Since 1976 it has documented more than 2,400 spinoff technologies, from phone camera sensors to infrared ear thermometers. Exploration and science are among the best bargains we have: they show us where we come from and make life better here at home.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+            HStack(spacing: 14) {
+                if let report = URL(string: "https://www.nasa.gov/fy-2025-economic-impact-report") {
+                    Link("Economic report", destination: report)
+                }
+                if let spinoffs = URL(string: "https://www.nasa.gov/space-technology-mission-directorate/technology-transfer-spinoffs/") {
+                    Link("Spinoffs", destination: spinoffs)
+                }
+            }
+            .font(.footnote)
+        }
+        .padding(.vertical, 4)
     }
 }
 
