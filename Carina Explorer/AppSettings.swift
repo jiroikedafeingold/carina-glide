@@ -61,6 +61,8 @@ final class AppSettings {
         case .right: .right
         }
     }
+    /// The `RomanImage` being explored. Not reset by Restore Defaults.
+    var selectedImageID: String { didSet { save(selectedImageID, Key.selectedImageID) } }
     /// Whether the user has opened settings at least once; hides the first-run hint.
     var hasOpenedSettings: Bool { didSet { save(hasOpenedSettings, Key.hasOpenedSettings) } }
 
@@ -87,9 +89,10 @@ final class AppSettings {
         nearEdgeChoice = defaults.string(forKey: Key.nearEdgeChoice).flatMap(NearEdgeChoice.init(rawValue:))
             ?? Default.nearEdgeChoice
         hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
+        selectedImageID = defaults.string(forKey: Key.selectedImageID) ?? RomanImage.carina.id
     }
 
-    /// Restores every preference except the first-run flag.
+    /// Restores every preference except the first-run flag and the chosen image.
     func restoreDefaults() {
         tiltEnabled = Default.tiltEnabled
         tiltMode = Default.tiltMode
@@ -141,5 +144,6 @@ final class AppSettings {
         static let momentumEnabled = "momentumEnabled"
         static let nearEdgeChoice = "nearEdgeChoice"
         static let hasOpenedSettings = "hasOpenedSettings"
+        static let selectedImageID = "selectedImageID"
     }
 }

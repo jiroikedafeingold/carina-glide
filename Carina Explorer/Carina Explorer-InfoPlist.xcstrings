@@ -1,138 +1,138 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "CFBundleDisplayName": {
-      "comment": "Bundle display name",
-      "extractionState": "extracted_with_value",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Carina Glide"
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Carina Glide"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         }
       }
     },
-    "CFBundleName": {
-      "comment": "Bundle name",
-      "extractionState": "extracted_with_value",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "new",
-            "value": "Carina Explorer"
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "stale",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Carina Explorer"
           }
         },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carina Glide"
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide"
           }
         }
       }
     }
   },
-  "version": "1.3"
+  "version" : "1.3"
 }

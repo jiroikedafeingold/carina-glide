@@ -64,20 +64,12 @@ final class UnchartedLabels {
     // MARK: - Setup
 
     /// `contentLayer` is in image pixels; `overlayLayer` is in view points above the content.
-    func install(contentLayer: CALayer, overlayLayer: CALayer, displayScale: CGFloat) {
-        overviewOrnaments.addSublayer(overviewInk)
-        contentLayer.addSublayer(overviewOrnaments)
-        addText(String(localized: "Here be\ndragons", comment: "Old-map inscription, two lines, drawn in uncharted areas"),
-                center: cornerTextCenter, angle: -0.12, to: overviewInk,
-                size: fontSize, scale: backingScale)
-        addText(String(localized: "Here be dragons", comment: "Old-map inscription drawn in uncharted areas"),
-                center: stripTextCenter, angle: .pi / 2, to: overviewInk,
-                size: fontSize, scale: backingScale)
-        addStroke(serpentPath(origin: serpentOrigin), width: lineWidth, to: overviewInk)
-        for offset in [-2_650.0, 2_650.0] {
-            addStroke(wavePath(from: CGPoint(x: stripTextCenter.x - 360, y: stripTextCenter.y + offset),
-                               width: 720, amplitude: 55, waves: 3),
-                      width: lineWidth, to: overviewInk)
+    /// The zoomed-out ornaments are hand-placed in the Carina mosaic's margins, so they are drawn
+    /// only when `isCarina`; the zoomed-in inscription finds blank space in any image.
+    func install(contentLayer: CALayer, overlayLayer: CALayer, displayScale: CGFloat,
+                 overviewURL: URL, imageSize: CGSize, isCarina: Bool) {
+        if isCarina {
+            installOverviewOrnaments(in: contentLayer)
         }
 
         buildDeepLabel(displayScale: displayScale)
@@ -99,11 +91,27 @@ final class UnchartedLabels {
         }
 
         // The overview of the whole mosaic doubles as a map of where it is blank.
-        let overviewURL = TilePyramid.shared.overviewURL
-        let imageSize = TilePyramid.shared.imageSize
         Task.detached(priority: .utility) {
             let mask = BlankMask(overviewURL: overviewURL, imageSize: imageSize)
             await MainActor.run { self.blankMask = mask }
+        }
+    }
+
+    /// Adds the "Here be dragons" text, serpent and waves at fixed spots in Carina's margins.
+    private func installOverviewOrnaments(in contentLayer: CALayer) {
+        overviewOrnaments.addSublayer(overviewInk)
+        contentLayer.addSublayer(overviewOrnaments)
+        addText(String(localized: "Here be\ndragons", comment: "Old-map inscription, two lines, drawn in uncharted areas"),
+                center: cornerTextCenter, angle: -0.12, to: overviewInk,
+                size: fontSize, scale: backingScale)
+        addText(String(localized: "Here be dragons", comment: "Old-map inscription drawn in uncharted areas"),
+                center: stripTextCenter, angle: .pi / 2, to: overviewInk,
+                size: fontSize, scale: backingScale)
+        addStroke(serpentPath(origin: serpentOrigin), width: lineWidth, to: overviewInk)
+        for offset in [-2_650.0, 2_650.0] {
+            addStroke(wavePath(from: CGPoint(x: stripTextCenter.x - 360, y: stripTextCenter.y + offset),
+                               width: 720, amplitude: 55, waves: 3),
+                      width: lineWidth, to: overviewInk)
         }
     }
 

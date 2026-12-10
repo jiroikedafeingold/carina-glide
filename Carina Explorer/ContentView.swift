@@ -6,6 +6,7 @@ import UIKit
 
 struct ContentView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(ImageLibrary.self) private var library
     /// Where the settings button blooms, in full-screen coordinates; nil when hidden.
     @State private var settingsButtonAnchor: CGPoint?
     @State private var showSettings = false
@@ -13,10 +14,14 @@ struct ContentView: View {
     @State private var resetRequest = 0
     @State private var controller = ExplorerController()
     @State private var showStrollNotice = false
+    /// A shared link to an image that isn't downloaded yet.
+    @State private var linkToDownload: SavedView?
 
     var body: some View {
         #if os(iOS)
+        let image = library.shownImage(selectedID: settings.selectedImageID)
         CarinaExplorerView(
+            pyramid: library.pyramid(for: image) ?? builtInPyramid,
             settings: settings,
             controller: controller,
             resetRequest: resetRequest,
@@ -32,9 +37,11 @@ struct ContentView: View {
                 }
             }
         )
+        // A different image gets a fresh explorer.
+        .id(image.id)
         .ignoresSafeArea()
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Carina Nebula Complex, imaged by NASA's Roman Space Telescope")
+        .accessibilityLabel(Text("\(Text(image.name)), imaged by NASA's Roman Space Telescope"))
         .accessibilityAddTraits(.isImage)
         .accessibilityAction(named: "Settings") { openSettings() }
         .accessibilityAction(named: "Reset view") { resetRequest += 1 }
@@ -103,9 +110,25 @@ struct ContentView: View {
             // Shared links (and universal links) open straight to the saved view.
             if let view = SavedView(url: url) {
                 showSettings = false
-                controller.stroll = nil
-                controller.flyTo(view)
+                if library.status(of: view.image) == .available {
+                    visit(view)
+                } else {
+                    controller.stroll = nil
+                    linkToDownload = view
+                }
             }
+        }
+        .alert(linkToDownload.map { Text("\(Text($0.image.name)) Isn't Downloaded") } ?? Text(verbatim: ""),
+               isPresented: Binding(get: { linkToDownload != nil }, set: { if !$0 { linkToDownload = nil } }),
+               presenting: linkToDownload) { view in
+            Button("Download") {
+                Task {
+                    if await library.download(view.image) { visit(view) }
+                }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { view in
+            Text("This shared view is in \(Text(view.image.name)). Download it (\(view.image.downloadBytes.formatted(.byteCount(style: .file)))) to go there. You can also download it later in Settings.")
         }
         .onChange(of: settings.keepScreenAwake, initial: true) { _, awake in
             UIApplication.shared.isIdleTimerDisabled = awake
@@ -135,6 +158,18 @@ struct ContentView: View {
         .accessibilityLabel("Settings")
     }
     #endif
+
+    /// Carina from the app bundle, which is always there.
+    private var builtInPyramid: TilePyramid {
+        TilePyramid(imageID: RomanImage.carina.id,
+                    imageSize: CGSize(width: RomanImage.carina.width, height: RomanImage.carina.height),
+                    directory: TilePyramid.builtInDirectory)
+    }
+
+    /// Flies to a saved view, switching images first if it is in another one.
+    private func visit(_ view: SavedView) {
+        controller.visit(view) { settings.selectedImageID = $0.id }
+    }
 
     private func openSettings() {
         showHint = false
@@ -187,6 +222,7 @@ struct ContentView: View {
     ContentView()
         .environment(AppSettings())
         .environment(BookmarkStore())
+        .environment(ImageLibrary())
 }
 
 #Playground {

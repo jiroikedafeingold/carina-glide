@@ -20,12 +20,28 @@
     ],
   },
   "files": [
+    { "path": "Carina-Explorer-Info.plist" },
     { "kind": "folder", "path": "Carina Explorer", "target-membership": [ "Carina Explorer" ] },
     {
+      "kind": "folder",
+      "path": "ImageDownloader",
+      "target-membership": [
+        "ImageDownloader",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "ImageDownloader",
+          "exclusions": [
+            "Info.plist",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/Carina Explorer.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/ImageDownloader.appex", "id": "13C7C83B30CB4045009F664E", "type": "wrapper.extensionkit-extension", "index": false, "target-membership": [ { "build-phase": "Carina Explorer/copy/Embed ExtensionKit Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     },
   ],
@@ -35,10 +51,19 @@
       "id": "000000000000000100000000",
       "product": "Products/Carina Explorer.app",
       "product-type": "application",
+      "dependencies": [
+        "ImageDownloader",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed ExtensionKit Extensions",
+          "bundle-base-path": "build-products-directory",
+          "relative-path": "$(EXTENSIONS_FOLDER_PATH)",
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
@@ -50,6 +75,7 @@
         "ENABLE_PREVIEWS": "YES",
         "ENABLE_USER_SELECTED_FILES": "readonly",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Carina-Explorer-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Carina Glide",
         "INFOPLIST_KEY_ITSAppUsesNonExemptEncryption": "NO",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]": "YES",
@@ -77,6 +103,43 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2,7",
+      },
+    }, {
+      "name": "ImageDownloader",
+      "id": "13C7C83A30CB4045009F664E",
+      "product": "Products/ImageDownloader.appex",
+      "product-type": "extensionkit-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "build-settings": {
+        "CODE_SIGN_ENTITLEMENTS": "ImageDownloader/ImageDownloader.entitlements",
+        "CODE_SIGN_STYLE": "Automatic",
+        "CURRENT_PROJECT_VERSION": "21",
+        "DEVELOPMENT_TEAM": "TJ8LYQ4D36",
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "ImageDownloader/Info.plist",
+        "INFOPLIST_KEY_CFBundleDisplayName": "Carina Glide Images",
+        "INFOPLIST_KEY_NSHumanReadableCopyright": "",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "MARKETING_VERSION": "1.0.18",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.jirofeingold.carinaglide.ImageDownloader",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SDKROOT": "iphoneos",
+        "SKIP_INSTALL": "YES",
+        "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
+        "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
+        "SWIFT_EMIT_LOC_STRINGS": "YES",
+        "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
+        "SWIFT_VERSION": "5.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
+        "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
   ],
@@ -151,5 +214,5 @@
     "XROS_DEPLOYMENT_TARGET": "27.2",
   },
   "last-upgrade": "27.0",
-  "last-swift-update": "27.0",
+  "last-swift-update": "27.2",
 }

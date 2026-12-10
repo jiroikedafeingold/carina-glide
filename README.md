@@ -46,3 +46,31 @@ python3 -I Scripts/make_tiles.py "Source Image/carina_nebula_45680x28406.jpg" "C
 This writes 6,737 JPEG files (about 604 MB, quality 92 with full 4:4:4 color): a 6-level pyramid of 512-pixel tiles plus
 `carina_overview.jpg`. If you change the tile size or level count in the script, update the
 matching constants in `Carina Explorer/TilePyramid.swift`.
+
+## Downloadable images (asset packs)
+
+Besides the built-in Carina image, the app offers three more of Roman's first images: the Large
+Magellanic Cloud, Fornax A and Abell 3128. Each is an Apple-hosted, on-demand asset pack that
+people download from Settings > Image. The `ImageDownloader` extension lets the system manage
+those downloads, and the app and extension share the app group
+`group.com.jirofeingold.carinaglide`. The images and their credits are listed in
+`Carina Explorer/RomanImage.swift`.
+
+To build the packs, which needs about 7 GB of free space:
+
+```sh
+Scripts/make_asset_packs.sh            # default output: /Volumes/Sandisk/Builds/CarinaGlide/AssetPacks
+```
+
+The script downloads NASA's full-resolution JPEGs, tiles them with `make_tiles.py`, and writes
+`lmc.aar`, `fornax.aar` and `abell.aar`. Upload these to App Store Connect (the app's Asset Packs
+page) before releasing a build that offers them. Pack IDs must match the image IDs in
+`RomanImage.swift`.
+
+In the simulator, Debug builds also look for tiles in the app's `Documents/Images/<id>/` folder.
+That lets you try an image without a download server:
+
+```sh
+C=$(xcrun simctl get_app_container booted com.jirofeingold.carinaglide data)
+mkdir -p "$C/Documents/Images" && cp -R /Volumes/Sandisk/Builds/CarinaGlide/AssetPacks/Images/fornax "$C/Documents/Images/"
+```

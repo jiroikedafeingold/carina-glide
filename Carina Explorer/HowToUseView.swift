@@ -6,7 +6,10 @@ struct HowToUseView: View {
     var body: some View {
         List {
             Section {
-                Text("Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex. The original is 45,680 × 28,406 pixels, about 1.3 billion pixels in a 1.3 GB file, and every one of those pixels is built into the app, so nothing needs to download. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.")
+                Text("Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex. The original is 45,680 × 28,406 pixels, about 1.3 billion pixels in a 1.3 GB file, and every one of those pixels is built into the app. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.")
+                    .foregroundStyle(.secondary)
+                    .padding(.vertical, 4)
+                Text("Three more of Roman's first images, the Large Magellanic Cloud, the merging galaxy Fornax A, and the galaxy cluster Abell 3128, are a download away. Choose one under Image in Settings.")
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 4)
             }
@@ -15,7 +18,7 @@ struct HowToUseView: View {
                 InstructionRow(icon: "iphone.gen3.radiowaves.left.and.right", title: "Tilt forward to dive",
                                detail: "Lean the top of your device away from you to zoom in. Lean it back toward you to climb out.")
                 InstructionRow(icon: "arrow.left.and.right", title: "Tilt sideways to glide",
-                               detail: "Bank left or right to drift across the Carina Nebula Complex. Bank while diving to swoop into whatever is ahead.")
+                               detail: "Bank left or right to drift across the image. Bank while diving to swoop into whatever is ahead.")
                 InstructionRow(icon: "hand.point.up.left", title: "Rest a finger to aim",
                                detail: "Keep a finger on a spot while you tilt forward and the dive heads straight for it.")
                 InstructionRow(icon: "hand.tap.fill", title: "Two-finger tap to re-level",
@@ -58,7 +61,7 @@ struct HowToUseView: View {
                 InstructionRow(icon: "table.furniture", title: "Lying on a table?",
                                detail: "Switch Holding Style to Tabletop, then lift the far edge to dive and the near edge to climb.")
                 InstructionRow(icon: "arrow.counterclockwise", title: "Lost?",
-                               detail: "Settings > Reset View glides back to the whole Carina Nebula Complex, upright.")
+                               detail: "Settings > Reset View glides back to the whole image, upright.")
             }
         }
         .navigationTitle("How to Use")

@@ -13,7 +13,8 @@ import UIKit
 /// The transform state maps a point in image pixels to the view as
 /// `rotate(scale(point)) + translation`, with the content layer anchored at its top-left corner.
 final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
-    private let imageSize = TilePyramid.shared.imageSize
+    private let pyramid: TilePyramid
+    private let imageSize: CGSize
     private let contentView = UIView()
     private let indicator = TiltIndicatorView()
     private let feedback = LimitFeedback()
@@ -118,8 +119,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let endRotation: CGFloat
     }
 
-    override init(frame: CGRect) {
-        super.init(frame: frame)
+    init(pyramid: TilePyramid) {
+        self.pyramid = pyramid
+        imageSize = pyramid.imageSize
+        super.init(frame: .zero)
         backgroundColor = .black
         isMultipleTouchEnabled = true
         setUpContent()
@@ -142,13 +145,15 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         // Low-resolution copy of the whole image shown underneath while tiles load.
         let overview = CALayer()
         overview.frame = CGRect(origin: .zero, size: imageSize)
-        overview.contents = UIImage(contentsOfFile: TilePyramid.shared.overviewURL.path)?.cgImage
+        overview.contents = UIImage(contentsOfFile: pyramid.overviewURL.path)?.cgImage
         overview.contentsGravity = .resize
         contentView.layer.addSublayer(overview)
 
-        contentView.addSubview(TiledImageView())
+        contentView.addSubview(TiledImageView(pyramid: pyramid))
         unchartedLabels.install(contentLayer: contentView.layer, overlayLayer: layer,
-                                displayScale: traitCollection.displayScale)
+                                displayScale: traitCollection.displayScale,
+                                overviewURL: pyramid.overviewURL, imageSize: imageSize,
+                                isCarina: pyramid.imageID == RomanImage.carina.id)
         feedback.install(in: layer)
         nearEdgeHighlight.install(in: layer)
         addSubview(indicator)
@@ -365,7 +370,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         guard lastLaidOutSize != .zero else { return nil }
         let center = imagePoint(at: viewCenter)
         let upright = atan2(sin(rotation), cos(rotation))
-        return SavedView(name: "",
+        return SavedView(name: "", imageID: pyramid.imageID,
                          x: min(max(Double(center.x / imageSize.width), 0), 1),
                          y: min(max(Double(center.y / imageSize.height), 0), 1),
                          zoom: max(0, Double(log2(scale / minScale))),
@@ -421,10 +426,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
                           CGPoint(x: center.x - halfWidth, y: center.y + halfHeight),
                           CGPoint(x: center.x + halfWidth, y: center.y + halfHeight)]
             if probes.allSatisfy({ !unchartedLabels.isBlank($0) }) {
-                return SavedView(name: "", x: x, y: y, zoom: zoom, rotation: 0)
+                return SavedView(name: "", imageID: pyramid.imageID, x: x, y: y, zoom: zoom, rotation: 0)
             }
         }
-        return SavedView(name: "", x: 0.5, y: 0.5, zoom: 1.5, rotation: 0)
+        return SavedView(name: "", imageID: pyramid.imageID, x: 0.5, y: 0.5, zoom: 1.5, rotation: 0)
     }
 
     /// Glides back to the launch view: whole image height on screen, centered, unrotated.

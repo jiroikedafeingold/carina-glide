@@ -6,8 +6,12 @@ import UIKit
 final class TiledImageView: UIView {
     override class var layerClass: AnyClass { PyramidTileLayer.self }
 
-    init() {
-        super.init(frame: CGRect(origin: .zero, size: TilePyramid.shared.imageSize))
+    private let pyramid: TilePyramid
+
+    init(pyramid: TilePyramid) {
+        self.pyramid = pyramid
+        super.init(frame: CGRect(origin: .zero, size: pyramid.imageSize))
+        (layer as? PyramidTileLayer)?.pyramid = pyramid
         // Tiles that have not been drawn yet stay transparent so the overview shows through.
         isOpaque = false
         backgroundColor = .clear
@@ -34,7 +38,7 @@ final class TiledImageView: UIView {
         // CATiledLayer renders levels at displayScale / 2^n screen pixels per image pixel
         // (3, 1.5, 0.75, ... on a 3x display). Sizing the layer tile to 512 * 3 / 4 = 384 pixels
         // makes each tile request cover exactly one 512-pixel pyramid tile at those levels.
-        let edge = CGFloat(TilePyramid.shared.tileSize) * displayScale / pow(2, ceil(log2(displayScale)))
+        let edge = CGFloat(pyramid.tileSize) * displayScale / pow(2, ceil(log2(displayScale)))
         tiledLayer.tileSize = CGSize(width: edge, height: edge)
         tiledLayer.setNeedsDisplay()
     }
@@ -45,6 +49,9 @@ final class TiledImageView: UIView {
 nonisolated final class PyramidTileLayer: CATiledLayer {
     override class func fadeDuration() -> CFTimeInterval { 0.1 }
 
+    /// Set once, before the first draw.
+    var pyramid: TilePyramid?
+
     override init() {
         super.init()
         levelsOfDetail = 8
@@ -53,6 +60,7 @@ nonisolated final class PyramidTileLayer: CATiledLayer {
 
     override init(layer: Any) {
         super.init(layer: layer)
+        pyramid = (layer as? PyramidTileLayer)?.pyramid
     }
 
     required init?(coder: NSCoder) {
@@ -60,7 +68,7 @@ nonisolated final class PyramidTileLayer: CATiledLayer {
     }
 
     override func draw(in ctx: CGContext) {
-        let pyramid = TilePyramid.shared
+        guard let pyramid else { return }
         let screenPixelsPerImagePixel = abs(ctx.ctm.a)
         let level = pyramid.level(forScale: screenPixelsPerImagePixel)
         let factor = CGFloat(1 << level)

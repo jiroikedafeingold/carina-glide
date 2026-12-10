@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
     @Environment(BookmarkStore.self) private var bookmarks
+    @Environment(ImageLibrary.self) private var library
     /// Reads and moves the view behind the sheet, and runs strolls.
     let controller: ExplorerController
     /// Asks the explorer to glide back to the launch view.
@@ -18,8 +19,38 @@ struct SettingsView: View {
 
     var body: some View {
         @Bindable var settings = settings
+        let image = library.shownImage(selectedID: settings.selectedImageID)
         NavigationStack {
             Form {
+                Section {
+                    ForEach(RomanImage.all) { candidate in
+                        let status = library.status(of: candidate)
+                        ImageRow(image: candidate, isShown: candidate == image, status: status) {
+                            show(candidate)
+                        } download: {
+                            Task {
+                                if await library.download(candidate) { show(candidate) }
+                            }
+                        } cancel: {
+                            library.cancelDownload(of: candidate)
+                        }
+                        .swipeActions {
+                            if !candidate.isBuiltIn, status == .available {
+                                Button("Remove", systemImage: "trash", role: .destructive) { remove(candidate) }
+                            }
+                        }
+                        .contextMenu {
+                            if !candidate.isBuiltIn, status == .available {
+                                Button("Remove Download", systemImage: "trash", role: .destructive) { remove(candidate) }
+                            }
+                        }
+                    }
+                } header: {
+                    Text("Image")
+                } footer: {
+                    Text("The Carina Nebula Complex is built in. The other images download from Apple when you choose them. Swipe a downloaded image to remove it and free up space.")
+                }
+
                 Section {
                     Button("Bookmark This View", systemImage: "bookmark") {
                         guard var view = controller.currentView() else { return }
@@ -27,18 +58,21 @@ struct SettingsView: View {
                                            comment: "Default name for a new bookmark; the number counts them")
                         bookmarks.add(view)
                     }
-                    if let link = controller.currentView()?.shareURL {
+                    // Right after switching images the new explorer isn't laid out yet; it
+                    // starts on the whole image, so share that.
+                    if let link = (controller.currentView()
+                                   ?? SavedView(name: "", imageID: image.id, x: 0.5, y: 0.5, zoom: 0, rotation: 0)).shareURL {
                         ShareLink(item: link, subject: Text("Carina Glide"),
-                                  message: Text("A spot in the Carina Nebula Complex")) {
+                                  message: Text("A spot in \(Text(image.name))")) {
                             Label("Share This View", systemImage: "square.and.arrow.up")
                         }
                     }
                     ForEach(bookmarks.bookmarks) { bookmark in
-                        BookmarkRow(bookmark: bookmark) {
-                            controller.stroll = nil
-                            controller.flyTo(bookmark)
+                        BookmarkRow(bookmark: bookmark, showsImageName: bookmark.image != image) {
+                            controller.visit(bookmark) { settings.selectedImageID = $0.id }
                             dismiss()
                         }
+                        .disabled(library.status(of: bookmark.image) != .available)
                         .contextMenu {
                             Button("Rename", systemImage: "pencil") {
                                 newName = bookmark.name
@@ -67,11 +101,11 @@ struct SettingsView: View {
                         Text("My Bookmarks").tag(StrollRoute.bookmarks)
                     }
                     Button("Start Stroll", systemImage: "figure.walk") {
-                        controller.strollStops = bookmarks.bookmarks
+                        controller.strollStops = bookmarks.bookmarks.filter { $0.image == image }
                         controller.stroll = strollRoute
                         dismiss()
                     }
-                    .disabled(strollRoute == .bookmarks && bookmarks.bookmarks.isEmpty)
+                    .disabled(strollRoute == .bookmarks && !bookmarks.bookmarks.contains { $0.image == image })
                 } header: {
                     Text("Stroll")
                 } footer: {
@@ -88,7 +122,7 @@ struct SettingsView: View {
                 } header: {
                     Text("View")
                 } footer: {
-                    Text("Reset View glides back to the whole Carina Nebula Complex, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
+                    Text("Reset View glides back to the whole image, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
                 }
 
                 Section {
@@ -152,9 +186,9 @@ struct SettingsView: View {
                 Section {
                     WhyItMattersNote()
                     NavigationLink {
-                        ImageCreditsView()
+                        ImageCreditsView(image: image)
                     } label: {
-                        CreditsRow()
+                        CreditsRow(image: image)
                     }
                 }
             }
@@ -182,6 +216,20 @@ struct SettingsView: View {
         .presentationBackgroundInteraction(.enabled(upThrough: .medium))
     }
 
+    /// Switches the explorer to a downloaded image.
+    private func show(_ image: RomanImage) {
+        controller.stroll = nil
+        settings.selectedImageID = image.id
+    }
+
+    /// Deletes a downloaded image, first moving off it if it is on screen.
+    private func remove(_ image: RomanImage) {
+        if settings.selectedImageID == image.id {
+            show(.carina)
+        }
+        Task { await library.remove(image) }
+    }
+
     private var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
@@ -204,6 +252,8 @@ private struct WhyItMattersNote: View {
                 }
             }
             .font(.footnote)
+            // Without this, a tap anywhere in the row opens both links.
+            .buttonStyle(.borderless)
         }
         .padding(.vertical, 4)
     }
@@ -212,13 +262,21 @@ private struct WhyItMattersNote: View {
 /// A saved view: its name and exact place in the image. Tapping flies there.
 private struct BookmarkRow: View {
     let bookmark: SavedView
+    /// Names the image when the bookmark is in a different one from the image on screen.
+    let showsImageName: Bool
     let open: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         Button(action: open) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(bookmark.name)
-                    .foregroundStyle(Color.primary)
+                    .foregroundStyle(isEnabled ? Color.primary : Color.secondary)
+                if showsImageName {
+                    Text(bookmark.image.name)
+                        .font(.footnote)
+                        .foregroundStyle(Color.secondary)
+                }
                 Text("Pixel \(bookmark.pixelX.formatted()), \(bookmark.pixelY.formatted()) · \(bookmark.magnification.formatted(.number.precision(.fractionLength(1))))×")
                     .font(.footnote)
                     .monospacedDigit()
@@ -268,19 +326,106 @@ private struct SpeedSlider: View {
     }
 }
 
-/// Top row of settings: a thumbnail of the mosaic and the headline credit.
-private struct CreditsRow: View {
+/// One image in the picker: its thumbnail and facts, and what it takes to show it.
+private struct ImageRow: View {
+    let image: RomanImage
+    let isShown: Bool
+    let status: ImageLibrary.Status
+    let choose: () -> Void
+    let download: () -> Void
+    let cancel: () -> Void
+
     var body: some View {
         HStack(spacing: 14) {
-            OverviewImage()
-                // Zoom past the mosaic's ragged outer edges so the thumbnail reads cleanly.
-                .scaleEffect(1.15)
+            Button(action: primaryAction) {
+                HStack(spacing: 14) {
+                    ImageThumbnail(image: image)
+                        .frame(width: 64, height: 40)
+                        .clipShape(.rect(cornerRadius: 6))
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(image.name)
+                            .foregroundStyle(Color.primary)
+                        detail
+                            .font(.footnote)
+                            .foregroundStyle(Color.secondary)
+                        if case .downloading(let fraction) = status {
+                            ProgressView(value: fraction)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityHint(hint)
+            .accessibilityAddTraits(isShown ? .isSelected : [])
+
+            if isShown {
+                Image(systemName: "checkmark")
+                    .foregroundStyle(.tint)
+                    .accessibilityHidden(true)
+            } else {
+                switch status {
+                case .notDownloaded, .failed:
+                    Image(systemName: "arrow.down.circle")
+                        .foregroundStyle(.tint)
+                        .accessibilityHidden(true)
+                case .downloading:
+                    Button("Stop Download", systemImage: "xmark.circle.fill", action: cancel)
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.secondary)
+                case .available:
+                    EmptyView()
+                }
+            }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private var detail: Text {
+        switch status {
+        case .available:
+            Text(image.facts)
+        case .notDownloaded:
+            Text("\(Text(image.facts)) · \(image.downloadBytes.formatted(.byteCount(style: .file)))")
+        case .downloading(let fraction):
+            Text("Downloading… \(fraction.formatted(.percent.precision(.fractionLength(0))))")
+        case .failed:
+            Text("Couldn't download. Check your connection and storage, then tap to try again.")
+        }
+    }
+
+    private var hint: Text {
+        switch status {
+        case .available: Text("Shows this image")
+        case .notDownloaded, .failed: Text("Downloads this image")
+        case .downloading: Text("Downloading")
+        }
+    }
+
+    private func primaryAction() {
+        switch status {
+        case .available: choose()
+        case .notDownloaded, .failed: download()
+        case .downloading: break
+        }
+    }
+}
+
+/// The bottom row of settings: a thumbnail of the image on screen and the headline credit.
+private struct CreditsRow: View {
+    let image: RomanImage
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ImageThumbnail(image: image)
                 .frame(width: 72, height: 45)
                 .clipShape(.rect(cornerRadius: 8))
             VStack(alignment: .leading, spacing: 2) {
                 Text("About the Image")
                     .font(.headline)
-                Text("Carina Nebula Complex · NASA Roman Space Telescope")
+                Text("\(Text(image.name)) · NASA Roman Space Telescope")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -289,75 +434,52 @@ private struct CreditsRow: View {
     }
 }
 
-/// The low-resolution overview of the whole mosaic that ships with the tiles.
-private struct OverviewImage: View {
+/// A small preview of the whole image, built into the app so it shows before downloading.
+private struct ImageThumbnail: View {
+    let image: RomanImage
+
     var body: some View {
-        if let image = UIImage(contentsOfFile: TilePyramid.shared.overviewURL.path) {
-            Image(uiImage: image)
-                .resizable()
-                .aspectRatio(contentMode: .fill)
-                .accessibilityLabel("The full Carina Nebula Complex mosaic")
-        } else {
-            Color.black
-        }
+        Image(image.thumbnailName)
+            .resizable()
+            .aspectRatio(contentMode: .fill)
+            // Zoom past the mosaic's ragged outer edges so the thumbnail reads cleanly.
+            .scaleEffect(1.15)
+            .accessibilityHidden(true)
     }
 }
 
-/// Credits and links for the NASA image. Facts and credit text come from NASA's release page
-/// and image page for the Carina Nebula Complex (December 7, 2026).
+/// Credits, facts and NASA links for one image (see `RomanImage`).
 struct ImageCreditsView: View {
-    private struct ImageLink: Identifiable {
-        let title: LocalizedStringKey
-        let detail: LocalizedStringKey
-        let icon: String
-        let address: String
-        var id: String { address }
-    }
-
-    private let links = [
-        ImageLink(title: "News Release", detail: "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex",
-                  icon: "newspaper",
-                  address: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/"),
-        ImageLink(title: "Image Page", detail: "Zoomable image, description, and downloads",
-                  icon: "photo",
-                  address: "https://science.nasa.gov/asset/roman/carina-nebula-complex/"),
-        ImageLink(title: "Narrated Tour", detail: "Video tour of the Carina Nebula Complex",
-                  icon: "play.rectangle",
-                  address: "https://science.nasa.gov/asset/roman/narrated-tour-of-carina-nebula-complex/"),
-        ImageLink(title: "Expanding Our View", detail: "Interactive: star-forming regions seen by Roman",
-                  icon: "sparkle.magnifyingglass",
-                  address: "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/"),
-        ImageLink(title: "Full-Resolution Image", detail: "JPEG, 45,680 × 28,406 pixels, about 1.3 GB",
-                  icon: "arrow.down.circle",
-                  address: "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg/jcr:content/renditions/100.jpg"),
-    ]
+    let image: RomanImage
 
     var body: some View {
         List {
             Section {
-                OverviewImage()
-                    .aspectRatio(45680.0 / 28406.0, contentMode: .fit)
+                Image(image.thumbnailName)
+                    .resizable()
+                    .aspectRatio(image.width / image.height, contentMode: .fit)
                     .listRowInsets(EdgeInsets())
+                    .accessibilityLabel(Text("The whole \(Text(image.name)) image"))
             }
 
             Section {
                 VStack(alignment: .leading, spacing: 10) {
-                    Text("Carina Nebula Complex")
+                    Text(image.name)
                         .font(.title2.bold())
-                    Text("One of the first images from NASA's Nancy Grace Roman Space Telescope, released December 7, 2026.")
-                    Text("Roman captured this 1.3-billion-pixel mosaic in about 9 hours of observing. It holds over 2 million stars across roughly 19,000 square light-years, about 7,500 light-years from Earth. Roman's infrared vision sees through dust that hides much of this region from visible-light telescopes.")
-                        .foregroundStyle(.secondary)
-                    Text("The great bubble near the center is Gum 31, carved out by intense radiation from the young stars of the open cluster NGC 3324.")
-                        .foregroundStyle(.secondary)
+                    Text(image.introduction)
+                    ForEach(image.details.indices, id: \.self) { index in
+                        Text(image.details[index])
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 .padding(.vertical, 4)
             }
 
             Section("Credit") {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Image: NASA, STScI, Caltech/IPAC")
+                    Text(image.credit)
                         .font(.headline)
-                    Text("Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)")
+                    Text(image.processing)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
@@ -366,7 +488,7 @@ struct ImageCreditsView: View {
             }
 
             Section {
-                ForEach(links) { link in
+                ForEach(image.links) { link in
                     if let url = URL(string: link.address) {
                         Link(destination: url) {
                             HStack {
@@ -405,5 +527,6 @@ struct ImageCreditsView: View {
     SettingsView(controller: ExplorerController(), onResetView: {})
         .environment(AppSettings())
         .environment(BookmarkStore())
+        .environment(ImageLibrary())
 }
 #endif

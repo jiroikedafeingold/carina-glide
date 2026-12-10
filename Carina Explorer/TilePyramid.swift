@@ -2,14 +2,14 @@ import Foundation
 import ImageIO
 import CoreGraphics
 
-/// Describes the pre-sliced tile pyramid in the app bundle (produced by Scripts/make_tiles.py)
-/// and loads and caches individual tiles. Used from CATiledLayer's background drawing threads,
-/// so it is deliberately not main-actor isolated.
+/// Describes one image's pre-sliced tile pyramid (produced by Scripts/make_tiles.py) and loads
+/// and caches individual tiles. Used from CATiledLayer's background drawing threads, so it is
+/// deliberately not main-actor isolated.
 nonisolated final class TilePyramid: @unchecked Sendable {
-    static let shared = TilePyramid()
-
+    /// The image's ID, which is also the prefix of its tile file names.
+    let imageID: String
     /// Full-resolution image size in pixels.
-    let imageSize = CGSize(width: 45680, height: 28406)
+    let imageSize: CGSize
     /// Tile edge length in pixels at every level.
     let tileSize = 512
     /// Number of levels; level `k` is the full image downscaled by 2^k.
@@ -18,16 +18,23 @@ nonisolated final class TilePyramid: @unchecked Sendable {
     private let tileDirectory: URL
     private let cache = NSCache<NSString, CGImage>()
 
-    private init() {
-        let resources = Bundle.main.resourceURL ?? Bundle.main.bundleURL
-        // Xcode may either flatten the Tiles folder into the bundle root or keep it as a folder.
-        let folder = resources.appendingPathComponent("Tiles", isDirectory: true)
-        tileDirectory = FileManager.default.fileExists(atPath: folder.path) ? folder : resources
+    init(imageID: String, imageSize: CGSize, directory: URL) {
+        self.imageID = imageID
+        self.imageSize = imageSize
+        tileDirectory = directory
         cache.totalCostLimit = 256 << 20
     }
 
+    /// Where the built-in Carina tiles live in the app bundle.
+    static var builtInDirectory: URL {
+        let resources = Bundle.main.resourceURL ?? Bundle.main.bundleURL
+        // Xcode may either flatten the Tiles folder into the bundle root or keep it as a folder.
+        let folder = resources.appendingPathComponent("Tiles", isDirectory: true)
+        return FileManager.default.fileExists(atPath: folder.path) ? folder : resources
+    }
+
     var overviewURL: URL {
-        tileDirectory.appendingPathComponent("carina_overview.jpg")
+        tileDirectory.appendingPathComponent("\(imageID)_overview.jpg")
     }
 
     /// The pyramid level whose pixels are at least as dense as `scale` screen pixels per image pixel.
@@ -41,7 +48,7 @@ nonisolated final class TilePyramid: @unchecked Sendable {
         if let cached = cache.object(forKey: key) {
             return cached
         }
-        let url = tileDirectory.appendingPathComponent("carina_L\(level)_\(column)_\(row).jpg")
+        let url = tileDirectory.appendingPathComponent("\(imageID)_L\(level)_\(column)_\(row).jpg")
         let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, options) else {
