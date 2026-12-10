@@ -17,6 +17,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private let contentView = UIView()
     private let indicator = TiltIndicatorView()
     private let feedback = LimitFeedback()
+    private let unchartedLabels = UnchartedLabels()
     private let tilt = TiltNavigator()
     /// Limits pushed against since the last frame, reported to `feedback` each tick.
     private var limitHits: Set<LimitFeedback.Limit> = []
@@ -113,6 +114,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         contentView.layer.addSublayer(overview)
 
         contentView.addSubview(TiledImageView())
+        unchartedLabels.install(in: contentView.layer)
         feedback.install(in: layer)
         addSubview(indicator)
     }
@@ -536,6 +538,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let transform = contentMatrix(scale: scale, rotation: rotation)
             .concatenating(CGAffineTransform(translationX: translation.x, y: translation.y))
         contentView.layer.setAffineTransform(transform)
+        unchartedLabels.update(scale: scale, minScale: minScale)
         CATransaction.commit()
     }
 }
