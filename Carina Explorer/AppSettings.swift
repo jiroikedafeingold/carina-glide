@@ -11,6 +11,20 @@ enum TiltMode: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
+/// A side of the screen, in the app's own (interface) orientation.
+enum ScreenEdge: String, CaseIterable, Identifiable {
+    case bottom, left, top, right
+    var id: String { rawValue }
+}
+
+/// Which screen edge is nearest the person holding the device, for tilt.
+enum NearEdgeChoice: String, CaseIterable, Identifiable {
+    /// Detected from how the device is held when the app opens.
+    case automatic
+    case bottom, left, top, right
+    var id: String { rawValue }
+}
+
 /// User preferences, persisted to UserDefaults. The explorer reads these every frame, so changes
 /// in the settings screen take effect live.
 @Observable
@@ -31,6 +45,20 @@ final class AppSettings {
     var edgeGlowEnabled: Bool { didSet { save(edgeGlowEnabled, Key.edgeGlowEnabled) } }
     var showTiltIndicator: Bool { didSet { save(showTiltIndicator, Key.showTiltIndicator) } }
     var keepScreenAwake: Bool { didSet { save(keepScreenAwake, Key.keepScreenAwake) } }
+    var nearEdgeChoice: NearEdgeChoice { didSet { save(nearEdgeChoice.rawValue, Key.nearEdgeChoice) } }
+    /// The edge detected at launch, used when `nearEdgeChoice` is automatic. Not persisted.
+    var detectedNearEdge: ScreenEdge = .bottom
+
+    /// The screen edge tilt treats as nearest the person.
+    var nearEdge: ScreenEdge {
+        switch nearEdgeChoice {
+        case .automatic: detectedNearEdge
+        case .bottom: .bottom
+        case .left: .left
+        case .top: .top
+        case .right: .right
+        }
+    }
     /// Whether the user has opened settings at least once; hides the first-run hint.
     var hasOpenedSettings: Bool { didSet { save(hasOpenedSettings, Key.hasOpenedSettings) } }
 
@@ -53,6 +81,8 @@ final class AppSettings {
         edgeGlowEnabled = defaults.object(forKey: Key.edgeGlowEnabled) as? Bool ?? Default.edgeGlowEnabled
         showTiltIndicator = defaults.object(forKey: Key.showTiltIndicator) as? Bool ?? Default.showTiltIndicator
         keepScreenAwake = defaults.object(forKey: Key.keepScreenAwake) as? Bool ?? Default.keepScreenAwake
+        nearEdgeChoice = defaults.string(forKey: Key.nearEdgeChoice).flatMap(NearEdgeChoice.init(rawValue:))
+            ?? Default.nearEdgeChoice
         hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
     }
 
@@ -69,6 +99,7 @@ final class AppSettings {
         edgeGlowEnabled = Default.edgeGlowEnabled
         showTiltIndicator = Default.showTiltIndicator
         keepScreenAwake = Default.keepScreenAwake
+        nearEdgeChoice = Default.nearEdgeChoice
     }
 
     private func save(_ value: Any, _ key: String) {
@@ -87,6 +118,7 @@ final class AppSettings {
         static let edgeGlowEnabled = true
         static let showTiltIndicator = true
         static let keepScreenAwake = true
+        static let nearEdgeChoice = NearEdgeChoice.automatic
     }
 
     private enum Key {
@@ -101,6 +133,7 @@ final class AppSettings {
         static let edgeGlowEnabled = "edgeGlowEnabled"
         static let showTiltIndicator = "showTiltIndicator"
         static let keepScreenAwake = "keepScreenAwake"
+        static let nearEdgeChoice = "nearEdgeChoice"
         static let hasOpenedSettings = "hasOpenedSettings"
     }
 }

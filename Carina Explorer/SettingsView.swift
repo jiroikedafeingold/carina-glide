@@ -46,6 +46,13 @@ struct SettingsView: View {
                     }
                     .pickerStyle(.segmented)
                     .disabled(!settings.tiltEnabled)
+                    Picker("Edge Nearest You", selection: $settings.nearEdgeChoice) {
+                        Text("Automatic (\(settings.detectedNearEdge.title))").tag(NearEdgeChoice.automatic)
+                        ForEach(ScreenEdge.allCases) { edge in
+                            Text(edge.title).tag(NearEdgeChoice(rawValue: edge.rawValue) ?? .automatic)
+                        }
+                    }
+                    .disabled(!settings.tiltEnabled)
                     SpeedSlider(title: "Sensitivity", value: $settings.tiltSensitivity,
                                 range: AppSettings.sensitivityRange, lowIcon: "hand.raised", highIcon: "hand.raised.fill")
                         .disabled(!settings.tiltEnabled)
@@ -63,8 +70,8 @@ struct SettingsView: View {
                     Text("Tilt")
                 } footer: {
                     Text(settings.tiltMode == .held
-                         ? "In Hand treats a typical reading grip, about 40° back from upright, as level. Two-finger tap to make your current grip level."
-                         : "Tabletop treats lying flat as level. Lift the far edge to dive and the near edge to climb.")
+                         ? "In Hand treats a typical reading grip, about 40° back from upright, as level. Two-finger tap to make your current grip level. The edge nearest you glows briefly; tilt directions are measured from it."
+                         : "Tabletop treats lying flat as level. Lift the far edge to dive and the near edge to climb. The edge nearest you glows briefly; tilt directions are measured from it.")
                 }
 
                 Section("Feedback") {
@@ -134,6 +141,17 @@ private struct WhyItMattersNote: View {
             .font(.footnote)
         }
         .padding(.vertical, 4)
+    }
+}
+
+private extension ScreenEdge {
+    var title: String {
+        switch self {
+        case .bottom: "Bottom"
+        case .left: "Left"
+        case .top: "Top"
+        case .right: "Right"
+        }
     }
 }
 

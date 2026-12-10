@@ -57,6 +57,20 @@ final class TiltNavigator {
 
     var isRunning: Bool { motionManager.isDeviceMotionActive }
 
+    /// Latest gravity in the body view's coordinates (+x right, +y toward the view's top).
+    var gravity: (x: Double, y: Double)? {
+        motionManager.deviceMotion.map { ($0.gravity.x, $0.gravity.y) }
+    }
+
+    /// The edge that points most downward, or nil when the device is too close to flat to tell.
+    func lowestEdge() -> ScreenEdge? {
+        guard let gravity, hypot(gravity.x, gravity.y) > 0.35 else { return nil }
+        if abs(gravity.y) >= abs(gravity.x) {
+            return gravity.y < 0 ? .bottom : .top
+        }
+        return gravity.x > 0 ? .right : .left
+    }
+
     /// Starts motion updates measured relative to `body`, so gravity is reported in that view's
     /// coordinates whatever the interface orientation, window placement, or (on iPhone Duo)
     /// which display the view is on.
@@ -96,14 +110,23 @@ final class TiltNavigator {
     func update(deltaTime: Double,
                 mode: TiltMode,
                 sensitivity: Double,
+                nearEdge: ScreenEdge,
                 zoomPinned: Bool,
                 glidePinned: Bool) -> TiltInput {
         guard let motion = motionManager.deviceMotion else { return TiltInput() }
         let gravity = motion.gravity
 
-        // Body-relative motion: +y points to the top of the view and +x to its right.
-        let gravityUp = gravity.y
-        let gravityRight = gravity.x
+        // Body-relative motion: +y points to the top of the view and +x to its right. Turn that
+        // into the person's frame: "up" points away from the near edge, "right" to their right.
+        let axes: (up: (x: Double, y: Double), right: (x: Double, y: Double))
+        switch nearEdge {
+        case .bottom: axes = (up: (0, 1), right: (1, 0))
+        case .left: axes = (up: (1, 0), right: (0, -1))
+        case .top: axes = (up: (0, -1), right: (-1, 0))
+        case .right: axes = (up: (-1, 0), right: (0, 1))
+        }
+        let gravityUp = gravity.x * axes.up.x + gravity.y * axes.up.y
+        let gravityRight = gravity.x * axes.right.x + gravity.y * axes.right.y
         // Pitch: 0 degrees held upright facing you, 90 lying flat face up.
         let pitch = atan2(-gravity.z, -gravityUp) * 180 / .pi
         // Roll: positive when the right edge is lower than the left.

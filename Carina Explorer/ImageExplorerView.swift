@@ -60,6 +60,11 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private var fingerDownLocation: CGPoint = .zero
     private var restingHoldFired = false
     private var lastTiltMode: TiltMode?
+    private let nearEdgeHighlight = NearEdgeHighlight()
+    private var lastNearEdge: ScreenEdge?
+    /// Seconds motion has been running; the near edge is detected once the reading settles.
+    private var motionRunningFor = 0.0
+    private var nearEdgeDetected = false
     /// A touch held longer than this is an aim, not a tap.
     private let maxTapDuration: CFTimeInterval = 0.35
     private var zoomAnimation: ZoomAnimation?
@@ -117,6 +122,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         unchartedLabels.install(contentLayer: contentView.layer, overlayLayer: layer,
                                 displayScale: traitCollection.displayScale)
         feedback.install(in: layer)
+        nearEdgeHighlight.install(in: layer)
         addSubview(indicator)
     }
 
@@ -155,8 +161,9 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     override func layoutSubviews() {
         super.layoutSubviews()
         guard bounds.width > 0, bounds.height > 0 else { return }
-        indicator.center = CGPoint(x: clearCenterX(), y: bounds.maxY - safeAreaInsets.bottom - 36)
+        layOutIndicator()
         feedback.layout(in: bounds)
+        nearEdgeHighlight.layout(in: bounds)
         let fitHeightScale = bounds.height / imageSize.height
         // Someone fully zoomed out stays fully zoomed out when the window or display changes size.
         let wasFullyZoomedOut = scale <= minScale * 1.001
@@ -183,6 +190,31 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     override func safeAreaInsetsDidChange() {
         super.safeAreaInsetsDidChange()
         setNeedsLayout()
+    }
+
+    private var nearEdge: ScreenEdge {
+        settings?.nearEdge ?? .bottom
+    }
+
+    /// Places the tilt indicator just inside the near edge, turned so its "up" points away
+    /// from the person.
+    private func layOutIndicator() {
+        let safe = bounds.inset(by: safeAreaInsets)
+        let inset: CGFloat = 36
+        switch nearEdge {
+        case .bottom:
+            indicator.center = CGPoint(x: clearCenterX(), y: safe.maxY - inset)
+            indicator.transform = .identity
+        case .top:
+            indicator.center = CGPoint(x: safe.midX, y: safe.minY + inset)
+            indicator.transform = CGAffineTransform(rotationAngle: .pi)
+        case .left:
+            indicator.center = CGPoint(x: safe.minX + inset, y: safe.midY)
+            indicator.transform = CGAffineTransform(rotationAngle: .pi / 2)
+        case .right:
+            indicator.center = CGPoint(x: safe.maxX - inset, y: safe.midY)
+            indicator.transform = CGAffineTransform(rotationAngle: -.pi / 2)
+        }
     }
 
     /// Horizontal center of the safe area, moved to the middle of the wider side when an active
@@ -248,6 +280,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         onInteraction?()
         tilt.recalibrate()
         indicator.show()
+        nearEdgeHighlight.show(edge: nearEdge)
     }
 
     /// Glides back to the launch view: whole image height on screen, centered, unrotated.
@@ -379,13 +412,30 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             return TiltInput()
         }
         if !tilt.isRunning { tilt.start(body: self) }
+        motionRunningFor += deltaTime
+        // Once per launch, take the edge pointing most downward as the one nearest the person.
+        if !nearEdgeDetected, motionRunningFor > 0.4, tilt.gravity != nil {
+            nearEdgeDetected = true
+            settings?.detectedNearEdge = tilt.lowestEdge() ?? .bottom
+        }
         let mode = settings?.tiltMode ?? .held
         if mode != lastTiltMode {
             tilt.resetNeutral()
             lastTiltMode = mode
         }
+        // A chosen edge applies at once; Automatic waits for the launch-time detection.
+        let edgeKnown = nearEdgeDetected || settings?.nearEdgeChoice != .automatic
+        if edgeKnown, nearEdge != lastNearEdge {
+            // Tilt directions are relative to the near edge, so neutral starts over with it.
+            tilt.resetNeutral()
+            lastNearEdge = nearEdge
+            glideVelocity = 0
+            setNeedsLayout()
+            nearEdgeHighlight.show(edge: nearEdge)
+        }
         return tilt.update(deltaTime: deltaTime, mode: mode,
                            sensitivity: settings?.tiltSensitivity ?? 1,
+                           nearEdge: nearEdge,
                            zoomPinned: zoomWasPinned, glidePinned: glideWasPinned)
     }
 
@@ -411,15 +461,18 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     /// Eases the glide speed toward what the side tilt asks for, slowing near image edges.
     /// Returns true if the view moved.
     private func updateGlide(stick: CGFloat, deltaTime: Double) -> Bool {
-        let maxSpeed = bounds.width * maxGlideWidthsPerSecond
+        let axis = glideAxis
+        let span = glideSpan
+        let maxSpeed = span * maxGlideWidthsPerSecond
         // A finger on the screen means the user is aiming or dragging, so gliding yields.
         var targetSpeed = fingerLocation == nil && !isPanning ? stick * maxSpeed : 0
         if targetSpeed != 0 {
-            let slack = glideSlack(flyingRight: targetSpeed > 0)
-            targetSpeed *= min(1, slack / (bounds.width * edgeMarginFraction))
+            let heading = targetSpeed > 0 ? axis : axis * -1
+            let slack = glideSlack(heading: heading)
+            targetSpeed *= min(1, slack / (span * edgeMarginFraction))
             glideWasPinned = slack < 1
             if glideWasPinned {
-                limitHits.insert(targetSpeed > 0 ? .right : .left)
+                limitHits.insert(edge(facing: heading))
             }
         }
         glideVelocity += (targetSpeed - glideVelocity) * CGFloat(1 - exp(-deltaTime / glideEasing))
@@ -427,9 +480,30 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             glideVelocity = 0
         }
         guard glideVelocity != 0 else { return false }
-        // Flying right means the image slides left under the camera.
-        translation.x -= glideVelocity * CGFloat(deltaTime)
+        // Flying one way means the image slides the other way under the camera.
+        translation = translation - axis * (glideVelocity * CGFloat(deltaTime))
         return true
+    }
+
+    /// The person's "right", in view coordinates, given which edge is nearest them.
+    private var glideAxis: CGPoint {
+        switch nearEdge {
+        case .bottom: CGPoint(x: 1, y: 0)
+        case .left: CGPoint(x: 0, y: 1)
+        case .top: CGPoint(x: -1, y: 0)
+        case .right: CGPoint(x: 0, y: -1)
+        }
+    }
+
+    /// The view's extent along the glide axis.
+    private var glideSpan: CGFloat {
+        glideAxis.x != 0 ? bounds.width : bounds.height
+    }
+
+    private func edge(facing heading: CGPoint) -> LimitFeedback.Limit {
+        if heading.x > 0.5 { return .right }
+        if heading.x < -0.5 { return .left }
+        return heading.y > 0 ? .bottom : .top
     }
 
     /// Zooms at the tilt rate about the aim point. Returns false when pinned at a zoom limit.
@@ -446,21 +520,21 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         } else {
             // Lead the dive in the direction of travel (and trail the climb) so banking while
             // zooming curves the camera toward where it is headed.
-            let maxSpeed = bounds.width * maxGlideWidthsPerSecond
+            let maxSpeed = glideSpan * maxGlideWidthsPerSecond
             let lookAhead = settings?.swoopEnabled ?? true ? swoopLookAheadFraction : 0
-            let lead = glideVelocity / maxSpeed * lookAhead * bounds.width
-            anchor = CGPoint(x: viewCenter.x + (diving ? lead : -lead), y: viewCenter.y)
+            let lead = glideVelocity / maxSpeed * lookAhead * glideSpan
+            anchor = viewCenter + glideAxis * (diving ? lead : -lead)
         }
         zoom(by: pow(2, CGFloat(rate * deltaTime)), about: anchor)
         return true
     }
 
-    /// How far, in points, the view can still move along screen-x before hitting an image edge.
-    private func glideSlack(flyingRight: Bool) -> CGFloat {
-        let direction: CGFloat = flyingRight ? -1 : 1
-        let candidate = CGPoint(x: translation.x + direction * 1e7, y: translation.y)
+    /// How far, in points, the view can still travel along `heading` before hitting an image edge.
+    private func glideSlack(heading: CGPoint) -> CGFloat {
+        let candidate = translation - heading * 1e7
         let reachable = constrainedTranslation(candidate, scale: scale, rotation: rotation)
-        return max(0, (reachable.x - translation.x) * direction)
+        let moved = translation - reachable
+        return max(0, moved.x * heading.x + moved.y * heading.y)
     }
 
     // MARK: - Transform math
