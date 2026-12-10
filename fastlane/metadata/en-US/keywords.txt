@@ -1,1 +1,1 @@
-Nancy Grace Roman,Roman Space Telescope,Gum 31,NGC 3324,Carina Complex,gigapixel,mosaic,star nursery
+Nancy Grace Roman,Roman Space Telescope,Carina Nebula Complex,gigapixel,mosaic,zoom,nebula

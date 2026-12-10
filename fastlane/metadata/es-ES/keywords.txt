@@ -1,1 +1,1 @@
-Nancy Grace Roman,telescopio Roman,Gum 31,NGC 3324,nebulosa de Carina,gigapíxel,mosaico
+Nancy Grace Roman,telescopio espacial Roman,nebulosa de Carina,gigapíxel,mosaico,zoom,nebulosa
