@@ -11,7 +11,7 @@ platform :ios do
   end
 
   desc "Archive, sign (cloud signing via the API key) and upload a build to TestFlight"
-  lane :beta do
+  lane :beta do |options|
     api_key = asc_api_key
     # fastlane's build_app reads project.pbxproj, which Xcode 27's project.xcproj format doesn't
     # have, so archive and export with xcodebuild directly.
@@ -19,14 +19,20 @@ platform :ios do
     # The archive and .ipa are each about the size of the tiles (~600 MB). Put them on the roomy
     # external drive when it's connected; otherwise use build/ in the project.
     out = ENV["CARINA_BUILD_DIR"] ||
-          (Dir.exist?("/Volumes/Sandisk") ? "/Volumes/Sandisk/CarinaGlideBuild" : File.join(root, "build"))
+          (Dir.exist?("/Volumes/Sandisk") ? "/Volumes/Sandisk/Builds/CarinaGlide" : File.join(root, "build"))
     auth = "-allowProvisioningUpdates -authenticationKeyPath '#{ENV.fetch('ASC_KEY_PATH')}' " \
            "-authenticationKeyID #{ENV.fetch('ASC_KEY_ID')} -authenticationKeyIssuerID #{ENV.fetch('ASC_ISSUER_ID')}"
-    sh("rm -rf '#{out}' && mkdir -p '#{out}'")
-    sh("cd '#{root}' && xcodebuild archive -project 'Carina Explorer.xcodeproj' " \
+    # Clear only this lane's own outputs, never the folder itself. skip_archive:true reuses the
+    # existing archive (for example after an export failure).
+    sh("mkdir -p '#{out}/tmp' && rm -rf '#{out}/Carina Explorer.ipa'")
+    unless options[:skip_archive]
+      sh("rm -rf '#{out}/CarinaGlide.xcarchive' '#{out}/Intermediates'")
+      sh("cd '#{root}' && xcodebuild archive -project 'Carina Explorer.xcodeproj' " \
        "-scheme 'Carina Explorer' -destination 'generic/platform=iOS' -archivePath '#{out}/CarinaGlide.xcarchive' " \
-       "#{auth} -quiet")
-    sh("cd '#{root}' && xcodebuild -exportArchive -archivePath '#{out}/CarinaGlide.xcarchive' " \
+       "OBJROOT='#{out}/Intermediates' #{auth} -quiet")
+    end
+    # Packaging zips the ~600 MB app in TMPDIR; keep that off the (small) internal disk too.
+    sh("cd '#{root}' && TMPDIR='#{out}/tmp' xcodebuild -exportArchive -archivePath '#{out}/CarinaGlide.xcarchive' " \
        "-exportOptionsPlist fastlane/ExportOptions.plist -exportPath '#{out}' #{auth}")
     upload_to_testflight(
       api_key: api_key,
