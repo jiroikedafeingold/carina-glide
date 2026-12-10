@@ -11,4 +11,5 @@ echo "== Carina Glide $VERSION =="
 python3 -I Scripts/app_store_setup.py configure
 fastlane beta
 fastlane metadata version:"$VERSION"
+python3 -I Scripts/app_store_setup.py duo
 python3 -I Scripts/app_store_setup.py submit

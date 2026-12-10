@@ -33,7 +33,7 @@ struct SettingsView: View {
                 } header: {
                     Text("View")
                 } footer: {
-                    Text("Reset View glides back to the whole nebula, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
+                    Text("Reset View glides back to the whole Carina Nebula Complex, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
                 }
 
                 Section {
@@ -138,10 +138,10 @@ private struct WhyItMattersNote: View {
 private extension ScreenEdge {
     var title: String {
         switch self {
-        case .bottom: "Bottom"
-        case .left: "Left"
-        case .top: "Top"
-        case .right: "Right"
+        case .bottom: String(localized: "Bottom", comment: "Screen edge nearest the person")
+        case .left: String(localized: "Left", comment: "Screen edge nearest the person")
+        case .top: String(localized: "Top", comment: "Screen edge nearest the person")
+        case .right: String(localized: "Right", comment: "Screen edge nearest the person")
         }
     }
 }

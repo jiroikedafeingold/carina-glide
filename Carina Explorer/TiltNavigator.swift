@@ -21,10 +21,12 @@ struct TiltInput {
 /// pinned at a limit, but only within a small band around the base so it cannot wander. In either
 /// mode `recalibrate()` makes the current attitude the new base, once the phone is briefly still.
 final class TiltNavigator {
-    private let deadZoneDegrees = 2.0
+    /// Tilt within this many degrees of level does nothing, so a hand that wanders a little
+    /// leaves the view still.
+    private let deadZoneDegrees = 4.5
     /// Tilt that reaches full speed at sensitivity 1.
-    private let pitchFullDegrees = 12.0
-    private let rollFullDegrees = 10.0
+    private let pitchFullDegrees = 15.0
+    private let rollFullDegrees = 13.0
     private let smoothingTimeConstant = 0.12
     private let healingTimeConstant = 2.0
     /// Neutral is captured after the phone rotates slower than this (rad/s) for `stillDuration`
@@ -170,8 +172,8 @@ final class TiltNavigator {
             neutralRoll = rollOrigin
         }
 
-        let pitchFull = max(pitchFullDegrees / sensitivity, deadZoneDegrees + 1)
-        let rollFull = max(rollFullDegrees / sensitivity, deadZoneDegrees + 1)
+        let pitchFull = max(pitchFullDegrees / sensitivity, deadZoneDegrees + 3)
+        let rollFull = max(rollFullDegrees / sensitivity, deadZoneDegrees + 3)
         let pitchDelta = currentPitch - pitchOrigin
         let rollDelta = currentRoll - rollOrigin
         var input = TiltInput()

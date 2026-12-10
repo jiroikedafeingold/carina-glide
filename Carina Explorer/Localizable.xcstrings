@@ -1,0 +1,5580 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "A soft tap and glow mean you have reached an edge of the image or the zoom limit.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein sanftes Tippen und Leuchten zeigt, dass du einen Bildrand oder die Zoomgrenze erreicht hast."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un léger tapotement et une lueur signalent que vous avez atteint un bord de l’image ou la limite de zoom."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un toque suave y un brillo indican que has llegado a un borde de la imagen o al límite del zoom."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un leggero tocco e un bagliore indicano che hai raggiunto un bordo dell’immagine o il limite dello zoom."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um toque suave e um brilho indicam que você chegou a uma borda da imagem ou ao limite do zoom."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лёгкий отклик и свечение означают, что вы достигли края изображения или предела масштаба."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻微的触感和光晕表示你已到达图像边缘或缩放极限。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "軽い触覚とグローは、画像の端かズームの限界に達したことを示します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가벼운 햅틱과 빛은 이미지 가장자리나 확대 한계에 도달했다는 뜻입니다."
+          }
+        }
+      }
+    },
+    "About the Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über das Bild"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos de l’image"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de la imagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informazioni sull’immagine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre a imagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Об изображении"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于图像"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像について"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 정보"
+          }
+        }
+      }
+    },
+    "Automatic (%@)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch (%@)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatique (%@)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático (%@)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatico (%@)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automático (%@)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Автоматически (%@)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动（%@）"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動（%@）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동(%@)"
+          }
+        }
+      }
+    },
+    "Bank left or right to drift across the Carina Nebula Complex. Bank while diving to swoop into whatever is ahead.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige das Gerät nach links oder rechts, um über den Carinanebel-Komplex zu gleiten. Neige es beim Abtauchen, um in das hineinzuschwingen, was vor dir liegt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinez à gauche ou à droite pour dériver au-dessus du complexe de la nébuleuse de la Carène. Inclinez en plongeant pour virer vers ce qui se trouve devant."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina a la izquierda o a la derecha para deslizarte sobre el complejo de la nebulosa de Carina. Inclina mientras te lanzas para virar hacia lo que tengas delante."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina a sinistra o a destra per planare sul complesso della Nebulosa della Carena. Inclina mentre ti tuffi per virare verso ciò che hai davanti."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incline para a esquerda ou para a direita para deslizar sobre o complexo da Nebulosa de Carina. Incline enquanto mergulha para fazer a curva em direção ao que está à frente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наклоняйте влево или вправо, чтобы скользить над комплексом туманности Киля. Наклоняйте во время пике, чтобы свернуть к тому, что впереди."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向左或向右倾斜，在船底座星云复合体上空滑行。俯冲时倾斜，即可转向前方的景物。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左右に傾けて、りゅうこつ座大星雲複合体の上を滑空します。急降下しながら傾けると、前方へ旋回して近づけます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "왼쪽이나 오른쪽으로 기울여 용골자리 성운 복합체 위를 활공하세요. 급강하 중에 기울이면 앞쪽으로 선회하며 다가갑니다."
+          }
+        }
+      }
+    },
+    "Black areas are parts of the sky outside the telescope's survey. Old mapmakers had a phrase for places like that.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwarze Flächen sind Himmelsbereiche außerhalb der Teleskop-Durchmusterung. Alte Kartografen hatten für solche Orte eine Redewendung."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les zones noires sont des parties du ciel hors du relevé du télescope. Les anciens cartographes avaient une expression pour de tels endroits."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las zonas negras son partes del cielo fuera del sondeo del telescopio. Los antiguos cartógrafos tenían una frase para lugares así."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le aree nere sono parti del cielo fuori dalla mappatura del telescopio. Gli antichi cartografi avevano un’espressione per luoghi del genere."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As áreas pretas são partes do céu fora do levantamento do telescópio. Os antigos cartógrafos tinham uma expressão para lugares assim."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чёрные области — участки неба за пределами обзора телескопа. У старых картографов была фраза для таких мест."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黑色区域是望远镜巡天范围之外的天空。古代制图师对这样的地方有一句老话。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黒い部分は望遠鏡の観測範囲外の空です。昔の地図職人は、こうした場所を表す言い回しを持っていました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "검은 영역은 망원경의 관측 범위 밖에 있는 하늘입니다. 옛 지도 제작자들은 이런 곳을 가리키는 표현을 쓰곤 했습니다."
+          }
+        }
+      }
+    },
+    "Bottom": {
+      "comment": "Screen edge nearest the person",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bas"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abajo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In basso"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inferior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нижний"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下边缘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래쪽"
+          }
+        }
+      }
+    },
+    "Carina Glide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide"
+          }
+        }
+      }
+    },
+    "Carina Glide %@. An independent app, not affiliated with or endorsed by NASA.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. Eine unabhängige App, nicht mit der NASA verbunden oder von ihr unterstützt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. App indépendante, ni affiliée à la NASA ni approuvée par elle."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. Una app independiente, sin afiliación ni respaldo de la NASA."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. Un’app indipendente, non affiliata né approvata dalla NASA."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. Um app independente, sem afiliação ou endosso da NASA."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. Независимое приложение, не связанное с NASA и не одобренное ею."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@。独立应用，与 NASA 无关联，也未获其认可。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@。NASA とは提携しておらず、承認も受けていない独立したアプリです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide %@. NASA와 제휴하거나 NASA의 승인을 받지 않은 독립 앱입니다."
+          }
+        }
+      }
+    },
+    "Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex, 1.3 billion pixels across. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Carina Glide fliegst du durch eine der größten jemals erstellten Weltraumaufnahmen: den Blick des NASA-Weltraumteleskops Roman auf den Carinanebel-Komplex, 1,3 Milliarden Pixel groß. Beginne mit dem ganzen Carinanebel-Komplex auf dem Bildschirm und gleite so nah heran, wie du möchtest."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide vous fait voler à travers l’une des plus grandes images spatiales jamais réalisées : la vue du complexe de la nébuleuse de la Carène par le télescope spatial Roman de la NASA, large de 1,3 milliard de pixels. Commencez avec tout le complexe à l’écran, puis approchez-vous autant que vous le souhaitez."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide te permite volar por una de las mayores imágenes espaciales jamás creadas: la vista del complejo de la nebulosa de Carina del telescopio espacial Roman de la NASA, de 1300 millones de píxeles. Empieza con todo el complejo en pantalla y acércate tanto como quieras."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide ti fa volare attraverso una delle più grandi immagini spaziali mai realizzate: la vista del complesso della Nebulosa della Carena del telescopio spaziale Roman della NASA, ampia 1,3 miliardi di pixel. Parti con l’intero complesso sullo schermo, poi avvicinati quanto vuoi."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o Carina Glide você voa por uma das maiores imagens espaciais já feitas: a visão do complexo da Nebulosa de Carina pelo telescópio espacial Roman da NASA, com 1,3 bilhão de pixels. Comece com o complexo inteiro na tela e depois deslize para tão perto quanto quiser."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide позволяет пролететь сквозь одно из крупнейших когда-либо созданных изображений космоса: вид комплекса туманности Киля, снятый космическим телескопом NASA «Роман», размером 1,3 миллиарда пикселей. Начните с полного вида комплекса на экране и приближайтесь сколько угодно."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide 带你飞越有史以来最大的太空图像之一：NASA 罗曼太空望远镜拍摄的船底座星云复合体，宽达 13 亿像素。先在屏幕上看到整个复合体，然后想靠多近就靠多近。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide なら、史上最大級の宇宙画像のひとつ、NASA のローマン宇宙望遠鏡が撮影したりゅうこつ座大星雲複合体（13 億ピクセル）の中を飛び回れます。まず複合体全体を画面に収め、好きなだけ近づいてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide로 지금까지 만들어진 가장 큰 우주 이미지 중 하나, NASA 로먼 우주망원경이 찍은 13억 픽셀 크기의 용골자리 성운 복합체 속을 날아 보세요. 먼저 복합체 전체를 화면에 띄운 다음 원하는 만큼 가까이 다가가세요."
+          }
+        }
+      }
+    },
+    "Carina Glide runs on iPhone and iPad.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide läuft auf iPhone und iPad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide fonctionne sur iPhone et iPad."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide funciona en iPhone y iPad."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide funziona su iPhone e iPad."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Carina Glide funciona no iPhone e no iPad."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide работает на iPhone и iPad."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide 可在 iPhone 和 iPad 上运行。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide は iPhone と iPad で使えます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide는 iPhone과 iPad에서 사용할 수 있습니다."
+          }
+        }
+      }
+    },
+    "Carina Nebula Complex": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carinanebel-Komplex"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexe de la nébuleuse de la Carène"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complejo de la nebulosa de Carina"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complesso della Nebulosa della Carena"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexo da Nebulosa de Carina"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комплекс туманности Киля"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "船底座星云复合体"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りゅうこつ座大星雲複合体"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "용골자리 성운 복합체"
+          }
+        }
+      }
+    },
+    "Carina Nebula Complex · NASA Roman Space Telescope": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carinanebel-Komplex · NASA-Weltraumteleskop Roman"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexe de la nébuleuse de la Carène · télescope spatial Roman de la NASA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complejo de la nebulosa de Carina · telescopio espacial Roman de la NASA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complesso della Nebulosa della Carena · telescopio spaziale Roman della NASA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexo da Nebulosa de Carina · telescópio espacial Roman da NASA"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комплекс туманности Киля · космический телескоп NASA «Роман»"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "船底座星云复合体 · NASA 罗曼太空望远镜"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りゅうこつ座大星雲複合体 · NASA ローマン宇宙望遠鏡"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "용골자리 성운 복합체 · NASA 로먼 우주망원경"
+          }
+        }
+      }
+    },
+    "Carina Nebula Complex, imaged by NASA's Roman Space Telescope": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carinanebel-Komplex, aufgenommen vom NASA-Weltraumteleskop Roman"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexe de la nébuleuse de la Carène, photographié par le télescope spatial Roman de la NASA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complejo de la nebulosa de Carina, captado por el telescopio espacial Roman de la NASA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complesso della Nebulosa della Carena, ripreso dal telescopio spaziale Roman della NASA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complexo da Nebulosa de Carina, fotografado pelo telescópio espacial Roman da NASA"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Комплекс туманности Киля, снятый космическим телескопом NASA «Роман»"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "船底座星云复合体，由 NASA 罗曼太空望远镜拍摄"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA のローマン宇宙望遠鏡が撮影した、りゅうこつ座大星雲複合体"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA 로먼 우주망원경이 촬영한 용골자리 성운 복합체"
+          }
+        }
+      }
+    },
+    "Credit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildnachweis"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crédits"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crediti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créditos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Авторы"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "致谢"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クレジット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "출처"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完了"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료"
+          }
+        }
+      }
+    },
+    "Drag to pan": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziehen zum Verschieben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites glisser pour vous déplacer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrastra para desplazarte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trascina per spostarti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste para mover"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перетаскивайте для перемещения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动以平移"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドラッグで移動"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "드래그하여 이동"
+          }
+        }
+      }
+    },
+    "Economic report": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wirtschaftsbericht"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapport économique"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informe económico"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapporto economico"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relatório econômico"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экономический отчёт"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经济报告"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "経済報告"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "경제 보고서"
+          }
+        }
+      }
+    },
+    "Edge Glow": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Randleuchten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lueur des bords"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brillo en los bordes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bagliore ai bordi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brilho nas bordas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Свечение краёв"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "边缘光晕"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エッジのグロー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장자리 빛"
+          }
+        }
+      }
+    },
+    "Edge Nearest You": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dir nächster Rand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bord le plus proche de vous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borde más cercano a ti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordo più vicino a te"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borda mais próxima de você"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ближайший к вам край"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "离你最近的边缘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手前の辺"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장 가까운 가장자리"
+          }
+        }
+      }
+    },
+    "Edges and limits": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ränder und Grenzen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bords et limites"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordes y límites"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordi e limiti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bordas e limites"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Края и пределы"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "边缘与极限"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端と限界"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장자리와 한계"
+          }
+        }
+      }
+    },
+    "Expanding Our View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unser Blick erweitert sich"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élargir notre regard"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliando nuestra mirada"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliare lo sguardo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ampliando nossa visão"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расширяя обзор"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拓展我们的视野"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "視野を広げる"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시야를 넓히다"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückmeldung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Respuesta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Risposta"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retorno"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отклик"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反馈"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フィードバック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "피드백"
+          }
+        }
+      }
+    },
+    "Flick to coast across the image.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wische, um über das Bild zu gleiten."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancez d’un geste pour glisser sur l’image."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desliza con fuerza para recorrer la imagen."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fai scorrere con slancio per scivolare sull’immagine."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deslize rápido para percorrer a imagem."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Смахните, чтобы проплыть по изображению."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻扫即可在图像上滑行。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フリックで画像の上を滑ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "튕기듯 밀어 이미지 위를 미끄러지세요."
+          }
+        }
+      }
+    },
+    "Fly with Tilt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Neigung fliegen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voler en inclinant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuela inclinando"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vola inclinando"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voe inclinando"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полёт наклоном"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倾斜飞行"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾けて飛ぶ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울여서 날기"
+          }
+        }
+      }
+    },
+    "From NASA": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von der NASA"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la NASA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la NASA"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dalla NASA"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Da NASA"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "От NASA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来自 NASA"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA より"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA 제공"
+          }
+        }
+      }
+    },
+    "Full-Resolution Image": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild in voller Auflösung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image en pleine résolution"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen en resolución completa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagine a piena risoluzione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem em resolução total"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображение в полном разрешении"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全分辨率图像"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "フル解像度の画像"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전체 해상도 이미지"
+          }
+        }
+      }
+    },
+    "Glide Speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleitgeschwindigkeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse de glisse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de deslizamiento"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità di planata"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade de deslize"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость скольжения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑行速度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑空スピード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "활공 속도"
+          }
+        }
+      }
+    },
+    "Good to Know": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gut zu wissen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bon à savoir"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conviene saber"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buono a sapersi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bom saber"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полезно знать"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小贴士"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "知っておくと便利"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "알아 두면 좋은 점"
+          }
+        }
+      }
+    },
+    "Haptics": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptik"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retour haptique"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibración"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback aptico"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibração"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тактильный отклик"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触感反馈"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触覚フィードバック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "햅틱"
+          }
+        }
+      }
+    },
+    "Here be\ndragons": {
+      "comment": "Old-map inscription, two lines, drawn in uncharted areas",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier sind\nDrachen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ici sont\nles dragons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí hay\ndragones"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui ci sono\ni draghi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aqui há\ndragões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь водятся\nдраконы"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处\n有龙"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここに\n竜あり"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에\n용이 있다"
+          }
+        }
+      }
+    },
+    "Here be dragons": {
+      "comment": "Old-map inscription drawn in uncharted areas",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier sind Drachen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ici sont les dragons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí hay dragones"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qui ci sono i draghi"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aqui há dragões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Здесь водятся драконы"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此处有龙"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ここに竜あり"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "여기에 용이 있다"
+          }
+        }
+      }
+    },
+    "Hold one finger still for a moment without tilting, then tap the gear that appears.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte einen Finger kurz still, ohne zu neigen, und tippe dann auf das Zahnrad, das erscheint."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez un doigt immobile un instant sans incliner, puis touchez l’engrenage qui apparaît."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén un dedo quieto un momento sin inclinar y luego toca el engranaje que aparece."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni fermo un dito per un attimo senza inclinare, poi tocca l’ingranaggio che compare."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha um dedo parado por um instante sem inclinar e depois toque na engrenagem que aparece."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Задержите палец неподвижно на мгновение, не наклоняя устройство, затем коснитесь появившейся шестерёнки."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持一根手指静止片刻且不要倾斜，然后轻点出现的齿轮。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾けずに指を 1 本しばらく静止させ、表示された歯車をタップします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울이지 않은 채 손가락 하나를 잠시 가만히 둔 다음, 나타나는 톱니바퀴를 탭하세요."
+          }
+        }
+      }
+    },
+    "Holding Style": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haltung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tenue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma de sujetar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impugnatura"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forma de segurar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Способ держать"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "握持方式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "持ち方"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잡는 방식"
+          }
+        }
+      }
+    },
+    "How to Use": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anleitung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode d’emploi"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo se usa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come si usa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como usar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用方法"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使い方"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "사용 방법"
+          }
+        }
+      }
+    },
+    "How to Use Carina Glide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So benutzt du Carina Glide"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment utiliser Carina Glide"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo usar Carina Glide"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Come usare Carina Glide"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Como usar o Carina Glide"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Как пользоваться Carina Glide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如何使用 Carina Glide"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide の使い方"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carina Glide 사용 방법"
+          }
+        }
+      }
+    },
+    "Image Page": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildseite"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page de l’image"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página de la imagen"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina dell’immagine"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Página da imagem"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Страница изображения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图像页面"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像ページ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 페이지"
+          }
+        }
+      }
+    },
+    "Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildbearbeitung: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traitement de l’image : Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procesamiento de imagen: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elaborazione dell’immagine: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Processamento de imagem: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обработка изображения: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图像处理：Joseph DePasquale (STScI)、Alyssa Pagan (STScI)、Robert Hurt (Caltech/IPAC)、Dario Fadda (STScI)、Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像処理：Joseph DePasquale (STScI)、Alyssa Pagan (STScI)、Robert Hurt (Caltech/IPAC)、Dario Fadda (STScI)、Maxime Rizzo (NASA-GSFC)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 처리: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)"
+          }
+        }
+      }
+    },
+    "Image: NASA, STScI, Caltech/IPAC": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild: NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image : NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen: NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagine: NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem: NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Изображение: NASA, STScI, Caltech/IPAC"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图像：NASA、STScI、Caltech/IPAC"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像：NASA、STScI、Caltech/IPAC"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지: NASA, STScI, Caltech/IPAC"
+          }
+        }
+      }
+    },
+    "In Hand": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In der Hand"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En main"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En la mano"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In mano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na mão"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В руке"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手持"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "手持ち"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손에 들기"
+          }
+        }
+      }
+    },
+    "In Hand treats a typical reading grip, about 40° back from upright, as level. Two-finger tap to make your current grip level. The edge nearest you glows briefly; tilt directions are measured from it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„In der Hand“ behandelt einen typischen Lesegriff, etwa 40° nach hinten geneigt, als waagerecht. Tippe mit zwei Fingern, um deinen aktuellen Griff als waagerecht festzulegen. Der dir nächste Rand leuchtet kurz auf; die Neigungsrichtungen beziehen sich auf ihn."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« En main » considère comme horizontale une tenue de lecture typique, inclinée d’environ 40° vers l’arrière. Touchez avec deux doigts pour définir votre tenue actuelle comme horizontale. Le bord le plus proche de vous s’illumine brièvement ; les directions d’inclinaison sont mesurées à partir de lui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«En la mano» toma como nivel una postura de lectura típica, inclinada unos 40° hacia atrás. Toca con dos dedos para fijar tu postura actual como nivel. El borde más cercano a ti brilla un momento; las direcciones de inclinación se miden desde él."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«In mano» considera in piano una tipica impugnatura da lettura, inclinata di circa 40° all’indietro. Tocca con due dita per impostare l’impugnatura attuale come piano. Il bordo più vicino a te si illumina brevemente; le direzioni di inclinazione si misurano da lì."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Na mão” considera nivelada uma pegada típica de leitura, inclinada cerca de 40° para trás. Toque com dois dedos para definir sua pegada atual como nivelada. A borda mais próxima de você brilha por um instante; as direções de inclinação são medidas a partir dela."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим «В руке» считает горизонтальным обычный хват для чтения — с наклоном примерно на 40° назад. Коснитесь двумя пальцами, чтобы сделать текущий хват горизонтальным. Ближайший к вам край ненадолго светится; направления наклона отсчитываются от него."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“手持”将常见的阅读握姿（向后倾约 40°）视为水平。用两指轻点可将当前握姿设为水平。离你最近的边缘会短暂发光；倾斜方向以它为基准。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「手持ち」では、約 40° 後ろに傾けた一般的な読書時の持ち方を水平とみなします。2 本指でタップすると、今の持ち方が水平になります。手前の辺が少しの間光り、傾きの方向はその辺を基準にします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘손에 들기’는 뒤로 약 40° 기울인 일반적인 읽기 자세를 수평으로 간주합니다. 두 손가락으로 탭하면 지금 잡은 자세가 수평이 됩니다. 가장 가까운 가장자리가 잠시 빛나며, 기울기 방향은 그 가장자리를 기준으로 합니다."
+          }
+        }
+      }
+    },
+    "Interactive: star-forming regions seen by Roman": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interaktiv: Sternentstehungsgebiete, gesehen von Roman"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interactif : régions de formation d’étoiles vues par Roman"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interactivo: regiones de formación estelar vistas por Roman"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interattivo: regioni di formazione stellare viste da Roman"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interativo: regiões de formação de estrelas vistas pelo Roman"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Интерактив: области звездообразования глазами «Романа»"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "互动：罗曼望远镜眼中的恒星形成区"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インタラクティブ：ローマンが見た星形成領域"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인터랙티브: 로먼이 본 별 탄생 영역"
+          }
+        }
+      }
+    },
+    "JPEG, 45,680 × 28,406 pixels, about 1.2 GB": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45.680 × 28.406 Pixel, etwa 1,2 GB"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45 680 × 28 406 pixels, environ 1,2 Go"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45.680 × 28.406 píxeles, unos 1,2 GB"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45.680 × 28.406 pixel, circa 1,2 GB"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45.680 × 28.406 pixels, cerca de 1,2 GB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45 680 × 28 406 пикселей, около 1,2 ГБ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG，45,680 × 28,406 像素，约 1.2 GB"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG、45,680 × 28,406 ピクセル、約 1.2 GB"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JPEG, 45,680 × 28,406픽셀, 약 1.2GB"
+          }
+        }
+      }
+    },
+    "Keep a finger on a spot while you tilt forward and the dive heads straight for it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass einen Finger auf einer Stelle, während du nach vorne neigst, und der Sturzflug steuert direkt darauf zu."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez un doigt sur un point en inclinant vers l’avant et le piqué se dirige droit dessus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén un dedo sobre un punto mientras inclinas hacia delante y el picado irá directo hacia él."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieni un dito su un punto mentre inclini in avanti e la picchiata punta dritta lì."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha um dedo em um ponto enquanto inclina para a frente e o mergulho vai direto para ele."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Держите палец на точке, наклоняя устройство вперёд, и пике направится прямо к ней."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一根手指按住某处并向前倾斜，俯冲就会直奔那里。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指を 1 か所に置いたまま前に傾けると、そこへまっすぐ急降下します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "한 지점에 손가락을 댄 채 앞으로 기울이면 그곳을 향해 곧장 급강하합니다."
+          }
+        }
+      }
+    },
+    "Keep Screen Awake": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm wach halten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garder l’écran allumé"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantener pantalla encendida"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo sempre attivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manter tela ativa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не гасить экран"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保持屏幕常亮"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画面をオンのままにする"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "화면 켜두기"
+          }
+        }
+      }
+    },
+    "Lean the top of your device away from you to zoom in. Lean it back toward you to climb out.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neige die Oberkante des Geräts von dir weg, um hineinzuzoomen. Neige sie zu dir zurück, um wieder aufzusteigen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Penchez le haut de l’appareil loin de vous pour zoomer. Ramenez-le vers vous pour remonter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aleja de ti la parte superior del dispositivo para acercarte. Inclínala hacia ti para alejarte."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allontana da te la parte superiore del dispositivo per ingrandire. Riportala verso di te per risalire."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afaste de você a parte de cima do aparelho para aproximar. Traga-a de volta para se afastar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наклоните верх устройства от себя, чтобы приблизить. Наклоните к себе, чтобы отдалиться."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将设备顶部向远离你的方向倾斜以放大。向你倾斜回来以缩小。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デバイスの上端を奥へ傾けるとズームイン、手前へ戻すとズームアウトします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기 위쪽을 몸에서 멀어지게 기울이면 확대되고, 다시 몸 쪽으로 기울이면 축소됩니다."
+          }
+        }
+      }
+    },
+    "Left": {
+      "comment": "Screen edge nearest the person",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gauche"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sinistra"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerda"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Левый"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左边缘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "왼쪽"
+          }
+        }
+      }
+    },
+    "Lost?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verirrt?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdu ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Perdido?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ti sei perso?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perdido?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заблудились?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迷路了？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "迷ったら？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "길을 잃었나요?"
+          }
+        }
+      }
+    },
+    "Lying on a table?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liegt es auf einem Tisch?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posé sur une table ?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Sobre una mesa?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appoggiato su un tavolo?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em cima de uma mesa?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лежит на столе?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放在桌上？"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーブルに置いている？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탁자에 놓았나요?"
+          }
+        }
+      }
+    },
+    "Makes the way you are holding the device right now the level, no-motion position.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Macht die aktuelle Haltung des Geräts zur waagerechten Ruheposition."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fait de la position actuelle de l’appareil la position horizontale, sans mouvement."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hace que la forma en que sujetas el dispositivo ahora sea la posición nivelada y sin movimiento."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rende la posizione attuale del dispositivo quella in piano, senza movimento."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faz da forma como você segura o aparelho agora a posição nivelada, sem movimento."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Делает текущее положение устройства горизонтальным положением покоя."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将你此刻握持设备的方式设为水平、静止的位置。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今の持ち方を、動かない水平の位置として設定します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금 기기를 잡고 있는 자세를 움직임 없는 수평 위치로 설정합니다."
+          }
+        }
+      }
+    },
+    "Momentum": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inercia"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slancio"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inércia"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Инерция"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "惯性"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "慣性"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "관성"
+          }
+        }
+      }
+    },
+    "Narrated Tour": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geführte Tour"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visite commentée"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorrido narrado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour narrato"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour narrado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экскурсия с комментариями"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解说导览"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ナレーション付きツアー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "해설 투어"
+          }
+        }
+      }
+    },
+    "NASA costs less than half of one percent of the federal budget, yet in fiscal 2025 its work generated $73.7 billion in U.S. economic output. Since 1976 it has documented more than 2,400 spinoff technologies, from phone camera sensors to infrared ear thermometers. Exploration and science are among the best bargains we have: they show us where we come from and make life better here at home.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die NASA kostet weniger als ein halbes Prozent des US-Bundeshaushalts, doch im Haushaltsjahr 2025 erzeugte ihre Arbeit 73,7 Milliarden US-Dollar an Wirtschaftsleistung in den USA. Seit 1976 hat sie mehr als 2.400 Spin-off-Technologien dokumentiert, von Handykamera-Sensoren bis zu Infrarot-Ohrthermometern. Erkundung und Wissenschaft gehören zu den besten Investitionen, die wir haben: Sie zeigen uns, woher wir kommen, und machen das Leben hier besser."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La NASA coûte moins d’un demi-pour cent du budget fédéral américain, et pourtant, en 2025, ses travaux ont généré 73,7 milliards de dollars d’activité économique aux États-Unis. Depuis 1976, elle a recensé plus de 2 400 technologies dérivées, des capteurs d’appareils photo de téléphone aux thermomètres auriculaires infrarouges. L’exploration et la science comptent parmi nos meilleurs investissements : elles nous montrent d’où nous venons et améliorent la vie ici, sur Terre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La NASA cuesta menos del medio por ciento del presupuesto federal de EE. UU., y aun así en el año fiscal 2025 su trabajo generó 73.700 millones de dólares de actividad económica en EE. UU. Desde 1976 ha documentado más de 2400 tecnologías derivadas, desde sensores de cámaras de teléfono hasta termómetros de oído infrarrojos. La exploración y la ciencia están entre las mejores inversiones que tenemos: nos muestran de dónde venimos y mejoran la vida aquí."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La NASA costa meno dello 0,5% del bilancio federale statunitense, eppure nell’anno fiscale 2025 il suo lavoro ha generato 73,7 miliardi di dollari di produzione economica negli Stati Uniti. Dal 1976 ha documentato oltre 2.400 tecnologie derivate, dai sensori delle fotocamere dei telefoni ai termometri auricolari a infrarossi. Esplorazione e scienza sono tra i migliori investimenti che abbiamo: ci mostrano da dove veniamo e migliorano la vita qui."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A NASA custa menos de meio por cento do orçamento federal dos EUA e, mesmo assim, no ano fiscal de 2025 seu trabalho gerou US$ 73,7 bilhões em produção econômica nos EUA. Desde 1976, documentou mais de 2.400 tecnologias derivadas, de sensores de câmera de celular a termômetros de ouvido infravermelhos. Exploração e ciência estão entre os melhores investimentos que temos: mostram de onde viemos e tornam a vida aqui melhor."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA обходится менее чем в полпроцента федерального бюджета США, но в 2025 финансовом году её работа принесла экономике США 73,7 млрд долларов. С 1976 года она описала более 2400 технологий, нашедших применение на Земле, — от сенсоров камер телефонов до инфракрасных ушных термометров. Исследования и наука — одни из самых выгодных наших вложений: они показывают, откуда мы пришли, и делают жизнь здесь лучше."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA 的花费不到美国联邦预算的百分之零点五，但在 2025 财年，它的工作为美国带来了 737 亿美元的经济产出。自 1976 年以来，它记录了 2,400 多项衍生技术，从手机相机传感器到红外耳温计。探索与科学是我们最划算的投资之一：它们告诉我们从何而来，也让这里的生活更美好。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA の予算は米国連邦予算の 0.5% にも満たないのに、2025 会計年度には米国で 737 億ドルの経済効果を生みました。1976 年以来、スマートフォンのカメラセンサーから赤外線耳式体温計まで、2,400 を超えるスピンオフ技術を記録しています。探査と科学は最もお得な投資のひとつ。私たちがどこから来たのかを教え、ここでの暮らしをより良くしてくれます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA에 드는 비용은 미국 연방 예산의 0.5%도 되지 않지만, 2025 회계연도에 미국에서 737억 달러의 경제적 산출을 만들어 냈습니다. 1976년 이후 휴대폰 카메라 센서부터 적외선 귀 체온계까지 2,400개가 넘는 파생 기술을 기록했습니다. 탐사와 과학은 우리가 가진 가장 가치 있는 투자 중 하나입니다. 우리가 어디에서 왔는지 보여 주고 이곳의 삶을 더 낫게 만들어 줍니다."
+          }
+        }
+      }
+    },
+    "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex"
+          }
+        }
+      }
+    },
+    "News Release": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressemitteilung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Communiqué de presse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nota de prensa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comunicato stampa"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comunicado à imprensa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пресс-релиз"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新闻稿"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ニュースリリース"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보도 자료"
+          }
+        }
+      }
+    },
+    "One of the first images from NASA's Nancy Grace Roman Space Telescope, released December 7, 2026.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine der ersten Aufnahmen des Nancy-Grace-Roman-Weltraumteleskops der NASA, veröffentlicht am 7. Dezember 2026."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’une des premières images du télescope spatial Nancy Grace Roman de la NASA, publiée le 7 décembre 2026."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una de las primeras imágenes del telescopio espacial Nancy Grace Roman de la NASA, publicada el 7 de diciembre de 2026."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una delle prime immagini del telescopio spaziale Nancy Grace Roman della NASA, pubblicata il 7 dicembre 2026."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma das primeiras imagens do telescópio espacial Nancy Grace Roman da NASA, divulgada em 7 de dezembro de 2026."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Одно из первых изображений космического телескопа NASA имени Нэнси Грейс Роман, опубликованное 7 декабря 2026 года."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA 南希·格雷斯·罗曼太空望远镜最早的图像之一，发布于 2026 年 12 月 7 日。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA のナンシー・グレース・ローマン宇宙望遠鏡による最初期の画像のひとつ。2026 年 12 月 7 日公開。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NASA 낸시 그레이스 로먼 우주망원경의 첫 이미지 중 하나로, 2026년 12월 7일에 공개되었습니다."
+          }
+        }
+      }
+    },
+    "Pinch to zoom, twist to rotate": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kneifen zum Zoomen, Drehen zum Rotieren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pincez pour zoomer, tournez pour pivoter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pellizca para hacer zoom, gira para rotar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pizzica per lo zoom, ruota con due dita"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pince para dar zoom, gire para rotacionar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сведите пальцы для масштаба, поверните для вращения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双指捏合缩放，旋转双指转动"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピンチでズーム、ひねって回転"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "핀치로 확대/축소, 비틀어서 회전"
+          }
+        }
+      }
+    },
+    "Reset view": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansicht zurücksetzen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser la vue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer vista"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina vista"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir visualização"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить вид"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置视图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示をリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보기 재설정"
+          }
+        }
+      }
+    },
+    "Reset View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansicht zurücksetzen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser la vue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restablecer vista"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina vista"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redefinir visualização"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить вид"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重置视图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示をリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보기 재설정"
+          }
+        }
+      }
+    },
+    "Reset View glides back to the whole Carina Nebula Complex, upright. Momentum lets zooms, turns and glides coast to a gentle stop.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Ansicht zurücksetzen“ gleitet zurück zum ganzen Carinanebel-Komplex, aufrecht. Schwung lässt Zoomen, Drehen und Gleiten sanft auslaufen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Réinitialiser la vue » revient en douceur à tout le complexe de la nébuleuse de la Carène, à l’endroit. L’élan laisse les zooms, rotations et glissades s’arrêter en douceur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Restablecer vista» vuelve suavemente a todo el complejo de la nebulosa de Carina, derecho. La inercia deja que los zooms, giros y deslizamientos se detengan con suavidad."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Ripristina vista» torna dolcemente all’intero complesso della Nebulosa della Carena, dritto. Lo slancio fa terminare dolcemente zoom, rotazioni e planate."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Redefinir visualização” volta suavemente ao complexo inteiro da Nebulosa de Carina, na posição normal. A inércia faz zooms, giros e deslizes pararem suavemente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Сбросить вид» плавно возвращает к полному виду комплекса туманности Киля без поворота. Инерция позволяет масштабированию, поворотам и скольжению мягко затухать."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“重置视图”会平滑回到端正的整个船底座星云复合体。惯性让缩放、旋转和滑行平缓停下。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「表示をリセット」で、りゅうこつ座大星雲複合体全体が正しい向きで表示される位置へなめらかに戻ります。慣性をオンにすると、ズーム・回転・滑空がゆるやかに止まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘보기 재설정’은 바로 선 용골자리 성운 복합체 전체 화면으로 부드럽게 돌아갑니다. 관성은 확대, 회전, 활공이 부드럽게 멈추도록 합니다."
+          }
+        }
+      }
+    },
+    "Rest a finger on the sky to open settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege einen Finger auf den Himmel, um die Einstellungen zu öffnen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez un doigt sur le ciel pour ouvrir les réglages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya un dedo en el cielo para abrir los ajustes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appoggia un dito sul cielo per aprire le impostazioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoie um dedo no céu para abrir os ajustes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Положите палец на небо, чтобы открыть настройки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将一根手指放在星空上即可打开设置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空に指を置くと設定が開きます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "하늘에 손가락을 올려 설정 열기"
+          }
+        }
+      }
+    },
+    "Rest a finger to aim": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finger auflegen zum Zielen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez un doigt pour viser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya un dedo para apuntar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appoggia un dito per mirare"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoie um dedo para mirar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Положите палец, чтобы прицелиться"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放一根手指来瞄准"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指を置いてねらう"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손가락을 올려 조준"
+          }
+        }
+      }
+    },
+    "Rest a finger to open Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finger auflegen für die Einstellungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez un doigt pour ouvrir les réglages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya un dedo para abrir los ajustes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appoggia un dito per aprire le impostazioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoie um dedo para abrir os ajustes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Положите палец, чтобы открыть настройки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放一根手指来打开设置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "指を置いて設定を開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "손가락을 올려 설정 열기"
+          }
+        }
+      }
+    },
+    "Restore Defaults": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard wiederherstellen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rétablir les valeurs par défaut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar valores"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ripristina predefiniti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restaurar padrões"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановить по умолчанию"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复默认设置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "デフォルトに戻す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기본값 복원"
+          }
+        }
+      }
+    },
+    "Reverse Dive Direction": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sturzflugrichtung umkehren"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverser le sens du piqué"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invertir dirección del picado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverti direzione della picchiata"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inverter direção do mergulho"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обратное направление пике"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "反转俯冲方向"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "急降下の方向を反転"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "급강하 방향 반전"
+          }
+        }
+      }
+    },
+    "Right": {
+      "comment": "Screen edge nearest the person",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechts"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Droite"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A destra"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direita"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Правый"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右边缘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오른쪽"
+          }
+        }
+      }
+    },
+    "Roman captured this 1.3-billion-pixel mosaic in about 9 hours of observing. It holds over 2 million stars across roughly 19,000 square light-years, about 7,500 light-years from Earth. Roman's infrared vision sees through dust that hides much of this region from visible-light telescopes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roman nahm dieses Mosaik mit 1,3 Milliarden Pixeln in rund 9 Stunden Beobachtungszeit auf. Es enthält über 2 Millionen Sterne auf etwa 19.000 Quadratlichtjahren, rund 7.500 Lichtjahre von der Erde entfernt. Romans Infrarotblick durchdringt Staub, der große Teile dieser Region vor Teleskopen für sichtbares Licht verbirgt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roman a capturé cette mosaïque de 1,3 milliard de pixels en environ 9 heures d’observation. Elle contient plus de 2 millions d’étoiles sur environ 19 000 années-lumière carrées, à quelque 7 500 années-lumière de la Terre. La vision infrarouge de Roman perce la poussière qui cache une grande partie de cette région aux télescopes en lumière visible."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roman captó este mosaico de 1300 millones de píxeles en unas 9 horas de observación. Contiene más de 2 millones de estrellas en unos 19.000 años luz cuadrados, a unos 7500 años luz de la Tierra. La visión infrarroja de Roman atraviesa el polvo que oculta gran parte de esta región a los telescopios de luz visible."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roman ha catturato questo mosaico da 1,3 miliardi di pixel in circa 9 ore di osservazione. Contiene oltre 2 milioni di stelle in circa 19.000 anni luce quadrati, a circa 7.500 anni luce dalla Terra. La vista infrarossa di Roman attraversa la polvere che nasconde gran parte di questa regione ai telescopi a luce visibile."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Roman capturou este mosaico de 1,3 bilhão de pixels em cerca de 9 horas de observação. Ele reúne mais de 2 milhões de estrelas em cerca de 19.000 anos-luz quadrados, a cerca de 7.500 anos-luz da Terra. A visão infravermelha do Roman atravessa a poeira que esconde boa parte desta região dos telescópios de luz visível."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Роман» снял эту мозаику в 1,3 миллиарда пикселей примерно за 9 часов наблюдений. На ней более 2 миллионов звёзд на площади около 19 000 квадратных световых лет, на расстоянии около 7500 световых лет от Земли. Инфракрасное зрение «Романа» проникает сквозь пыль, скрывающую большую часть этой области от телескопов видимого света."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "罗曼望远镜用约 9 小时的观测拍下了这幅 13 亿像素的拼接图。图中有 200 多万颗恒星，覆盖约 19,000 平方光年，距地球约 7,500 光年。罗曼的红外视野能穿透尘埃，而这些尘埃让可见光望远镜看不到该区域的大部分。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ローマンは約 9 時間の観測で、この 13 億ピクセルのモザイク画像を撮影しました。約 1 万 9,000 平方光年の範囲に 200 万個を超える星が写っており、地球から約 7,500 光年の距離にあります。ローマンの赤外線の目は、可視光望遠鏡からこの領域の大半を隠すちりを見通します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "로먼은 약 9시간의 관측으로 이 13억 픽셀 모자이크를 촬영했습니다. 약 19,000제곱광년에 걸쳐 200만 개가 넘는 별이 담겨 있으며, 지구에서 약 7,500광년 떨어져 있습니다. 로먼의 적외선 시야는 가시광선 망원경으로는 이 영역 대부분을 가리는 먼지를 꿰뚫어 봅니다."
+          }
+        }
+      }
+    },
+    "Sensitivity": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empfindlichkeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilité"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilidad"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilità"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sensibilidade"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чувствительность"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "灵敏度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感度"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감도"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정"
+          }
+        }
+      }
+    },
+    "Settings > Reset View glides back to the whole Carina Nebula Complex, upright.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen > Ansicht zurücksetzen gleitet zurück zum ganzen Carinanebel-Komplex, aufrecht."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages > Réinitialiser la vue revient en douceur à tout le complexe de la nébuleuse de la Carène, à l’endroit."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes > Restablecer vista vuelve suavemente a todo el complejo de la nebulosa de Carina, derecho."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impostazioni > Ripristina vista torna dolcemente all’intero complesso della Nebulosa della Carena, dritto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes > Redefinir visualização volta suavemente ao complexo inteiro da Nebulosa de Carina, na posição normal."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки > Сбросить вид плавно возвращает к полному виду комплекса туманности Киля без поворота."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 > 重置视图会平滑回到端正的整个船底座星云复合体。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 > 表示をリセット で、りゅうこつ座大星雲複合体全体が正しい向きで表示される位置へなめらかに戻ります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정 > 보기 재설정은 바로 선 용골자리 성운 복합체 전체 화면으로 부드럽게 돌아갑니다."
+          }
+        }
+      }
+    },
+    "Spinoffs": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spin-offs"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technologies dérivées"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnologías derivadas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnologie derivate"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tecnologias derivadas"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Технологии для Земли"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "衍生技术"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スピンオフ技術"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파생 기술"
+          }
+        }
+      }
+    },
+    "Switch Holding Style to Tabletop, then lift the far edge to dive and the near edge to climb.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stelle die Haltung auf „Tisch“ und hebe dann den fernen Rand an, um abzutauchen, und den nahen Rand, um aufzusteigen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passez la tenue sur « Sur table », puis soulevez le bord éloigné pour plonger et le bord proche pour remonter."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cambia la forma de sujetar a «Sobre la mesa» y luego levanta el borde lejano para lanzarte y el cercano para subir."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imposta l’impugnatura su «Sul tavolo», poi solleva il bordo lontano per tuffarti e quello vicino per risalire."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mude a forma de segurar para “Na mesa” e levante a borda distante para mergulhar e a próxima para subir."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите способ «На столе», затем поднимайте дальний край для пике и ближний — для подъёма."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将握持方式切换为“桌面”，然后抬起远端边缘俯冲，抬起近端边缘上升。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "持ち方を「テーブル」に切り替え、奥の辺を持ち上げると急降下、手前の辺を持ち上げると上昇します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잡는 방식을 ‘탁자’로 바꾼 다음, 먼 가장자리를 들면 급강하하고 가까운 가장자리를 들면 상승합니다."
+          }
+        }
+      }
+    },
+    "Swoop Into Turns": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Kurven schwingen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virer en plongeant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Virar al girar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vira in curva"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curvas ao mergulhar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Плавные виражи"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "俯冲转弯"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "旋回しながら急降下"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선회하며 급강하"
+          }
+        }
+      }
+    },
+    "Tabletop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tisch"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur table"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobre la mesa"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sul tavolo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na mesa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На столе"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "桌面"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "テーブル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탁자"
+          }
+        }
+      }
+    },
+    "Tabletop treats lying flat as level. Lift the far edge to dive and the near edge to climb. The edge nearest you glows briefly; tilt directions are measured from it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Tisch“ behandelt flaches Liegen als waagerecht. Hebe den fernen Rand an, um abzutauchen, und den nahen Rand, um aufzusteigen. Der dir nächste Rand leuchtet kurz auf; die Neigungsrichtungen beziehen sich auf ihn."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Sur table » considère la position à plat comme horizontale. Soulevez le bord éloigné pour plonger et le bord proche pour remonter. Le bord le plus proche de vous s’illumine brièvement ; les directions d’inclinaison sont mesurées à partir de lui."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Sobre la mesa» toma como nivel la posición plana. Levanta el borde lejano para lanzarte y el cercano para subir. El borde más cercano a ti brilla un momento; las direcciones de inclinación se miden desde él."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Sul tavolo» considera in piano la posizione distesa. Solleva il bordo lontano per tuffarti e quello vicino per risalire. Il bordo più vicino a te si illumina brevemente; le direzioni di inclinazione si misurano da lì."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Na mesa” considera nivelada a posição deitada. Levante a borda distante para mergulhar e a próxima para subir. A borda mais próxima de você brilha por um instante; as direções de inclinação são medidas a partir dela."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим «На столе» считает горизонтальным положение лёжа. Поднимайте дальний край для пике и ближний — для подъёма. Ближайший к вам край ненадолго светится; направления наклона отсчитываются от него."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“桌面”将平放视为水平。抬起远端边缘俯冲，抬起近端边缘上升。离你最近的边缘会短暂发光；倾斜方向以它为基准。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「テーブル」では平らに置いた状態を水平とみなします。奥の辺を持ち上げると急降下、手前の辺を持ち上げると上昇します。手前の辺が少しの間光り、傾きの方向はその辺を基準にします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘탁자’는 평평하게 놓인 상태를 수평으로 간주합니다. 먼 가장자리를 들면 급강하하고 가까운 가장자리를 들면 상승합니다. 가장 가까운 가장자리가 잠시 빛나며, 기울기 방향은 그 가장자리를 기준으로 합니다."
+          }
+        }
+      }
+    },
+    "Tap to zoom in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippen zum Hineinzoomen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez pour zoomer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para acercar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca per ingrandire"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para aproximar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь, чтобы приблизить"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点以放大"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップでズームイン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭하여 확대"
+          }
+        }
+      }
+    },
+    "Thank you to NASA, the Space Telescope Science Institute, Caltech/IPAC, and the Roman team for making this image freely available. Carina Glide is an independent app and is not affiliated with or endorsed by NASA.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke an die NASA, das Space Telescope Science Institute, Caltech/IPAC und das Roman-Team, dass sie dieses Bild frei zugänglich machen. Carina Glide ist eine unabhängige App und nicht mit der NASA verbunden oder von ihr unterstützt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci à la NASA, au Space Telescope Science Institute, à Caltech/IPAC et à l’équipe Roman de rendre cette image librement accessible. Carina Glide est une app indépendante, ni affiliée à la NASA ni approuvée par elle."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias a la NASA, al Space Telescope Science Institute, a Caltech/IPAC y al equipo de Roman por poner esta imagen a libre disposición. Carina Glide es una app independiente, sin afiliación ni respaldo de la NASA."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grazie alla NASA, allo Space Telescope Science Institute, a Caltech/IPAC e al team di Roman per aver reso liberamente disponibile questa immagine. Carina Glide è un’app indipendente, non affiliata né approvata dalla NASA."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado à NASA, ao Space Telescope Science Institute, à Caltech/IPAC e à equipe do Roman por disponibilizarem esta imagem livremente. O Carina Glide é um app independente, sem afiliação ou endosso da NASA."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Спасибо NASA, Space Telescope Science Institute, Caltech/IPAC и команде «Романа» за свободный доступ к этому изображению. Carina Glide — независимое приложение, не связанное с NASA и не одобренное ею."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感谢 NASA、空间望远镜科学研究所、Caltech/IPAC 和罗曼团队免费公开这幅图像。Carina Glide 是一款独立应用，与 NASA 无关联，也未获其认可。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この画像を自由に公開してくれた NASA、宇宙望遠鏡科学研究所、Caltech/IPAC、ローマンチームに感謝します。Carina Glide は NASA とは提携しておらず、承認も受けていない独立したアプリです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 이미지를 자유롭게 공개해 준 NASA, 우주망원경과학연구소, Caltech/IPAC, 로먼 팀에 감사드립니다. Carina Glide는 NASA와 제휴하거나 NASA의 승인을 받지 않은 독립 앱입니다."
+          }
+        }
+      }
+    },
+    "The full Carina Nebula Complex mosaic": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das vollständige Mosaik des Carinanebel-Komplexes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La mosaïque complète du complexe de la nébuleuse de la Carène"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El mosaico completo del complejo de la nebulosa de Carina"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il mosaico completo del complesso della Nebulosa della Carena"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O mosaico completo do complexo da Nebulosa de Carina"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полная мозаика комплекса туманности Киля"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "船底座星云复合体完整拼接图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りゅうこつ座大星雲複合体のモザイク全体"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "용골자리 성운 복합체 전체 모자이크"
+          }
+        }
+      }
+    },
+    "The glowing edge is nearest you": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der leuchtende Rand ist dir am nächsten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le bord lumineux est le plus proche de vous"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El borde que brilla es el más cercano a ti"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il bordo luminoso è il più vicino a te"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A borda que brilha é a mais próxima de você"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Светящийся край ближе всего к вам"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "发光的边缘离你最近"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光る辺がいちばん手前です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "빛나는 가장자리가 가장 가까운 쪽입니다"
+          }
+        }
+      }
+    },
+    "The great bubble near the center is Gum 31, carved out by intense radiation from the young stars of the open cluster NGC 3324.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die große Blase nahe der Mitte ist Gum 31, ausgehöhlt durch die intensive Strahlung der jungen Sterne des offenen Sternhaufens NGC 3324."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grande bulle près du centre est Gum 31, creusée par le rayonnement intense des jeunes étoiles de l’amas ouvert NGC 3324."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La gran burbuja cerca del centro es Gum 31, excavada por la intensa radiación de las estrellas jóvenes del cúmulo abierto NGC 3324."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La grande bolla vicino al centro è Gum 31, scavata dalla radiazione intensa delle giovani stelle dell’ammasso aperto NGC 3324."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A grande bolha perto do centro é Gum 31, escavada pela intensa radiação das estrelas jovens do aglomerado aberto NGC 3324."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Большой пузырь у центра — Gum 31, выдутый мощным излучением молодых звёзд рассеянного скопления NGC 3324."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中心附近的大气泡是 Gum 31，由疏散星团 NGC 3324 中年轻恒星的强烈辐射吹出。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中心近くの大きな泡は Gum 31。散開星団 NGC 3324 の若い星々が放つ強い放射によって削り出されたものです。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "중앙 근처의 큰 거품은 Gum 31로, 산개성단 NGC 3324의 젊은 별들이 내뿜는 강한 복사가 깎아 낸 것입니다."
+          }
+        }
+      }
+    },
+    "The small ring near the edge shows your tilt. When the dot sits in the center, you are hovering in place.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kleine Ring am Rand zeigt deine Neigung. Sitzt der Punkt in der Mitte, schwebst du auf der Stelle."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le petit anneau près du bord indique votre inclinaison. Quand le point est au centre, vous êtes en vol stationnaire."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El pequeño anillo junto al borde muestra tu inclinación. Cuando el punto está en el centro, estás quieto en el aire."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il piccolo anello vicino al bordo mostra la tua inclinazione. Quando il punto è al centro, resti sospeso sul posto."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O pequeno anel perto da borda mostra sua inclinação. Quando o ponto fica no centro, você está parado no ar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Маленькое кольцо у края показывает наклон. Когда точка в центре, вы зависаете на месте."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "边缘附近的小圆环显示你的倾斜程度。圆点位于中心时，你就悬停不动。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端の近くの小さなリングが傾きを示します。点が中央にあるときは、その場でホバリングしています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가장자리 근처의 작은 고리가 기울기를 보여 줍니다. 점이 가운데에 있으면 제자리에 떠 있는 상태입니다."
+          }
+        }
+      }
+    },
+    "The spot you tap glides to the center.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die angetippte Stelle gleitet in die Mitte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le point touché glisse vers le centre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El punto que tocas se desliza al centro."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il punto toccato scivola al centro."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O ponto tocado desliza para o centro."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Точка касания плавно смещается в центр."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你轻点的位置会滑到中央。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップした場所が中央へなめらかに移動します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "탭한 지점이 가운데로 부드럽게 이동합니다."
+          }
+        }
+      }
+    },
+    "Tilt": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neigung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinaison"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinación"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinazione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinação"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наклон"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倾斜"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾き"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울이기"
+          }
+        }
+      }
+    },
+    "Tilt directions are measured from the edge that glows briefly at launch. Change it in Settings under Edge Nearest You.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Neigungsrichtungen beziehen sich auf den Rand, der beim Start kurz aufleuchtet. Ändere ihn in den Einstellungen unter „Dir nächster Rand“."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les directions d’inclinaison sont mesurées à partir du bord qui s’illumine brièvement au lancement. Modifiez-le dans Réglages, sous Bord le plus proche de vous."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las direcciones de inclinación se miden desde el borde que brilla un momento al abrir la app. Cámbialo en Ajustes, en Borde más cercano a ti."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le direzioni di inclinazione si misurano dal bordo che si illumina brevemente all’avvio. Cambialo in Impostazioni, alla voce Bordo più vicino a te."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As direções de inclinação são medidas a partir da borda que brilha por um instante ao abrir o app. Mude em Ajustes, em Borda mais próxima de você."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Направления наклона отсчитываются от края, который ненадолго светится при запуске. Измените его в Настройках, в пункте «Ближайший к вам край»."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倾斜方向以启动时短暂发光的边缘为基准。可在设置的“离你最近的边缘”中更改。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾きの方向は、起動時に少しの間光る辺を基準にします。設定の「手前の辺」で変更できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울기 방향은 실행할 때 잠시 빛나는 가장자리를 기준으로 합니다. 설정의 ‘가장 가까운 가장자리’에서 바꿀 수 있습니다."
+          }
+        }
+      }
+    },
+    "Tilt forward to dive": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach vorne neigen zum Abtauchen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinez vers l’avant pour plonger"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina hacia delante para lanzarte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina in avanti per tuffarti"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incline para a frente para mergulhar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наклоните вперёд для пике"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向前倾斜即可俯冲"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前に傾けて急降下"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앞으로 기울여 급강하"
+          }
+        }
+      }
+    },
+    "Tilt Indicator": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neigungsanzeige"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicateur d’inclinaison"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicador de inclinación"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicatore di inclinazione"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indicador de inclinação"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Индикатор наклона"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倾斜指示器"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾きインジケータ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울기 표시기"
+          }
+        }
+      }
+    },
+    "Tilt sideways to glide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seitlich neigen zum Gleiten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclinez sur le côté pour glisser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina de lado para deslizarte"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclina di lato per planare"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incline para o lado para deslizar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Наклоните вбок для скольжения"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向侧面倾斜即可滑行"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "横に傾けて滑空"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "옆으로 기울여 활공"
+          }
+        }
+      }
+    },
+    "Tilt to Fly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fliegen durch Neigen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voler en inclinant"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volar inclinando"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vola inclinando"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voar inclinando"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Полёт наклоном"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "倾斜飞行"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傾けて飛ぶ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기울여서 날기"
+          }
+        }
+      }
+    },
+    "Top": {
+      "comment": "Screen edge nearest the person",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oben"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haut"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arriba"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In alto"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Superior"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Верхний"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上边缘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "위쪽"
+          }
+        }
+      }
+    },
+    "Touch": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berührung"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toucher"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tacto"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocco"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Касания"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触控"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タッチ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "터치"
+          }
+        }
+      }
+    },
+    "Two-finger tap to re-level": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit zwei Fingern tippen zum Ausrichten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez à deux doigts pour remettre à niveau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca con dos dedos para nivelar"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tocca con due dita per rimettere in piano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque com dois dedos para nivelar"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коснитесь двумя пальцами, чтобы выровнять"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两指轻点重新调平"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 本指タップで水平をリセット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 손가락 탭으로 수평 맞추기"
+          }
+        }
+      }
+    },
+    "Uncharted space": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unerforschtes All"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espace inexploré"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espacio inexplorado"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spazio inesplorato"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Espaço inexplorado"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизведанный космос"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知太空"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知の宇宙"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "미지의 우주"
+          }
+        }
+      }
+    },
+    "Video tour of the Carina Nebula Complex": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videotour durch den Carinanebel-Komplex"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visite vidéo du complexe de la nébuleuse de la Carène"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recorrido en vídeo por el complejo de la nebulosa de Carina"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour video del complesso della Nebulosa della Carena"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tour em vídeo pelo complexo da Nebulosa de Carina"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видеоэкскурсия по комплексу туманности Киля"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "船底座星云复合体视频导览"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "りゅうこつ座大星雲複合体のビデオツアー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "용골자리 성운 복합체 영상 투어"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ansicht"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vue"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visualização"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вид"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "视图"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보기"
+          }
+        }
+      }
+    },
+    "With Momentum on, quick pinches and twists coast to a gentle stop.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Schwung laufen schnelles Kneifen und Drehen sanft aus."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec l’élan activé, les pincements et rotations rapides s’arrêtent en douceur."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con la inercia activada, los pellizcos y giros rápidos se detienen con suavidad."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con lo slancio attivo, pizzichi e rotazioni rapide si fermano dolcemente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com a inércia ativada, pinças e giros rápidos param suavemente."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С включённой инерцией быстрые сведения пальцев и повороты мягко затухают."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启惯性后，快速的捏合和旋转会平缓停下。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "慣性をオンにすると、すばやいピンチやひねりがゆるやかに止まります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "관성을 켜면 빠른 핀치와 비틀기가 부드럽게 멈춥니다."
+          }
+        }
+      }
+    },
+    "Zoom Speed": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoomgeschwindigkeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vitesse de zoom"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidad de zoom"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocità di zoom"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velocidade do zoom"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скорость масштабирования"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩放速度"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ズームスピード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확대/축소 속도"
+          }
+        }
+      }
+    },
+    "Zoomable image, description, and downloads": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoombares Bild, Beschreibung und Downloads"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image zoomable, description et téléchargements"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagen ampliable, descripción y descargas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immagine ingrandibile, descrizione e download"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem ampliável, descrição e downloads"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Масштабируемое изображение, описание и загрузки"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可缩放图像、说明和下载"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拡大できる画像、説明、ダウンロード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확대 가능한 이미지, 설명 및 다운로드"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.3"
+}

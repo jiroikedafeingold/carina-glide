@@ -62,9 +62,11 @@ final class UnchartedLabels {
     func install(contentLayer: CALayer, overlayLayer: CALayer, displayScale: CGFloat) {
         overviewOrnaments.addSublayer(overviewInk)
         contentLayer.addSublayer(overviewOrnaments)
-        addText("Here be\ndragons", center: cornerTextCenter, angle: -0.12, to: overviewInk,
+        addText(String(localized: "Here be\ndragons", comment: "Old-map inscription, two lines, drawn in uncharted areas"),
+                center: cornerTextCenter, angle: -0.12, to: overviewInk,
                 size: fontSize, scale: backingScale)
-        addText("Here be dragons", center: stripTextCenter, angle: .pi / 2, to: overviewInk,
+        addText(String(localized: "Here be dragons", comment: "Old-map inscription drawn in uncharted areas"),
+                center: stripTextCenter, angle: .pi / 2, to: overviewInk,
                 size: fontSize, scale: backingScale)
         addStroke(serpentPath(origin: serpentOrigin), width: lineWidth, to: overviewInk)
         for offset in [-2_650.0, 2_650.0] {
@@ -207,7 +209,8 @@ final class UnchartedLabels {
         inner.frame = deepLabel.bounds
         deepLabel.addSublayer(inner)
         let center = CGPoint(x: deepLabelSize.width / 2, y: deepLabelSize.height / 2 - 8)
-        addText("Here be dragons", center: center, angle: 0, to: inner, size: 17, scale: displayScale)
+        addText(String(localized: "Here be dragons", comment: "Old-map inscription drawn in uncharted areas"),
+                center: center, angle: 0, to: inner, size: 17, scale: displayScale)
         addStroke(wavePath(from: CGPoint(x: center.x - 34, y: center.y + 22), width: 68, amplitude: 2.5, waves: 3),
                   width: 0.9, to: inner)
     }

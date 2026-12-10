@@ -3,15 +3,19 @@
 
 Usage (after `source ~/Projects/AppStoreConnect/credentials.env`):
     python3 -I Scripts/app_store_setup.py configure   # pricing, availability, rights, age rating, TestFlight
+    python3 -I Scripts/app_store_setup.py duo         # upload iPhone Duo screenshots (fastlane can't yet)
     python3 -I Scripts/app_store_setup.py submit      # attach newest build and submit the version for review
 
 The app record itself and the App Privacy answers cannot be created through the API; they are
 done once in App Store Connect on the web (see fastlane/SUBMISSION.md).
 """
+import glob
+import hashlib
 import json
 import os
 import sys
 import time
+import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asc_api import call  # noqa: E402
@@ -186,6 +190,48 @@ def submit(app_id):
     ok(*call("PATCH", f"/v1/reviewSubmissions/{submission_id}", body), "SUBMITTED FOR REVIEW")
 
 
+DUO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fastlane", "screenshots_duo")
+
+
+def upload_duo_screenshots(app_id):
+    """fastlane deliver doesn't know iPhone Duo sizes yet, so upload them as APP_IPHONE_DUO sets."""
+    version = editable_version(app_id)
+    localizations = get_all(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations")
+    for localization in localizations:
+        locale = localization["attributes"]["locale"]
+        files = sorted(glob.glob(os.path.join(DUO_DIR, locale, "*.png")))
+        if not files:
+            continue
+        for existing in get_all(f"/v1/appStoreVersionLocalizations/{localization['id']}/appScreenshotSets"):
+            if existing["attributes"]["screenshotDisplayType"] == "APP_IPHONE_DUO":
+                call("DELETE", f"/v1/appScreenshotSets/{existing['id']}")
+        body = {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": "APP_IPHONE_DUO"},
+                         "relationships": {"appStoreVersionLocalization": {"data": {
+                             "type": "appStoreVersionLocalizations", "id": localization["id"]}}}}}
+        status, result = call("POST", "/v1/appScreenshotSets", body)
+        if not ok(status, result, f"{locale} iPhone Duo screenshot set"):
+            continue
+        set_id = result["data"]["id"]
+        for path in files:
+            data = open(path, "rb").read()
+            body = {"data": {"type": "appScreenshots",
+                             "attributes": {"fileName": os.path.basename(path), "fileSize": len(data)},
+                             "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": set_id}}}}}
+            status, result = call("POST", "/v1/appScreenshots", body)
+            if not ok(status, result, f"  reserve {os.path.basename(path)}"):
+                continue
+            shot = result["data"]
+            for operation in shot["attributes"]["uploadOperations"]:
+                chunk = data[operation["offset"]:operation["offset"] + operation["length"]]
+                request = urllib.request.Request(operation["url"], data=chunk, method=operation["method"])
+                for header in operation.get("requestHeaders", []):
+                    request.add_header(header["name"], header["value"])
+                urllib.request.urlopen(request).read()
+            body = {"data": {"type": "appScreenshots", "id": shot["id"],
+                             "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}}
+            ok(*call("PATCH", f"/v1/appScreenshots/{shot['id']}", body), f"  uploaded {os.path.basename(path)}")
+
+
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "configure"
     app_id = find_app()
@@ -196,6 +242,8 @@ def main():
         set_content_rights(app_id)
         set_age_rating(app_id)
         set_up_testflight(app_id)
+    elif command == "duo":
+        upload_duo_screenshots(app_id)
     elif command == "submit":
         submit(app_id)
     else:

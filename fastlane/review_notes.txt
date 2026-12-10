@@ -1,7 +1,7 @@
-Carina Glide is a viewer for NASA's public Roman Space Telescope image of the Carina Nebula. No account, login or network connection is needed; the image is bundled in the app.
+Carina Glide is a viewer for NASA's public Roman Space Telescope image of the Carina Nebula Complex. No account, login or network connection is needed; the image is bundled in the app.
 
 How to try it:
-- The app opens showing the whole nebula. Drag to pan, tap to zoom, pinch to zoom, twist to rotate.
+- The app opens showing the whole Carina Nebula Complex. Drag to pan, tap to zoom, pinch to zoom, twist to rotate.
 - Tilt the device forward to zoom in and back to zoom out; tilt sideways to glide. This needs a physical device (the simulator has no motion sensors).
 - To open Settings, rest one finger still on the image for about half a second without tilting, then tap the gear button that appears. Settings include How to Use, About the Image (credits and links to nasa.gov), tilt options and feedback toggles. VoiceOver users can also use the "Settings" action on the image.
 

@@ -5,7 +5,8 @@ import UIKit
 /// diving, down when climbing, and sideways when gliding. It fades out while the tilt is neutral.
 final class TiltIndicatorView: UIView {
     private let radius: CGFloat = 22
-    private let deadZoneFraction: CGFloat = 0.15
+    /// Matches the tilt dead zone (4.5 of 15 degrees), so the dot inside the small ring means "still".
+    private let deadZoneFraction: CGFloat = 0.3
     private let ring = CAShapeLayer()
     private let deadZoneRing = CAShapeLayer()
     private let bubble = CALayer()

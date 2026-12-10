@@ -91,6 +91,7 @@ struct ContentView: View {
         #endif
     }
 
+    #if os(iOS)
     private var settingsButton: some View {
         Button(action: openSettings) {
             Image(systemName: "gearshape.fill")
@@ -101,6 +102,7 @@ struct ContentView: View {
         .buttonBorderShape(.circle)
         .accessibilityLabel("Settings")
     }
+    #endif
 
     private func openSettings() {
         showHint = false
