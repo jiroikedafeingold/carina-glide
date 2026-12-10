@@ -43,6 +43,6 @@ Requires Python 3 with Pillow (`pip3 install Pillow`) and about 4 GB of free mem
 python3 -I Scripts/make_tiles.py "Source Image/carina_nebula_45680x28406.jpg" "Carina Explorer/Tiles"
 ```
 
-This writes 6,737 JPEG files (about 308 MB): a 6-level pyramid of 512-pixel tiles plus
+This writes 6,737 JPEG files (about 604 MB, quality 92 with full 4:4:4 color): a 6-level pyramid of 512-pixel tiles plus
 `carina_overview.jpg`. If you change the tile size or level count in the script, update the
 matching constants in `Carina Explorer/TilePyramid.swift`.

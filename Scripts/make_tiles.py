@@ -20,7 +20,12 @@ Image.MAX_IMAGE_PIXELS = None  # the source is 1.3 gigapixels; that is expected
 
 TILE = 512
 LEVELS = 6
-QUALITY = 85
+# NASA's original is near-lossless (quality ~99, full 4:4:4 color). Quality 92 with full color
+# resolution keeps the background grain and colored diffraction spikes visually identical to it at
+# full zoom; going higher costs much more size for no visible gain. 4:2:0 color subsampling was
+# measurably smearing small colored stars, so it is turned off.
+QUALITY = 92
+SUBSAMPLING = 0  # 4:4:4
 OVERVIEW_WIDTH = 2048
 
 source, destination = sys.argv[1], sys.argv[2]
@@ -42,14 +47,14 @@ for level in range(LEVELS):
             box = (column * TILE, row * TILE,
                    min((column + 1) * TILE, width), min((row + 1) * TILE, height))
             path = os.path.join(destination, f"carina_L{level}_{column}_{row}.jpg")
-            image.crop(box).save(path, "JPEG", quality=QUALITY)
+            image.crop(box).save(path, "JPEG", quality=QUALITY, subsampling=SUBSAMPLING, optimize=True)
     print(f"level {level}: {width}x{height}, {columns * rows} tiles, "
           f"{time.time() - start:.0f}s elapsed", flush=True)
 
     if width <= 4096 and not os.path.exists(os.path.join(destination, "carina_overview.jpg")):
         overview_height = round(height * OVERVIEW_WIDTH / width)
         image.resize((OVERVIEW_WIDTH, overview_height), Image.LANCZOS).save(
-            os.path.join(destination, "carina_overview.jpg"), "JPEG", quality=80)
+            os.path.join(destination, "carina_overview.jpg"), "JPEG", quality=90, subsampling=SUBSAMPLING, optimize=True)
         print("wrote overview", flush=True)
 
     if level < LEVELS - 1:

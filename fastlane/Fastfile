@@ -16,16 +16,21 @@ platform :ios do
     # fastlane's build_app reads project.pbxproj, which Xcode 27's project.xcproj format doesn't
     # have, so archive and export with xcodebuild directly.
     root = File.expand_path("..", __dir__)
+    # The archive and .ipa are each about the size of the tiles (~600 MB). Put them on the roomy
+    # external drive when it's connected; otherwise use build/ in the project.
+    out = ENV["CARINA_BUILD_DIR"] ||
+          (Dir.exist?("/Volumes/Sandisk") ? "/Volumes/Sandisk/CarinaGlideBuild" : File.join(root, "build"))
     auth = "-allowProvisioningUpdates -authenticationKeyPath '#{ENV.fetch('ASC_KEY_PATH')}' " \
            "-authenticationKeyID #{ENV.fetch('ASC_KEY_ID')} -authenticationKeyIssuerID #{ENV.fetch('ASC_ISSUER_ID')}"
-    sh("cd '#{root}' && rm -rf build && xcodebuild archive -project 'Carina Explorer.xcodeproj' " \
-       "-scheme 'Carina Explorer' -destination 'generic/platform=iOS' -archivePath build/CarinaGlide.xcarchive " \
+    sh("rm -rf '#{out}' && mkdir -p '#{out}'")
+    sh("cd '#{root}' && xcodebuild archive -project 'Carina Explorer.xcodeproj' " \
+       "-scheme 'Carina Explorer' -destination 'generic/platform=iOS' -archivePath '#{out}/CarinaGlide.xcarchive' " \
        "#{auth} -quiet")
-    sh("cd '#{root}' && xcodebuild -exportArchive -archivePath build/CarinaGlide.xcarchive " \
-       "-exportOptionsPlist fastlane/ExportOptions.plist -exportPath build #{auth}")
+    sh("cd '#{root}' && xcodebuild -exportArchive -archivePath '#{out}/CarinaGlide.xcarchive' " \
+       "-exportOptionsPlist fastlane/ExportOptions.plist -exportPath '#{out}' #{auth}")
     upload_to_testflight(
       api_key: api_key,
-      ipa: File.join(root, "build", "Carina Explorer.ipa"),
+      ipa: File.join(out, "Carina Explorer.ipa"),
       skip_waiting_for_build_processing: false,
       distribute_external: false,
       changelog: "Fly through NASA's Roman Space Telescope image of the Carina Nebula Complex. Try tilting to dive and glide, resting a finger to open Settings, and the In Hand and Tabletop modes."
