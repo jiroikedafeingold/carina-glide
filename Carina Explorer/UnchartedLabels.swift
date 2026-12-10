@@ -56,6 +56,11 @@ final class UnchartedLabels {
     private var lastSearch: CFTimeInterval = 0
     private var blankMask: BlankMask?
 
+    /// Whether an image point lies in a blank, unmapped area (false until the map has loaded).
+    func isBlank(_ imagePoint: CGPoint) -> Bool {
+        blankMask?.isBlank(imagePoint) ?? false
+    }
+
     // MARK: - Setup
 
     /// `contentLayer` is in image pixels; `overlayLayer` is in view points above the content.

@@ -29,6 +29,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     var onRestingHold: ((CGPoint) -> Void)?
     /// Called when the user starts any other interaction, so transient UI can get out of the way.
     var onInteraction: (() -> Void)?
+    /// Bookmarks, sharing and stroll requests from the SwiftUI side.
+    var controller: ExplorerController?
 
     private var scale: CGFloat = 1
     private var rotation: CGFloat = 0
@@ -77,6 +79,17 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private var lastTiltMode: TiltMode?
     private let nearEdgeHighlight = NearEdgeHighlight()
     private var lastNearEdge: ScreenEdge?
+
+    // Stroll: glide to a stop, linger, then move on.
+    private let strollTravel: CFTimeInterval = 3.2
+    private let strollLinger: CFTimeInterval = 5
+    private var strollNextAt: CFTimeInterval = 0
+    private var strollIndex = 0
+    private var wasStrolling = false
+    /// A view requested before the first layout (for example from a shared link at launch).
+    private var pendingFly: SavedView?
+    /// True when the current touch began by stopping a stroll; that touch only stops it.
+    private var touchStoppedStroll = false
     /// Seconds motion has been running; the near edge is detected once the reading settles.
     private var motionRunningFor = 0.0
     private var nearEdgeDetected = false
@@ -200,6 +213,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         constrainAndApply()
         // Re-fitting after a size change is housekeeping, not the user hitting an edge.
         limitHits.removeAll()
+        if let pending = pendingFly {
+            pendingFly = nil
+            fly(to: pending)
+        }
     }
 
     override func safeAreaInsetsDidChange() {
@@ -253,7 +270,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             zoomAnimation = nil
             zoomCoast = nil
             rotationCoast = nil
-            onInteraction?()
+            userInteracted()
         case .changed:
             translation = translation + gesture.translation(in: self)
             gesture.setTranslation(.zero, in: self)
@@ -269,7 +286,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let now = CACurrentMediaTime()
         switch gesture.state {
         case .began:
-            onInteraction?()
+            userInteracted()
             zoomCoast = nil
             pinchRate = 0
             lastPinchTime = now
@@ -299,7 +316,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     @objc private func handleRotation(_ gesture: UIRotationGestureRecognizer) {
         switch gesture.state {
         case .began:
-            onInteraction?()
+            userInteracted()
             rotationCoast = nil
         case .changed:
             rotate(by: gesture.rotation, about: gesture.location(in: self))
@@ -317,8 +334,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
 
     /// Zooms in a step and brings the tapped point to the center of the view.
     @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
-        guard CACurrentMediaTime() - fingerDownTime < maxTapDuration else { return }
-        onInteraction?()
+        guard CACurrentMediaTime() - fingerDownTime < maxTapDuration, !touchStoppedStroll else { return }
+        userInteracted()
         if scale >= maxScale {
             limitHits.insert(.zoomIn)
         }
@@ -330,10 +347,84 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func handleTwoFingerTap(_ gesture: UITapGestureRecognizer) {
-        onInteraction?()
+        userInteracted()
         tilt.recalibrate()
         indicator.show()
         nearEdgeHighlight.show(edge: nearEdge)
+    }
+
+    private func userInteracted() {
+        controller?.stroll = nil
+        onInteraction?()
+    }
+
+    // MARK: - Bookmarks and stroll
+
+    /// The view on screen as a position, zoom and rotation that can be saved or shared.
+    func currentSavedView() -> SavedView? {
+        guard lastLaidOutSize != .zero else { return nil }
+        let center = imagePoint(at: viewCenter)
+        let upright = atan2(sin(rotation), cos(rotation))
+        return SavedView(name: "",
+                         x: min(max(Double(center.x / imageSize.width), 0), 1),
+                         y: min(max(Double(center.y / imageSize.height), 0), 1),
+                         zoom: max(0, Double(log2(scale / minScale))),
+                         rotation: Double(upright * 180 / .pi))
+    }
+
+    /// Glides to a saved view. Before the first layout the request waits until sizes are known.
+    func fly(to view: SavedView, duration: CFTimeInterval = 1.6) {
+        guard lastLaidOutSize != .zero else {
+            pendingFly = view
+            return
+        }
+        let target = CGPoint(x: view.x * imageSize.width, y: view.y * imageSize.height)
+        let endScale = min(max(minScale * pow(2, CGFloat(view.zoom)), minScale), maxScale)
+        // Turn the shortest way round.
+        rotation = atan2(sin(rotation), cos(rotation))
+        var endRotation = CGFloat(view.rotation) * .pi / 180
+        endRotation = rotation + atan2(sin(endRotation - rotation), cos(endRotation - rotation))
+        animate(toCenter: target, scale: endScale, rotation: endRotation, duration: duration)
+    }
+
+    /// While strolling, glides to the next stop once the previous one has lingered long enough.
+    private func advanceStroll(route: StrollRoute) {
+        let now = CACurrentMediaTime()
+        guard zoomAnimation == nil, now >= strollNextAt else { return }
+        let stop: SavedView
+        switch route {
+        case .bookmarks:
+            let stops = controller?.strollStops ?? []
+            guard !stops.isEmpty else { controller?.stroll = nil; return }
+            stop = stops[strollIndex % stops.count]
+            strollIndex += 1
+        case .surprise:
+            stop = randomStrollStop()
+        }
+        fly(to: stop, duration: strollTravel)
+        strollNextAt = now + strollTravel + strollLinger
+    }
+
+    /// A random spot that is filled with nebula rather than blank survey edge.
+    private func randomStrollStop() -> SavedView {
+        for _ in 0..<60 {
+            let zoom = Double.random(in: 1.2...4.6)
+            let x = Double.random(in: 0.06...0.94)
+            let y = Double.random(in: 0.08...0.92)
+            let center = CGPoint(x: x * imageSize.width, y: y * imageSize.height)
+            let visibleScale = minScale * pow(2, CGFloat(zoom))
+            let halfWidth = bounds.width / (2 * visibleScale) * 0.85
+            let halfHeight = bounds.height / (2 * visibleScale) * 0.85
+            let probes = [center,
+                          CGPoint(x: center.x - halfWidth, y: center.y - halfHeight),
+                          CGPoint(x: center.x + halfWidth, y: center.y - halfHeight),
+                          CGPoint(x: center.x - halfWidth, y: center.y + halfHeight),
+                          CGPoint(x: center.x + halfWidth, y: center.y + halfHeight)]
+            if probes.allSatisfy({ !unchartedLabels.isBlank($0) }) {
+                return SavedView(name: "", x: x, y: y, zoom: zoom, rotation: 0)
+            }
+        }
+        return SavedView(name: "", x: 0.5, y: 0.5, zoom: 1.5, rotation: 0)
     }
 
     /// Glides back to the launch view: whole image height on screen, centered, unrotated.
@@ -369,6 +460,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     @objc private func handleFinger(_ gesture: UILongPressGestureRecognizer) {
         switch gesture.state {
         case .began:
+            touchStoppedStroll = controller?.stroll != nil
+            controller?.stroll = nil
             fingerDownTime = CACurrentMediaTime()
             fingerDownLocation = gesture.location(in: self)
             restingHoldFired = false
@@ -397,7 +490,21 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         feedback.update(hits: limitHits)
         limitHits.removeAll()
 
-        let input = readTilt(deltaTime: deltaTime)
+        var input = readTilt(deltaTime: deltaTime)
+        // A stroll flies itself; tilt is ignored until it ends.
+        let strollRoute = controller?.stroll
+        if strollRoute != nil {
+            input.zoom = 0
+            input.glide = 0
+        }
+        if let strollRoute {
+            if !wasStrolling {
+                strollNextAt = 0
+                strollIndex = 0
+            }
+            advanceStroll(route: strollRoute)
+        }
+        wasStrolling = strollRoute != nil
         indicator.isHidden = !(settings?.showTiltIndicator ?? true) || !tilt.isRunning
         indicator.update(pitchFraction: input.pitchFraction, rollFraction: input.rollFraction, deltaTime: deltaTime)
         zoomWasPinned = false

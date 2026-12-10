@@ -7,8 +7,14 @@ import UIKit
 struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(\.dismiss) private var dismiss
+    @Environment(BookmarkStore.self) private var bookmarks
+    /// Reads and moves the view behind the sheet, and runs strolls.
+    let controller: ExplorerController
     /// Asks the explorer to glide back to the launch view.
     var onResetView: () -> Void
+    @State private var strollRoute = StrollRoute.surprise
+    @State private var renaming: SavedView?
+    @State private var newName = ""
 
     var body: some View {
         @Bindable var settings = settings
@@ -21,6 +27,64 @@ struct SettingsView: View {
                     } label: {
                         CreditsRow()
                     }
+                }
+
+                Section {
+                    Button("Bookmark This View", systemImage: "bookmark") {
+                        guard var view = controller.currentView() else { return }
+                        view.name = String(localized: "Bookmark \(bookmarks.bookmarks.count + 1)",
+                                           comment: "Default name for a new bookmark; the number counts them")
+                        bookmarks.add(view)
+                    }
+                    if let link = controller.currentView()?.shareURL {
+                        ShareLink(item: link, subject: Text("Carina Glide"),
+                                  message: Text("A spot in the Carina Nebula Complex")) {
+                            Label("Share This View", systemImage: "square.and.arrow.up")
+                        }
+                    }
+                    ForEach(bookmarks.bookmarks) { bookmark in
+                        BookmarkRow(bookmark: bookmark) {
+                            controller.stroll = nil
+                            controller.flyTo(bookmark)
+                            dismiss()
+                        }
+                        .contextMenu {
+                            Button("Rename", systemImage: "pencil") {
+                                newName = bookmark.name
+                                renaming = bookmark
+                            }
+                            if let link = bookmark.shareURL {
+                                ShareLink("Share", item: link)
+                            }
+                            Button("Delete", systemImage: "trash", role: .destructive) {
+                                if let index = bookmarks.bookmarks.firstIndex(of: bookmark) {
+                                    bookmarks.remove(atOffsets: IndexSet(integer: index))
+                                }
+                            }
+                        }
+                    }
+                    .onDelete { bookmarks.remove(atOffsets: $0) }
+                } header: {
+                    Text("Bookmarks")
+                } footer: {
+                    Text("Shared links open right to the same spot and zoom in Carina Glide. Touch and hold a bookmark to rename or share it.")
+                }
+
+                Section {
+                    Picker("Stroll Through", selection: $strollRoute) {
+                        Text("Surprise Me").tag(StrollRoute.surprise)
+                        Text("My Bookmarks").tag(StrollRoute.bookmarks)
+                    }
+                    Button("Start Stroll", systemImage: "figure.walk") {
+                        controller.strollStops = bookmarks.bookmarks
+                        controller.stroll = strollRoute
+                        dismiss()
+                    }
+                    .disabled(strollRoute == .bookmarks && bookmarks.bookmarks.isEmpty)
+                } header: {
+                    Text("Stroll")
+                } footer: {
+                    Text("Glides from spot to spot on its own, lingering five seconds at each. Touch anywhere to stop.")
                 }
 
                 Section {
@@ -102,6 +166,16 @@ struct SettingsView: View {
                 }
             }
         }
+        .alert("Rename Bookmark", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField("Name", text: $newName)
+            Button("Save") {
+                if let renaming, !newName.trimmingCharacters(in: .whitespaces).isEmpty {
+                    bookmarks.rename(renaming, to: newName)
+                }
+                renaming = nil
+            }
+            Button("Cancel", role: .cancel) { renaming = nil }
+        }
         .presentationDetents([.medium, .large])
         // A solid-feeling material keeps text legible over the busy image behind the sheet.
         .presentationBackground(.thickMaterial)
@@ -132,6 +206,26 @@ private struct WhyItMattersNote: View {
             .font(.footnote)
         }
         .padding(.vertical, 4)
+    }
+}
+
+/// A saved view: its name and exact place in the image. Tapping flies there.
+private struct BookmarkRow: View {
+    let bookmark: SavedView
+    let open: () -> Void
+
+    var body: some View {
+        Button(action: open) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(bookmark.name)
+                    .foregroundStyle(Color.primary)
+                Text("Pixel \(bookmark.pixelX.formatted()), \(bookmark.pixelY.formatted()) · \(bookmark.magnification.formatted(.number.precision(.fractionLength(1))))×")
+                    .font(.footnote)
+                    .monospacedDigit()
+                    .foregroundStyle(Color.secondary)
+            }
+        }
+        .accessibilityHint("Flies to this bookmark")
     }
 }
 
@@ -308,7 +402,8 @@ struct ImageCreditsView: View {
 }
 
 #Preview {
-    SettingsView(onResetView: {})
+    SettingsView(controller: ExplorerController(), onResetView: {})
         .environment(AppSettings())
+        .environment(BookmarkStore())
 }
 #endif

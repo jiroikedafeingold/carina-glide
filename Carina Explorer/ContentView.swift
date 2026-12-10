@@ -11,11 +11,14 @@ struct ContentView: View {
     @State private var showSettings = false
     @State private var showHint = false
     @State private var resetRequest = 0
+    @State private var controller = ExplorerController()
+    @State private var showStrollNotice = false
 
     var body: some View {
         #if os(iOS)
         CarinaExplorerView(
             settings: settings,
+            controller: controller,
             resetRequest: resetRequest,
             onRestingHold: { location in
                 showHint = false
@@ -50,7 +53,17 @@ struct ContentView: View {
                         .position(buttonPosition(near: finger, in: geometry.size, avoiding: folds))
                         .transition(.scale(scale: 0.3).combined(with: .opacity))
                 }
-                if showHint {
+                if showStrollNotice {
+                Text("Strolling · touch anywhere to stop")
+                    .font(.footnote)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .glassEffect()
+                    .position(x: clearCenterX(in: geometry.size, avoiding: folds),
+                              y: geometry.size.height - 84)
+                    .transition(.opacity)
+            }
+            if showHint {
                     Text("Rest a finger on the sky to open settings")
                         .font(.footnote)
                         .multilineTextAlignment(.center)
@@ -78,11 +91,27 @@ struct ContentView: View {
             try? await Task.sleep(for: .seconds(5))
             withAnimation { showHint = false }
         }
+        .onChange(of: controller.stroll) { _, route in
+            withAnimation { showStrollNotice = route != nil }
+        }
+        .task(id: showStrollNotice) {
+            guard showStrollNotice else { return }
+            try? await Task.sleep(for: .seconds(4))
+            withAnimation { showStrollNotice = false }
+        }
+        .onOpenURL { url in
+            // Shared links (and universal links) open straight to the saved view.
+            if let view = SavedView(url: url) {
+                showSettings = false
+                controller.stroll = nil
+                controller.flyTo(view)
+            }
+        }
         .onChange(of: settings.keepScreenAwake, initial: true) { _, awake in
             UIApplication.shared.isIdleTimerDisabled = awake
         }
         .sheet(isPresented: $showSettings) {
-            SettingsView(onResetView: { resetRequest += 1 })
+            SettingsView(controller: controller, onResetView: { resetRequest += 1 })
         }
         .preferredColorScheme(.dark)
         #else
@@ -154,6 +183,7 @@ struct ContentView: View {
 #Preview {
     ContentView()
         .environment(AppSettings())
+        .environment(BookmarkStore())
 }
 
 #Playground {

@@ -13,6 +13,11 @@ OU PELO TOQUE
 - Uma inércia suave faz cada movimento parar com delicadeza.
 - Um toque suave e um brilho avisam quando você chega a uma borda ou ao limite do zoom.
 
+SALVE, COMPARTILHE E PASSEIE
+- Salve qualquer visualização e volte voando até ela.
+- Compartilhe um link que abre o Carina Glide exatamente naquele ponto.
+- Faça um passeio que desliza sozinho de um ponto a outro.
+
 FEITO PARA SER GOSTOSO DE USAR
 - Modos “Na mão” e “Na mesa”, com sensibilidade, velocidade de zoom e de deslize ajustáveis.
 - Escolha qual borda da tela fica mais perto de você; o app detecta automaticamente ao abrir.

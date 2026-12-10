@@ -37,6 +37,19 @@ struct HowToUseView: View {
                                detail: "Hold one finger still for a moment without tilting, then tap the gear that appears.")
             }
 
+            Section {
+                InstructionRow(icon: "bookmark", title: "Bookmark a view",
+                               detail: "Settings > Bookmark This View saves the exact spot, zoom and turn. Tap a bookmark to fly back to it.")
+                InstructionRow(icon: "square.and.arrow.up", title: "Share a view",
+                               detail: "Share This View sends a link that opens Carina Glide right at that spot. Without the app, the link shows a preview.")
+                InstructionRow(icon: "figure.walk", title: "Take a stroll",
+                               detail: "Start Stroll glides through your bookmarks or to surprise spots, lingering five seconds at each. Touch anywhere to stop.")
+            } header: {
+                Text("Bookmarks and Stroll")
+            } footer: {
+                Text("Every place is stored as an exact pixel in the 45,680 × 28,406 image, so a shared link lands on the same stars on any device.")
+            }
+
             Section("Good to Know") {
                 InstructionRow(icon: "iphone.radiowaves.left.and.right", title: "Edges and limits",
                                detail: "A soft tap and glow mean you have reached an edge of the image or the zoom limit.")

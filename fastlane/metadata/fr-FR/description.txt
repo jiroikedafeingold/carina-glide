@@ -13,6 +13,11 @@ OU AU TOUCHER
 - Un léger élan laisse chaque mouvement s’arrêter en douceur.
 - Un léger tapotement et une lueur vous indiquent un bord ou la limite de zoom.
 
+SIGNETS, PARTAGE ET BALADE
+- Mettez n’importe quelle vue en signet et revenez-y.
+- Partagez un lien qui ouvre Carina Glide exactement à cet endroit.
+- Lancez une balade qui glisse seule d’un endroit à l’autre.
+
 PENSÉ POUR ÊTRE AGRÉABLE
 - Modes « En main » et « Sur table », avec sensibilité, vitesse de zoom et vitesse de glisse réglables.
 - Choisissez le bord de l’écran le plus proche de vous ; l’app le détecte automatiquement à l’ouverture.

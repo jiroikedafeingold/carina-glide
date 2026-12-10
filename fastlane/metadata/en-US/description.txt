@@ -13,6 +13,11 @@ OR USE TOUCH
 - Gentle momentum lets every move coast to a soft stop.
 - A soft tap and glow tell you when you reach an edge or the zoom limit.
 
+SAVE, SHARE AND STROLL
+- Bookmark any view and fly back to it.
+- Share a link that opens Carina Glide right at that spot.
+- Take a stroll that glides from spot to spot on its own.
+
 MADE TO FEEL RIGHT
 - In Hand and Tabletop modes, with adjustable sensitivity, zoom speed and glide speed.
 - Choose which screen edge is nearest you; the app detects it automatically when it opens.
