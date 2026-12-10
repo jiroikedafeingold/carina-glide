@@ -312,7 +312,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         glideWasPinned = false
         let zoomSign: Double = settings?.invertZoom == true ? -1 : 1
         let zoomRate = input.zoom * zoomSign * (settings?.zoomSpeed ?? 0.9)
-        detectRestingHold(tiltZooming: zoomRate != 0)
+        // Only tilt that can actually move the view counts as aiming; leaning further out at full
+        // zoom-out (or in at full zoom-in) changes nothing, so it must not block the settings hold.
+        let tiltCanZoom = zoomRate > 0 ? scale < maxScale : zoomRate < 0 ? scale > minScale : false
+        detectRestingHold(tiltZooming: tiltCanZoom)
 
         // Two-finger gestures take over completely; the phone wobbles too much while pinching
         // for tilt to mean anything.
