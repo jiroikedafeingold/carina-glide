@@ -39,7 +39,7 @@ platform :ios do
       ipa: File.join(out, "Carina Explorer.ipa"),
       skip_waiting_for_build_processing: false,
       distribute_external: false,
-      changelog: "Fly through NASA's Roman Space Telescope image of the Carina Nebula Complex. Try tilting to dive and glide, resting a finger to open Settings, and the In Hand and Tabletop modes."
+      changelog: "New: five more of Roman's first images to download in Settings > Image: the Orion Nebula, the Milky Way core, the Large Magellanic Cloud, Fornax A and Abell 3128. Please try downloading, switching, removing, and bookmarks or shared links across images."
     )
   end
 
