@@ -114,7 +114,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         contentView.layer.addSublayer(overview)
 
         contentView.addSubview(TiledImageView())
-        unchartedLabels.install(in: contentView.layer)
+        unchartedLabels.install(contentLayer: contentView.layer, overlayLayer: layer,
+                                displayScale: traitCollection.displayScale)
         feedback.install(in: layer)
         addSubview(indicator)
     }
@@ -142,6 +143,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         displayLink?.invalidate()
         displayLink = nil
         if window != nil {
+            unchartedLabels.setDisplayScale(traitCollection.displayScale)
             let link = CADisplayLink(target: self, selector: #selector(tick))
             link.add(to: .main, forMode: .common)
             displayLink = link
@@ -358,7 +360,11 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             }
         }
 
-        guard changed else { return }
+        guard changed else {
+            // The view is still, but the deep-zoom inscription may be waiting to appear.
+            updateOrnaments()
+            return
+        }
         let unconstrained = translation
         constrainAndApply()
         // Hitting an image edge stops the momentum along that axis.
@@ -508,6 +514,17 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         return center - CGPoint(x: x, y: y).applying(matrix)
     }
 
+    private func updateOrnaments() {
+        let imageToView = contentMatrix(scale: scale, rotation: rotation)
+            .concatenating(CGAffineTransform(translationX: translation.x, y: translation.y))
+        // Pinning the inscription to the image must not animate implicitly.
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        unchartedLabels.update(scale: scale, minScale: minScale, imageToView: imageToView,
+                               rotation: rotation, viewBounds: bounds)
+        CATransaction.commit()
+    }
+
     /// Half extents of the (rotated) view footprint measured in image pixels.
     private func viewHalfExtentsInImage(scale: CGFloat, rotation: CGFloat) -> CGSize {
         let cosine = abs(cos(rotation))
@@ -538,7 +555,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let transform = contentMatrix(scale: scale, rotation: rotation)
             .concatenating(CGAffineTransform(translationX: translation.x, y: translation.y))
         contentView.layer.setAffineTransform(transform)
-        unchartedLabels.update(scale: scale, minScale: minScale)
+        updateOrnaments()
         CATransaction.commit()
     }
 }
