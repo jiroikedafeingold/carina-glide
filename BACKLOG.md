@@ -20,18 +20,10 @@ Also worth exposing alongside it: the full-tilt angle (currently 12 degrees forw
 
 Where the numbers live: `Carina Explorer/TiltNavigator.swift`, constants at the top.
 
-## Orion Nebula and Milky Way core
+## Done: Orion Nebula and Milky Way core
 
-Two more of Roman's first images, skipped for now (2026-12-10):
-
-- **Orion Nebula:** NASA's largest JPEG is 55,320 × 57,844 but heavily compressed (197 MB, 4:2:0
-  color). It might be worth tiling from the 4.8 GB TIFF instead.
-- **Milky Way core:** the 10-gigapixel original isn't offered. The largest download is half
-  scale (48,751 × 53,910 JPEG, or a 6.1 GB TIFF).
-
-Both are 2.6 to 3.2 gigapixels, so `make_tiles.py` would need 8 to 10 GB of memory, or slicing
-in strips, and probably a 7th pyramid level. Adding either one means a new entry in
-`RomanImage.swift`, a thumbnail, a line in `Scripts/make_asset_packs.sh`, and translations.
+Added 2026-12-10 as downloadable images, tiled from NASA's lossless TIFFs. The Milky Way core is
+NASA's half-scale release, because the 10-gigapixel original isn't offered for download.
 
 ## Zoomed-out "Here be dragons" for the downloadable images
 

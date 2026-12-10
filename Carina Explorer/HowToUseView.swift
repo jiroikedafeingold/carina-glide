@@ -9,7 +9,7 @@ struct HowToUseView: View {
                 Text("Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex. The original is 45,680 × 28,406 pixels, about 1.3 billion pixels in a 1.3 GB file, and every one of those pixels is built into the app. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.")
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 4)
-                Text("Three more of Roman's first images, the Large Magellanic Cloud, the merging galaxy Fornax A, and the galaxy cluster Abell 3128, are a download away. Choose one under Image in Settings.")
+                Text("Five more of Roman's first images are a download away: the Orion Nebula, the core of the Milky Way, the Large Magellanic Cloud, the merging galaxy Fornax A, and the galaxy cluster Abell 3128. Choose one under Image in Settings.")
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 4)
             }

@@ -49,23 +49,32 @@ matching constants in `Carina Explorer/TilePyramid.swift`.
 
 ## Downloadable images (asset packs)
 
-Besides the built-in Carina image, the app offers three more of Roman's first images: the Large
-Magellanic Cloud, Fornax A and Abell 3128. Each is an Apple-hosted, on-demand asset pack that
+Besides the built-in Carina image, the app offers five more of Roman's first images: the Orion
+Nebula, the Milky Way core (NASA's half-scale release), the Large Magellanic Cloud, Fornax A and
+Abell 3128. Each is an Apple-hosted, on-demand asset pack that
 people download from Settings > Image. The `ImageDownloader` extension lets the system manage
 those downloads, and the app and extension share the app group
 `group.com.jirofeingold.carinaglide`. The images and their credits are listed in
 `Carina Explorer/RomanImage.swift`.
 
-To build the packs, which needs about 7 GB of free space:
+To build the packs, which needs about 30 GB of free disk and 16 GB of memory:
 
 ```sh
-Scripts/make_asset_packs.sh            # default output: /Volumes/Sandisk/Builds/CarinaGlide/AssetPacks
+Scripts/make_asset_packs.sh                       # every image, into /Volumes/Sandisk/Builds/CarinaGlide/AssetPacks
+Scripts/make_asset_packs.sh "" orion milkyway     # just some images, default folder
 ```
 
-The script downloads NASA's full-resolution JPEGs, tiles them with `make_tiles.py`, and writes
-`lmc.aar`, `fornax.aar` and `abell.aar`. Upload these to App Store Connect (the app's Asset Packs
-page) before releasing a build that offers them. Pack IDs must match the image IDs in
-`RomanImage.swift`.
+The script downloads NASA's best full-resolution file for each image. For Orion and the Milky
+Way core that is the lossless TIFF, because NASA's JPEGs of those are heavily compressed. It
+tiles each with `make_tiles.py` and writes `<id>.aar`. Then upload the packs with:
+
+```sh
+source ~/Projects/AppStoreConnect/credentials.env
+python3 -I Scripts/app_store_setup.py asset-packs [folder] [image id ...]
+```
+
+Each upload adds a new version of the pack. Do this before releasing a build that offers it.
+Pack IDs must match the image IDs in `RomanImage.swift`.
 
 In the simulator, Debug builds also look for tiles in the app's `Documents/Images/<id>/` folder.
 That lets you try an image without a download server:

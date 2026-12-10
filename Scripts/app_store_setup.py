@@ -5,6 +5,7 @@ Usage (after `source ~/Projects/AppStoreConnect/credentials.env`):
     python3 -I Scripts/app_store_setup.py configure   # pricing, availability, rights, age rating, TestFlight
     python3 -I Scripts/app_store_setup.py duo         # upload iPhone Duo screenshots (fastlane can't yet)
     python3 -I Scripts/app_store_setup.py submit      # attach newest build and submit the version for review
+    python3 -I Scripts/app_store_setup.py asset-packs [folder] [id ...]  # upload .aar asset packs
 
 The app record itself and the App Privacy answers cannot be created through the API; they are
 done once in App Store Connect on the web (see fastlane/SUBMISSION.md).
@@ -15,7 +16,9 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asc_api import call  # noqa: E402
@@ -250,6 +253,77 @@ def upload_duo_screenshots(app_id):
             ok(*call("PATCH", f"/v1/appScreenshots/{shot['id']}", body), f"  uploaded {os.path.basename(path)}")
 
 
+ASSET_PACKS = ["lmc", "fornax", "abell", "orion", "milkyway"]
+ASSET_PACK_DIR = "/Volumes/Sandisk/Builds/CarinaGlide/AssetPacks"
+
+
+def put_chunk(path, operation):
+    """Uploads one part of a file as App Store Connect asked, retrying transient failures."""
+    with open(path, "rb") as file:
+        file.seek(operation["offset"])
+        chunk = file.read(operation["length"])
+    for attempt in range(5):
+        request = urllib.request.Request(operation["url"], data=chunk, method=operation["method"])
+        for header in operation.get("requestHeaders", []):
+            request.add_header(header["name"], header["value"])
+        try:
+            urllib.request.urlopen(request, timeout=300).read()
+            return
+        except (urllib.error.URLError, TimeoutError) as error:
+            if attempt == 4:
+                raise
+            print(f"    retrying part at {operation['offset']}: {error}")
+            time.sleep(5 * (attempt + 1))
+
+
+def upload_asset_packs(app_id, folder, pack_ids):
+    """Creates (or reuses) each asset pack record, adds a new version, and uploads its .aar."""
+    existing = {pack["attributes"]["assetPackIdentifier"]: pack["id"]
+                for pack in get_all(f"/v1/apps/{app_id}/backgroundAssets")}
+    for pack_id in pack_ids:
+        path = os.path.join(folder, f"{pack_id}.aar")
+        size = os.path.getsize(path)
+        print(f"{pack_id}: {size / 1e6:.0f} MB")
+        record = existing.get(pack_id)
+        if not record:
+            body = {"data": {"type": "backgroundAssets", "attributes": {"assetPackIdentifier": pack_id},
+                             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}
+            status, result = call("POST", "/v1/backgroundAssets", body)
+            if not ok(status, result, "  asset pack record"):
+                continue
+            record = result["data"]["id"]
+        body = {"data": {"type": "backgroundAssetVersions",
+                         "relationships": {"backgroundAsset": {"data": {"type": "backgroundAssets", "id": record}}}}}
+        status, result = call("POST", "/v1/backgroundAssetVersions", body)
+        if not ok(status, result, "  new version"):
+            continue
+        version = result["data"]
+        print(f"    version {version['attributes'].get('version')}")
+        body = {"data": {"type": "backgroundAssetUploadFiles",
+                         "attributes": {"assetType": "ASSET", "fileName": f"{pack_id}.aar", "fileSize": size},
+                         "relationships": {"backgroundAssetVersion": {"data": {
+                             "type": "backgroundAssetVersions", "id": version["id"]}}}}}
+        status, result = call("POST", "/v1/backgroundAssetUploadFiles", body)
+        if not ok(status, result, "  upload reservation"):
+            continue
+        upload = result["data"]
+        operations = upload["attributes"]["uploadOperations"]
+        print(f"    sending {len(operations)} parts")
+        start = time.time()
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            list(pool.map(lambda operation: put_chunk(path, operation), operations))
+        print(f"    sent in {time.time() - start:.0f} s")
+        body = {"data": {"type": "backgroundAssetUploadFiles", "id": upload["id"], "attributes": {"uploaded": True}}}
+        ok(*call("PATCH", f"/v1/backgroundAssetUploadFiles/{upload['id']}", body), "  committed")
+
+    # Report processing; it continues on Apple's side after this script ends.
+    for pack_id, record in {pack["attributes"]["assetPackIdentifier"]: pack["id"]
+                            for pack in get_all(f"/v1/apps/{app_id}/backgroundAssets")}.items():
+        versions = get_all(f"/v1/backgroundAssets/{record}/versions")
+        states = [(v["attributes"].get("version"), v["attributes"].get("state")) for v in versions]
+        print(f"{pack_id}: {states}")
+
+
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "configure"
     app_id = find_app()
@@ -264,6 +338,9 @@ def main():
         upload_duo_screenshots(app_id)
     elif command == "submit":
         submit(app_id)
+    elif command == "asset-packs":
+        folder = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else ASSET_PACK_DIR
+        upload_asset_packs(app_id, folder, sys.argv[3:] or ASSET_PACKS)
     else:
         raise SystemExit(__doc__)
 
