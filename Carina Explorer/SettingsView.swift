@@ -78,19 +78,12 @@ struct SettingsView: View {
                     Toggle("Tilt Indicator", isOn: $settings.showTiltIndicator)
                 }
 
-                Section("Controls") {
-                    ControlRow(icon: "iphone.gen3.radiowaves.left.and.right", title: "Tilt forward or back",
-                               detail: "Dive in or climb out")
-                    ControlRow(icon: "arrow.left.and.right", title: "Tilt left or right", detail: "Glide sideways")
-                    ControlRow(icon: "hand.point.up.left", title: "Rest a finger and tilt",
-                               detail: "Dive toward that spot")
-                    ControlRow(icon: "hand.draw", title: "Drag", detail: "Pan around")
-                    ControlRow(icon: "hand.tap", title: "Tap", detail: "Zoom in on that spot")
-                    ControlRow(icon: "arrow.up.left.and.arrow.down.right", title: "Pinch or twist",
-                               detail: "Zoom or rotate")
-                    ControlRow(icon: "hand.tap.fill", title: "Two-finger tap", detail: "Re-level tilt")
-                    ControlRow(icon: "gearshape", title: "Rest a finger without tilting",
-                               detail: "Reveal this settings button")
+                Section {
+                    NavigationLink {
+                        HowToUseView()
+                    } label: {
+                        Label("How to Use Carina Glide", systemImage: "questionmark.circle")
+                    }
                 }
 
                 Section {
@@ -178,26 +171,6 @@ private struct SpeedSlider: View {
                 Image(systemName: highIcon).foregroundStyle(.secondary).accessibilityHidden(true)
             }
         }
-    }
-}
-
-private struct ControlRow: View {
-    let icon: String
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
-
-    var body: some View {
-        Label {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title)
-                Text(detail)
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-        } icon: {
-            Image(systemName: icon)
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

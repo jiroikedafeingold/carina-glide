@@ -5,3 +5,9 @@ Source Image/carina_nebula_45680x28406.jpg
 # Generated tile pyramid (about 308 MB, 6,737 files). Rebuild it with Scripts/make_tiles.py;
 # see README.md. The app needs these files to show the image.
 Carina Explorer/Tiles/
+
+# Build output and fastlane run artifacts
+build/
+fastlane/report.xml
+fastlane/README.md
+__pycache__/

@@ -72,8 +72,7 @@ struct ContentView: View {
             }
         }
         .task {
-            // Until settings has been found once, explain how to reach it.
-            guard !settings.hasOpenedSettings else { return }
+            // Each launch, gently remind people how to reach settings.
             try? await Task.sleep(for: .seconds(2))
             withAnimation { showHint = true }
             try? await Task.sleep(for: .seconds(5))
