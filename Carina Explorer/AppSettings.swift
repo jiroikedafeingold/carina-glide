@@ -45,6 +45,8 @@ final class AppSettings {
     var edgeGlowEnabled: Bool { didSet { save(edgeGlowEnabled, Key.edgeGlowEnabled) } }
     var showTiltIndicator: Bool { didSet { save(showTiltIndicator, Key.showTiltIndicator) } }
     var keepScreenAwake: Bool { didSet { save(keepScreenAwake, Key.keepScreenAwake) } }
+    /// Zooms, turns and glides coast to a gentle stop instead of halting.
+    var momentumEnabled: Bool { didSet { save(momentumEnabled, Key.momentumEnabled) } }
     var nearEdgeChoice: NearEdgeChoice { didSet { save(nearEdgeChoice.rawValue, Key.nearEdgeChoice) } }
     /// The edge detected at launch, used when `nearEdgeChoice` is automatic. Not persisted.
     var detectedNearEdge: ScreenEdge = .bottom
@@ -81,6 +83,7 @@ final class AppSettings {
         edgeGlowEnabled = defaults.object(forKey: Key.edgeGlowEnabled) as? Bool ?? Default.edgeGlowEnabled
         showTiltIndicator = defaults.object(forKey: Key.showTiltIndicator) as? Bool ?? Default.showTiltIndicator
         keepScreenAwake = defaults.object(forKey: Key.keepScreenAwake) as? Bool ?? Default.keepScreenAwake
+        momentumEnabled = defaults.object(forKey: Key.momentumEnabled) as? Bool ?? Default.momentumEnabled
         nearEdgeChoice = defaults.string(forKey: Key.nearEdgeChoice).flatMap(NearEdgeChoice.init(rawValue:))
             ?? Default.nearEdgeChoice
         hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
@@ -99,6 +102,7 @@ final class AppSettings {
         edgeGlowEnabled = Default.edgeGlowEnabled
         showTiltIndicator = Default.showTiltIndicator
         keepScreenAwake = Default.keepScreenAwake
+        momentumEnabled = Default.momentumEnabled
         nearEdgeChoice = Default.nearEdgeChoice
     }
 
@@ -118,6 +122,7 @@ final class AppSettings {
         static let edgeGlowEnabled = true
         static let showTiltIndicator = true
         static let keepScreenAwake = true
+        static let momentumEnabled = true
         static let nearEdgeChoice = NearEdgeChoice.automatic
     }
 
@@ -133,6 +138,7 @@ final class AppSettings {
         static let edgeGlowEnabled = "edgeGlowEnabled"
         static let showTiltIndicator = "showTiltIndicator"
         static let keepScreenAwake = "keepScreenAwake"
+        static let momentumEnabled = "momentumEnabled"
         static let nearEdgeChoice = "nearEdgeChoice"
         static let hasOpenedSettings = "hasOpenedSettings"
     }

@@ -53,6 +53,21 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private let restingHoldSlop: CGFloat = 10
 
     private var panVelocity: CGPoint = .zero
+
+    // Momentum: after a pinch or twist ends, zoom and rotation keep going briefly and fade out.
+    /// Seconds for coasting zoom/rotation to fall to about a third of its release speed.
+    private let coastTimeConstant = 0.4
+    /// Coasting starts at this fraction of the release speed, so it stays a gentle drift.
+    private let coastStrength: CGFloat = 0.55
+    /// Release speed, in doublings per second, measured over the last moments of a pinch.
+    private var pinchRate: CGFloat = 0
+    private var lastPinchTime: CFTimeInterval = 0
+    private var zoomCoast: (rate: CGFloat, anchor: CGPoint)?
+    private var rotationCoast: (rate: CGFloat, anchor: CGPoint)?
+    /// Tilt zoom after easing; with momentum on it eases out more slowly than it eases in.
+    private var easedTiltZoom = 0.0
+
+    private var momentumEnabled: Bool { settings?.momentumEnabled ?? true }
     /// Current sideways glide speed in points per second; positive flies toward screen-right.
     private var glideVelocity: CGFloat = 0
     private var fingerLocation: CGPoint?
@@ -236,6 +251,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         case .began:
             panVelocity = .zero
             zoomAnimation = nil
+            zoomCoast = nil
+            rotationCoast = nil
             onInteraction?()
         case .changed:
             translation = translation + gesture.translation(in: self)
@@ -249,19 +266,53 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     }
 
     @objc private func handlePinch(_ gesture: UIPinchGestureRecognizer) {
-        if gesture.state == .began { onInteraction?() }
-        guard gesture.state == .changed else { return }
-        zoom(by: gesture.scale, about: gesture.location(in: self))
-        gesture.scale = 1
-        constrainAndApply()
+        let now = CACurrentMediaTime()
+        switch gesture.state {
+        case .began:
+            onInteraction?()
+            zoomCoast = nil
+            pinchRate = 0
+            lastPinchTime = now
+        case .changed:
+            let deltaTime = now - lastPinchTime
+            if deltaTime > 0, gesture.scale > 0 {
+                // Smooth the rate so the release speed reflects the last moments, not one jitter.
+                let instant = log2(gesture.scale) / CGFloat(deltaTime)
+                pinchRate = pinchRate * 0.6 + instant * 0.4
+            }
+            lastPinchTime = now
+            zoom(by: gesture.scale, about: gesture.location(in: self))
+            gesture.scale = 1
+            constrainAndApply()
+        case .ended:
+            // A pause before lifting the fingers means no fling.
+            let stale = now - lastPinchTime > 0.08
+            if momentumEnabled, !stale, abs(pinchRate) > 0.2 {
+                let rate = min(max(pinchRate, -2.5), 2.5) * coastStrength
+                zoomCoast = (rate, gesture.location(in: self))
+            }
+        default:
+            break
+        }
     }
 
     @objc private func handleRotation(_ gesture: UIRotationGestureRecognizer) {
-        if gesture.state == .began { onInteraction?() }
-        guard gesture.state == .changed else { return }
-        rotate(by: gesture.rotation, about: gesture.location(in: self))
-        gesture.rotation = 0
-        constrainAndApply()
+        switch gesture.state {
+        case .began:
+            onInteraction?()
+            rotationCoast = nil
+        case .changed:
+            rotate(by: gesture.rotation, about: gesture.location(in: self))
+            gesture.rotation = 0
+            constrainAndApply()
+        case .ended:
+            if momentumEnabled, abs(gesture.velocity) > 0.3 {
+                let rate = min(max(gesture.velocity, -3), 3) * coastStrength
+                rotationCoast = (rate, gesture.location(in: self))
+            }
+        default:
+            break
+        }
     }
 
     /// Zooms in a step and brings the tapped point to the center of the view.
@@ -273,7 +324,9 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         }
         let tappedImagePoint = imagePoint(at: gesture.location(in: self))
         let endScale = min(maxScale, scale * tapZoomFactor)
-        animate(toCenter: tappedImagePoint, scale: endScale, rotation: rotation, duration: tapZoomDuration)
+        // With momentum, the step zoom takes a little longer and settles more softly.
+        let duration = momentumEnabled ? tapZoomDuration * 1.35 : tapZoomDuration
+        animate(toCenter: tappedImagePoint, scale: endScale, rotation: rotation, duration: duration)
     }
 
     @objc private func handleTwoFingerTap(_ gesture: UITapGestureRecognizer) {
@@ -301,6 +354,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let endCenter = (viewCenter - endTranslation).applying(endMatrix.inverted())
         panVelocity = .zero
         glideVelocity = 0
+        zoomCoast = nil
+        rotationCoast = nil
         zoomAnimation = ZoomAnimation(startTime: CACurrentMediaTime(),
                                       duration: duration,
                                       startScale: scale,
@@ -348,7 +403,14 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         zoomWasPinned = false
         glideWasPinned = false
         let zoomSign: Double = settings?.invertZoom == true ? -1 : 1
-        let zoomRate = input.zoom * zoomSign * (settings?.zoomSpeed ?? 0.9)
+        let targetZoomRate = input.zoom * zoomSign * (settings?.zoomSpeed ?? 0.9)
+        // Ease toward the tilt's zoom rate: quickly when speeding up, gently when slowing down
+        // (with momentum), so letting the phone level off doesn't stop the zoom with a jolt.
+        let slowingDown = abs(targetZoomRate) < abs(easedTiltZoom) || targetZoomRate * easedTiltZoom < 0
+        let tiltEasing = slowingDown && momentumEnabled ? 0.45 : 0.1
+        easedTiltZoom += (targetZoomRate - easedTiltZoom) * (1 - exp(-deltaTime / tiltEasing))
+        if targetZoomRate == 0, abs(easedTiltZoom) < 0.01 { easedTiltZoom = 0 }
+        let zoomRate = easedTiltZoom
         // Only tilt that can actually move the view counts as aiming; leaning further out at full
         // zoom-out (or in at full zoom-in) changes nothing, so it must not block the settings hold.
         let tiltCanZoom = zoomRate > 0 ? scale < maxScale : zoomRate < 0 ? scale > minScale : false
@@ -360,13 +422,17 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         if twoFinger {
             zoomAnimation = nil
             glideVelocity = 0
+            easedTiltZoom = 0
         }
         guard !twoFinger else { return }
 
         var changed = false
         if let animation = zoomAnimation {
             let progress = min(1, (CACurrentMediaTime() - animation.startTime) / animation.duration)
-            let eased = CGFloat(progress * progress * (3 - 2 * progress))
+            // Smootherstep when momentum is on: the same path, but a softer start and landing.
+            let eased = momentumEnabled
+                ? CGFloat(progress * progress * progress * (progress * (progress * 6 - 15) + 10))
+                : CGFloat(progress * progress * (3 - 2 * progress))
             scale = animation.startScale * pow(animation.endScale / animation.startScale, eased)
             rotation = animation.startRotation + (animation.endRotation - animation.startRotation) * eased
             let center = animation.startCenter + (animation.endCenter - animation.startCenter) * eased
@@ -386,6 +452,9 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
                 changed = true
             }
             if updateGlide(stick: CGFloat(input.glide), deltaTime: deltaTime) {
+                changed = true
+            }
+            if applyCoasting(deltaTime: deltaTime) {
                 changed = true
             }
             if zoomRate != 0, applyTiltZoom(rate: zoomRate, deltaTime: deltaTime) {
@@ -475,7 +544,9 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
                 limitHits.insert(edge(facing: heading))
             }
         }
-        glideVelocity += (targetSpeed - glideVelocity) * CGFloat(1 - exp(-deltaTime / glideEasing))
+        // With momentum, gliding fades out about twice as gently as it builds up.
+        let easing = abs(targetSpeed) < abs(glideVelocity) && momentumEnabled ? glideEasing * 2.2 : glideEasing
+        glideVelocity += (targetSpeed - glideVelocity) * CGFloat(1 - exp(-deltaTime / easing))
         if targetSpeed == 0, abs(glideVelocity) < 0.5 {
             glideVelocity = 0
         }
@@ -483,6 +554,28 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         // Flying one way means the image slides the other way under the camera.
         translation = translation - axis * (glideVelocity * CGFloat(deltaTime))
         return true
+    }
+
+    /// Lets zoom and rotation drift on after a pinch or twist, fading out exponentially.
+    /// Returns true if the view moved.
+    private func applyCoasting(deltaTime: Double) -> Bool {
+        let decay = CGFloat(exp(-deltaTime / coastTimeConstant))
+        var moved = false
+        if let coast = zoomCoast {
+            let before = scale
+            zoom(by: pow(2, coast.rate * CGFloat(deltaTime)), about: coast.anchor)
+            let rate = coast.rate * decay
+            // Stop when it has faded or a zoom limit has stopped it.
+            zoomCoast = abs(rate) < 0.02 || scale == before ? nil : (rate, coast.anchor)
+            moved = true
+        }
+        if let coast = rotationCoast {
+            rotate(by: coast.rate * CGFloat(deltaTime), about: coast.anchor)
+            let rate = coast.rate * decay
+            rotationCoast = abs(rate) < 0.01 ? nil : (rate, coast.anchor)
+            moved = true
+        }
+        return moved
     }
 
     /// The person's "right", in view coordinates, given which edge is nearest them.

@@ -16,9 +16,6 @@ struct SettingsView: View {
             Form {
                 Section {
                     WhyItMattersNote()
-                }
-
-                Section {
                     NavigationLink {
                         ImageCreditsView()
                     } label: {
@@ -31,11 +28,12 @@ struct SettingsView: View {
                         onResetView()
                         dismiss()
                     }
+                    Toggle("Momentum", isOn: $settings.momentumEnabled)
                     Toggle("Keep Screen Awake", isOn: $settings.keepScreenAwake)
                 } header: {
                     Text("View")
                 } footer: {
-                    Text("Reset View glides back to the whole nebula, upright.")
+                    Text("Reset View glides back to the whole nebula, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
                 }
 
                 Section {
