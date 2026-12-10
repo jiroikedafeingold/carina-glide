@@ -1,0 +1,7 @@
+# Full-resolution NASA original (1.3 GB, over GitHub's file size limit).
+# Download it with the steps in README.md.
+Source Image/carina_nebula_45680x28406.jpg
+
+# Generated tile pyramid (about 308 MB, 6,737 files). Rebuild it with Scripts/make_tiles.py;
+# see README.md. The app needs these files to show the image.
+Carina Explorer/Tiles/

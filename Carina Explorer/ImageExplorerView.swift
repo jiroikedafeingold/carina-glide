@@ -1,0 +1,551 @@
+#if os(iOS)
+import UIKit
+
+/// Pannable, zoomable, rotatable view of the tile pyramid, flown like a camera over the image.
+///
+/// Touch: drag with momentum, pinch to zoom, two-finger rotate, tap to zoom in a step,
+/// two-finger tap to recalibrate the tilt neutral. A finger resting still reports
+/// `onRestingHold` so the host can offer the settings button there.
+/// Tilt (see `TiltNavigator`): forward dives in, back climbs out, side tilt glides sideways.
+/// A resting finger aims the dive at the point under it; otherwise the dive leads in the
+/// direction of travel so banking while diving swoops into a feature.
+///
+/// The transform state maps a point in image pixels to the view as
+/// `rotate(scale(point)) + translation`, with the content layer anchored at its top-left corner.
+final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
+    private let imageSize = TilePyramid.shared.imageSize
+    private let contentView = UIView()
+    private let indicator = TiltIndicatorView()
+    private let feedback = LimitFeedback()
+    private let tilt = TiltNavigator()
+    /// Limits pushed against since the last frame, reported to `feedback` each tick.
+    private var limitHits: Set<LimitFeedback.Limit> = []
+    private var displayLink: CADisplayLink?
+
+    /// Live preferences; read every frame.
+    var settings: AppSettings?
+    /// Called once per touch when a single finger rests still and nothing else is happening.
+    var onRestingHold: ((CGPoint) -> Void)?
+    /// Called when the user starts any other interaction, so transient UI can get out of the way.
+    var onInteraction: (() -> Void)?
+
+    private var scale: CGFloat = 1
+    private var rotation: CGFloat = 0
+    private var translation: CGPoint = .zero
+    /// Fit the full image height into the view.
+    private var minScale: CGFloat = 1
+    /// One image pixel per point.
+    private let maxScale: CGFloat = 1
+    private let tapZoomFactor: CGFloat = 1.75
+    private let tapZoomDuration: CFTimeInterval = 0.45
+    private var lastLaidOutSize: CGSize = .zero
+
+    /// How quickly glide speed follows the tilt, in seconds.
+    private let glideEasing = 0.25
+    /// Distance from an image edge, as a fraction of the view width, over which gliding slows.
+    private let edgeMarginFraction: CGFloat = 0.3
+    /// How far ahead of center a dive anchors at full glide speed, as a fraction of the view width.
+    private let swoopLookAheadFraction: CGFloat = 0.3
+    private let resetDuration: CFTimeInterval = 0.7
+    /// A single finger held this long without moving (and without tilt zooming) is a resting hold.
+    private let restingHoldDelay: CFTimeInterval = 0.6
+    private let restingHoldSlop: CGFloat = 10
+
+    private var panVelocity: CGPoint = .zero
+    /// Current sideways glide speed in points per second; positive flies toward screen-right.
+    private var glideVelocity: CGFloat = 0
+    private var fingerLocation: CGPoint?
+    private var fingerDownTime: CFTimeInterval = 0
+    private var fingerDownLocation: CGPoint = .zero
+    private var restingHoldFired = false
+    private var lastTiltMode: TiltMode?
+    /// A touch held longer than this is an aim, not a tap.
+    private let maxTapDuration: CFTimeInterval = 0.35
+    private var zoomAnimation: ZoomAnimation?
+    private var zoomWasPinned = false
+    private var glideWasPinned = false
+
+    private lazy var panGesture = UIPanGestureRecognizer(target: self, action: #selector(handlePan))
+    private lazy var pinchGesture = UIPinchGestureRecognizer(target: self, action: #selector(handlePinch))
+    private lazy var rotationGesture = UIRotationGestureRecognizer(target: self, action: #selector(handleRotation))
+    private lazy var tapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTap))
+    private lazy var twoFingerTapGesture = UITapGestureRecognizer(target: self, action: #selector(handleTwoFingerTap))
+    private lazy var fingerGesture = UILongPressGestureRecognizer(target: self, action: #selector(handleFinger))
+
+    /// Animates the image point at the view center, the scale and the rotation together.
+    private struct ZoomAnimation {
+        let startTime: CFTimeInterval
+        let duration: CFTimeInterval
+        let startScale: CGFloat
+        let endScale: CGFloat
+        let startCenter: CGPoint
+        let endCenter: CGPoint
+        let startRotation: CGFloat
+        let endRotation: CGFloat
+    }
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .black
+        isMultipleTouchEnabled = true
+        setUpContent()
+        setUpGestures()
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not supported")
+    }
+
+    // MARK: - Setup
+
+    private func setUpContent() {
+        contentView.layer.anchorPoint = .zero
+        contentView.bounds = CGRect(origin: .zero, size: imageSize)
+        contentView.center = .zero
+        contentView.isUserInteractionEnabled = false
+        addSubview(contentView)
+
+        // Low-resolution copy of the whole image shown underneath while tiles load.
+        let overview = CALayer()
+        overview.frame = CGRect(origin: .zero, size: imageSize)
+        overview.contents = UIImage(contentsOfFile: TilePyramid.shared.overviewURL.path)?.cgImage
+        overview.contentsGravity = .resize
+        contentView.layer.addSublayer(overview)
+
+        contentView.addSubview(TiledImageView())
+        feedback.install(in: layer)
+        addSubview(indicator)
+    }
+
+    private func setUpGestures() {
+        twoFingerTapGesture.numberOfTouchesRequired = 2
+        // Tracks a finger from touch-down, whether or not it moves, so a resting finger can aim.
+        fingerGesture.minimumPressDuration = 0
+        fingerGesture.allowableMovement = .greatestFiniteMagnitude
+        for gesture in [panGesture, pinchGesture, rotationGesture, tapGesture, twoFingerTapGesture, fingerGesture] {
+            gesture.delegate = self
+            addGestureRecognizer(gesture)
+        }
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+        true
+    }
+
+    // MARK: - Lifecycle
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        displayLink?.invalidate()
+        displayLink = nil
+        if window != nil {
+            let link = CADisplayLink(target: self, selector: #selector(tick))
+            link.add(to: .main, forMode: .common)
+            displayLink = link
+        } else {
+            tilt.stop()
+        }
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard bounds.width > 0, bounds.height > 0 else { return }
+        indicator.center = CGPoint(x: clearCenterX(), y: bounds.maxY - safeAreaInsets.bottom - 36)
+        feedback.layout(in: bounds)
+        let fitHeightScale = bounds.height / imageSize.height
+        // Someone fully zoomed out stays fully zoomed out when the window or display changes size.
+        let wasFullyZoomedOut = scale <= minScale * 1.001
+
+        if lastLaidOutSize == .zero {
+            scale = fitHeightScale
+            rotation = 0
+            let imageCenter = CGPoint(x: imageSize.width / 2, y: imageSize.height / 2)
+            translation = viewCenter - imageCenter.applying(contentMatrix(scale: scale, rotation: rotation))
+        } else if bounds.size != lastLaidOutSize {
+            // Keep the image point that was under the old center under the new center.
+            let oldCenter = CGPoint(x: lastLaidOutSize.width / 2, y: lastLaidOutSize.height / 2)
+            let imagePoint = imagePoint(at: oldCenter)
+            scale = wasFullyZoomedOut ? fitHeightScale : max(scale, fitHeightScale)
+            translation = viewCenter - imagePoint.applying(contentMatrix(scale: scale, rotation: rotation))
+        }
+        minScale = fitHeightScale
+        lastLaidOutSize = bounds.size
+        constrainAndApply()
+        // Re-fitting after a size change is housekeeping, not the user hitting an edge.
+        limitHits.removeAll()
+    }
+
+    override func safeAreaInsetsDidChange() {
+        super.safeAreaInsetsDidChange()
+        setNeedsLayout()
+    }
+
+    /// Horizontal center of the safe area, moved to the middle of the wider side when an active
+    /// fold (iPhone Duo's hinge) would otherwise run through it.
+    private func clearCenterX() -> CGFloat {
+        let safe = bounds.inset(by: safeAreaInsets)
+        guard let fold = reservedRegions(kind: .division, options: [])
+            .first(where: { $0.isActive && $0.frame.height > $0.frame.width && $0.frame.intersects(safe) })?.frame
+        else { return safe.midX }
+        let leftWidth = fold.minX - safe.minX
+        let rightWidth = safe.maxX - fold.maxX
+        return leftWidth > rightWidth ? safe.minX + leftWidth / 2 : fold.maxX + rightWidth / 2
+    }
+
+    // MARK: - Gestures
+
+    @objc private func handlePan(_ gesture: UIPanGestureRecognizer) {
+        switch gesture.state {
+        case .began:
+            panVelocity = .zero
+            zoomAnimation = nil
+            onInteraction?()
+        case .changed:
+            translation = translation + gesture.translation(in: self)
+            gesture.setTranslation(.zero, in: self)
+            constrainAndApply()
+        case .ended:
+            panVelocity = gesture.velocity(in: self)
+        default:
+            break
+        }
+    }
+
+    @objc private func handlePinch(_ gesture: UIPinchGestureRecognizer) {
+        if gesture.state == .began { onInteraction?() }
+        guard gesture.state == .changed else { return }
+        zoom(by: gesture.scale, about: gesture.location(in: self))
+        gesture.scale = 1
+        constrainAndApply()
+    }
+
+    @objc private func handleRotation(_ gesture: UIRotationGestureRecognizer) {
+        if gesture.state == .began { onInteraction?() }
+        guard gesture.state == .changed else { return }
+        rotate(by: gesture.rotation, about: gesture.location(in: self))
+        gesture.rotation = 0
+        constrainAndApply()
+    }
+
+    /// Zooms in a step and brings the tapped point to the center of the view.
+    @objc private func handleTap(_ gesture: UITapGestureRecognizer) {
+        guard CACurrentMediaTime() - fingerDownTime < maxTapDuration else { return }
+        onInteraction?()
+        if scale >= maxScale {
+            limitHits.insert(.zoomIn)
+        }
+        let tappedImagePoint = imagePoint(at: gesture.location(in: self))
+        let endScale = min(maxScale, scale * tapZoomFactor)
+        animate(toCenter: tappedImagePoint, scale: endScale, rotation: rotation, duration: tapZoomDuration)
+    }
+
+    @objc private func handleTwoFingerTap(_ gesture: UITapGestureRecognizer) {
+        onInteraction?()
+        tilt.recalibrate()
+        indicator.show()
+    }
+
+    /// Glides back to the launch view: whole image height on screen, centered, unrotated.
+    func resetView() {
+        // Unwind any spin by the shortest way back to upright.
+        rotation = atan2(sin(rotation), cos(rotation))
+        let imageCenter = CGPoint(x: imageSize.width / 2, y: imageSize.height / 2)
+        animate(toCenter: imageCenter, scale: minScale, rotation: 0, duration: resetDuration)
+    }
+
+    /// Starts an eased animation that brings `imagePoint` to the view center (as far as the image
+    /// edges allow) at the given scale and rotation.
+    private func animate(toCenter target: CGPoint, scale endScale: CGFloat, rotation endRotation: CGFloat,
+                         duration: CFTimeInterval) {
+        let endMatrix = contentMatrix(scale: endScale, rotation: endRotation)
+        let endTranslation = constrainedTranslation(viewCenter - target.applying(endMatrix),
+                                                    scale: endScale, rotation: endRotation)
+        let endCenter = (viewCenter - endTranslation).applying(endMatrix.inverted())
+        panVelocity = .zero
+        glideVelocity = 0
+        zoomAnimation = ZoomAnimation(startTime: CACurrentMediaTime(),
+                                      duration: duration,
+                                      startScale: scale,
+                                      endScale: endScale,
+                                      startCenter: imagePoint(at: viewCenter),
+                                      endCenter: endCenter,
+                                      startRotation: rotation,
+                                      endRotation: endRotation)
+    }
+
+    @objc private func handleFinger(_ gesture: UILongPressGestureRecognizer) {
+        switch gesture.state {
+        case .began:
+            fingerDownTime = CACurrentMediaTime()
+            fingerDownLocation = gesture.location(in: self)
+            restingHoldFired = false
+            fingerLocation = gesture.numberOfTouches == 1 ? gesture.location(in: self) : nil
+        case .changed:
+            fingerLocation = gesture.numberOfTouches == 1 ? gesture.location(in: self) : nil
+        default:
+            fingerLocation = nil
+        }
+    }
+
+    private var isTwoFingerInteracting: Bool {
+        [pinchGesture, rotationGesture].contains { $0.state == .began || $0.state == .changed }
+    }
+
+    private var isPanning: Bool {
+        panGesture.state == .began || panGesture.state == .changed
+    }
+
+    // MARK: - Per-frame updates: tap animation, momentum, glide, tilt zoom
+
+    @objc private func tick(_ link: CADisplayLink) {
+        let deltaTime = min(link.targetTimestamp - link.timestamp, 1.0 / 20)
+        feedback.hapticsEnabled = settings?.hapticsEnabled ?? true
+        feedback.glowEnabled = settings?.edgeGlowEnabled ?? true
+        feedback.update(hits: limitHits)
+        limitHits.removeAll()
+
+        let input = readTilt(deltaTime: deltaTime)
+        indicator.isHidden = !(settings?.showTiltIndicator ?? true) || !tilt.isRunning
+        indicator.update(pitchFraction: input.pitchFraction, rollFraction: input.rollFraction, deltaTime: deltaTime)
+        zoomWasPinned = false
+        glideWasPinned = false
+        let zoomSign: Double = settings?.invertZoom == true ? -1 : 1
+        let zoomRate = input.zoom * zoomSign * (settings?.zoomSpeed ?? 0.9)
+        detectRestingHold(tiltZooming: zoomRate != 0)
+
+        // Two-finger gestures take over completely; the phone wobbles too much while pinching
+        // for tilt to mean anything.
+        let twoFinger = isTwoFingerInteracting
+        if twoFinger {
+            zoomAnimation = nil
+            glideVelocity = 0
+        }
+        guard !twoFinger else { return }
+
+        var changed = false
+        if let animation = zoomAnimation {
+            let progress = min(1, (CACurrentMediaTime() - animation.startTime) / animation.duration)
+            let eased = CGFloat(progress * progress * (3 - 2 * progress))
+            scale = animation.startScale * pow(animation.endScale / animation.startScale, eased)
+            rotation = animation.startRotation + (animation.endRotation - animation.startRotation) * eased
+            let center = animation.startCenter + (animation.endCenter - animation.startCenter) * eased
+            translation = viewCenter - center.applying(contentMatrix(scale: scale, rotation: rotation))
+            if progress >= 1 {
+                zoomAnimation = nil
+            }
+            changed = true
+        } else {
+            if panVelocity != .zero {
+                translation = translation + panVelocity * CGFloat(deltaTime)
+                let decay = pow(UIScrollView.DecelerationRate.normal.rawValue, deltaTime * 1000)
+                panVelocity = panVelocity * CGFloat(decay)
+                if hypot(panVelocity.x, panVelocity.y) < 4 {
+                    panVelocity = .zero
+                }
+                changed = true
+            }
+            if updateGlide(stick: CGFloat(input.glide), deltaTime: deltaTime) {
+                changed = true
+            }
+            if zoomRate != 0, applyTiltZoom(rate: zoomRate, deltaTime: deltaTime) {
+                changed = true
+            }
+        }
+
+        guard changed else { return }
+        let unconstrained = translation
+        constrainAndApply()
+        // Hitting an image edge stops the momentum along that axis.
+        if abs(unconstrained.x - translation.x) > 0.01 { panVelocity.x = 0 }
+        if abs(unconstrained.y - translation.y) > 0.01 { panVelocity.y = 0 }
+    }
+
+    /// Starts or stops motion updates to match the settings and returns this frame's tilt input.
+    private func readTilt(deltaTime: Double) -> TiltInput {
+        guard settings?.tiltEnabled ?? true else {
+            if tilt.isRunning { tilt.stop() }
+            return TiltInput()
+        }
+        if !tilt.isRunning { tilt.start(body: self) }
+        let mode = settings?.tiltMode ?? .held
+        if mode != lastTiltMode {
+            tilt.resetNeutral()
+            lastTiltMode = mode
+        }
+        return tilt.update(deltaTime: deltaTime, mode: mode,
+                           sensitivity: settings?.tiltSensitivity ?? 1,
+                           zoomPinned: zoomWasPinned, glidePinned: glideWasPinned)
+    }
+
+    /// Reports a single finger that has rested still for a moment while nothing else is moving.
+    /// A finger aiming a tilt dive does not count.
+    private func detectRestingHold(tiltZooming: Bool) {
+        guard let fingerLocation, !restingHoldFired else { return }
+        if tiltZooming || isPanning || isTwoFingerInteracting
+            || hypot(fingerLocation.x - fingerDownLocation.x, fingerLocation.y - fingerDownLocation.y) > restingHoldSlop {
+            // Disqualify this touch; the hold only counts if it starts out still.
+            restingHoldFired = true
+            return
+        }
+        guard CACurrentMediaTime() - fingerDownTime >= restingHoldDelay else { return }
+        restingHoldFired = true
+        onRestingHold?(fingerLocation)
+    }
+
+    private var maxGlideWidthsPerSecond: CGFloat {
+        CGFloat(settings?.glideSpeed ?? 0.5)
+    }
+
+    /// Eases the glide speed toward what the side tilt asks for, slowing near image edges.
+    /// Returns true if the view moved.
+    private func updateGlide(stick: CGFloat, deltaTime: Double) -> Bool {
+        let maxSpeed = bounds.width * maxGlideWidthsPerSecond
+        // A finger on the screen means the user is aiming or dragging, so gliding yields.
+        var targetSpeed = fingerLocation == nil && !isPanning ? stick * maxSpeed : 0
+        if targetSpeed != 0 {
+            let slack = glideSlack(flyingRight: targetSpeed > 0)
+            targetSpeed *= min(1, slack / (bounds.width * edgeMarginFraction))
+            glideWasPinned = slack < 1
+            if glideWasPinned {
+                limitHits.insert(targetSpeed > 0 ? .right : .left)
+            }
+        }
+        glideVelocity += (targetSpeed - glideVelocity) * CGFloat(1 - exp(-deltaTime / glideEasing))
+        if targetSpeed == 0, abs(glideVelocity) < 0.5 {
+            glideVelocity = 0
+        }
+        guard glideVelocity != 0 else { return false }
+        // Flying right means the image slides left under the camera.
+        translation.x -= glideVelocity * CGFloat(deltaTime)
+        return true
+    }
+
+    /// Zooms at the tilt rate about the aim point. Returns false when pinned at a zoom limit.
+    private func applyTiltZoom(rate: Double, deltaTime: Double) -> Bool {
+        let diving = rate > 0
+        if diving ? scale >= maxScale : scale <= minScale {
+            zoomWasPinned = true
+            limitHits.insert(diving ? .zoomIn : .zoomOut)
+            return false
+        }
+        let anchor: CGPoint
+        if let fingerLocation {
+            anchor = fingerLocation
+        } else {
+            // Lead the dive in the direction of travel (and trail the climb) so banking while
+            // zooming curves the camera toward where it is headed.
+            let maxSpeed = bounds.width * maxGlideWidthsPerSecond
+            let lookAhead = settings?.swoopEnabled ?? true ? swoopLookAheadFraction : 0
+            let lead = glideVelocity / maxSpeed * lookAhead * bounds.width
+            anchor = CGPoint(x: viewCenter.x + (diving ? lead : -lead), y: viewCenter.y)
+        }
+        zoom(by: pow(2, CGFloat(rate * deltaTime)), about: anchor)
+        return true
+    }
+
+    /// How far, in points, the view can still move along screen-x before hitting an image edge.
+    private func glideSlack(flyingRight: Bool) -> CGFloat {
+        let direction: CGFloat = flyingRight ? -1 : 1
+        let candidate = CGPoint(x: translation.x + direction * 1e7, y: translation.y)
+        let reachable = constrainedTranslation(candidate, scale: scale, rotation: rotation)
+        return max(0, (reachable.x - translation.x) * direction)
+    }
+
+    // MARK: - Transform math
+
+    private var viewCenter: CGPoint {
+        CGPoint(x: bounds.midX, y: bounds.midY)
+    }
+
+    /// Scale then rotate, without translation.
+    private func contentMatrix(scale: CGFloat, rotation: CGFloat) -> CGAffineTransform {
+        CGAffineTransform(rotationAngle: rotation).scaledBy(x: scale, y: scale)
+    }
+
+    private func imagePoint(at viewPoint: CGPoint) -> CGPoint {
+        (viewPoint - translation).applying(contentMatrix(scale: scale, rotation: rotation).inverted())
+    }
+
+    private func zoom(by factor: CGFloat, about anchor: CGPoint) {
+        let requested = scale * factor
+        let newScale = min(max(requested, minScale), maxScale)
+        if requested > maxScale, factor > 1 {
+            limitHits.insert(.zoomIn)
+        } else if requested < minScale, factor < 1 {
+            limitHits.insert(.zoomOut)
+        }
+        let applied = newScale / scale
+        translation = anchor + (translation - anchor) * applied
+        scale = newScale
+    }
+
+    private func rotate(by angle: CGFloat, about anchor: CGPoint) {
+        translation = anchor + (translation - anchor).applying(CGAffineTransform(rotationAngle: angle))
+        rotation += angle
+    }
+
+    /// Keeps the visible area inside the image on each axis where the image is larger than the
+    /// view, and centers the image on axes where it is smaller.
+    private func constrainedTranslation(_ candidate: CGPoint, scale: CGFloat, rotation: CGFloat) -> CGPoint {
+        let matrix = contentMatrix(scale: scale, rotation: rotation)
+        let center = viewCenter
+        let centerInImage = (center - candidate).applying(matrix.inverted())
+        let half = viewHalfExtentsInImage(scale: scale, rotation: rotation)
+
+        let x = 2 * half.width <= imageSize.width
+            ? min(max(centerInImage.x, half.width), imageSize.width - half.width)
+            : imageSize.width / 2
+        let y = 2 * half.height <= imageSize.height
+            ? min(max(centerInImage.y, half.height), imageSize.height - half.height)
+            : imageSize.height / 2
+
+        return center - CGPoint(x: x, y: y).applying(matrix)
+    }
+
+    /// Half extents of the (rotated) view footprint measured in image pixels.
+    private func viewHalfExtentsInImage(scale: CGFloat, rotation: CGFloat) -> CGSize {
+        let cosine = abs(cos(rotation))
+        let sine = abs(sin(rotation))
+        return CGSize(width: (bounds.width * cosine + bounds.height * sine) / (2 * scale),
+                      height: (bounds.width * sine + bounds.height * cosine) / (2 * scale))
+    }
+
+    private func constrainAndApply() {
+        let requested = translation
+        translation = constrainedTranslation(translation, scale: scale, rotation: rotation)
+
+        // A clamp that pushed the content back means an image edge was hit on that side.
+        // Axes where the image is smaller than the view are centered, not edge-limited.
+        let pushback = translation - requested
+        let half = viewHalfExtentsInImage(scale: scale, rotation: rotation)
+        if zoomAnimation != nil {
+            // The tap animation's path may graze an edge; that is not the user pushing.
+        } else if 2 * half.width <= imageSize.width {
+            if pushback.x > 0.5 { limitHits.insert(.right) } else if pushback.x < -0.5 { limitHits.insert(.left) }
+        }
+        if zoomAnimation == nil, 2 * half.height <= imageSize.height {
+            if pushback.y > 0.5 { limitHits.insert(.bottom) } else if pushback.y < -0.5 { limitHits.insert(.top) }
+        }
+
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        let transform = contentMatrix(scale: scale, rotation: rotation)
+            .concatenating(CGAffineTransform(translationX: translation.x, y: translation.y))
+        contentView.layer.setAffineTransform(transform)
+        CATransaction.commit()
+    }
+}
+
+private func + (lhs: CGPoint, rhs: CGPoint) -> CGPoint {
+    CGPoint(x: lhs.x + rhs.x, y: lhs.y + rhs.y)
+}
+
+private func - (lhs: CGPoint, rhs: CGPoint) -> CGPoint {
+    CGPoint(x: lhs.x - rhs.x, y: lhs.y - rhs.y)
+}
+
+private func * (lhs: CGPoint, rhs: CGFloat) -> CGPoint {
+    CGPoint(x: lhs.x * rhs, y: lhs.y * rhs)
+}
+#endif

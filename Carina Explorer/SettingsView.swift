@@ -1,0 +1,299 @@
+#if os(iOS)
+import SwiftUI
+import UIKit
+
+/// Preferences, a controls cheat sheet, and the NASA image credits. Presented as a sheet over the
+/// live explorer so tilt changes can be felt while adjusting them.
+struct SettingsView: View {
+    @Environment(AppSettings.self) private var settings
+    @Environment(\.dismiss) private var dismiss
+    /// Asks the explorer to glide back to the launch view.
+    var onResetView: () -> Void
+
+    var body: some View {
+        @Bindable var settings = settings
+        NavigationStack {
+            Form {
+                Section {
+                    NavigationLink {
+                        ImageCreditsView()
+                    } label: {
+                        CreditsRow()
+                    }
+                }
+
+                Section {
+                    Button("Reset View") {
+                        onResetView()
+                        dismiss()
+                    }
+                    Toggle("Keep Screen Awake", isOn: $settings.keepScreenAwake)
+                } header: {
+                    Text("View")
+                } footer: {
+                    Text("Reset View glides back to the whole nebula, upright.")
+                }
+
+                Section {
+                    Toggle("Tilt to Fly", isOn: $settings.tiltEnabled)
+                    Picker("Holding Style", selection: $settings.tiltMode) {
+                        Text("In Hand").tag(TiltMode.held)
+                        Text("Tabletop").tag(TiltMode.tabletop)
+                    }
+                    .pickerStyle(.segmented)
+                    .disabled(!settings.tiltEnabled)
+                    SpeedSlider(title: "Sensitivity", value: $settings.tiltSensitivity,
+                                range: AppSettings.sensitivityRange, lowIcon: "hand.raised", highIcon: "hand.raised.fill")
+                        .disabled(!settings.tiltEnabled)
+                    SpeedSlider(title: "Zoom Speed", value: $settings.zoomSpeed,
+                                range: AppSettings.zoomSpeedRange, lowIcon: "tortoise", highIcon: "hare")
+                        .disabled(!settings.tiltEnabled)
+                    SpeedSlider(title: "Glide Speed", value: $settings.glideSpeed,
+                                range: AppSettings.glideSpeedRange, lowIcon: "tortoise", highIcon: "hare")
+                        .disabled(!settings.tiltEnabled)
+                    Toggle("Swoop Into Turns", isOn: $settings.swoopEnabled)
+                        .disabled(!settings.tiltEnabled)
+                    Toggle("Reverse Dive Direction", isOn: $settings.invertZoom)
+                        .disabled(!settings.tiltEnabled)
+                } header: {
+                    Text("Tilt")
+                } footer: {
+                    Text(settings.tiltMode == .held
+                         ? "In Hand treats a typical reading grip, about 40° back from upright, as level. Two-finger tap to make your current grip level."
+                         : "Tabletop treats lying flat as level. Lift the far edge to dive and the near edge to climb.")
+                }
+
+                Section("Feedback") {
+                    Toggle("Haptics", isOn: $settings.hapticsEnabled)
+                    Toggle("Edge Glow", isOn: $settings.edgeGlowEnabled)
+                    Toggle("Tilt Indicator", isOn: $settings.showTiltIndicator)
+                }
+
+                Section("Controls") {
+                    ControlRow(icon: "iphone.gen3.radiowaves.left.and.right", title: "Tilt forward or back",
+                               detail: "Dive in or climb out")
+                    ControlRow(icon: "arrow.left.and.right", title: "Tilt left or right", detail: "Glide sideways")
+                    ControlRow(icon: "hand.point.up.left", title: "Rest a finger and tilt",
+                               detail: "Dive toward that spot")
+                    ControlRow(icon: "hand.draw", title: "Drag", detail: "Pan around")
+                    ControlRow(icon: "hand.tap", title: "Tap", detail: "Zoom in on that spot")
+                    ControlRow(icon: "arrow.up.left.and.arrow.down.right", title: "Pinch or twist",
+                               detail: "Zoom or rotate")
+                    ControlRow(icon: "hand.tap.fill", title: "Two-finger tap", detail: "Re-level tilt")
+                    ControlRow(icon: "gearshape", title: "Rest a finger without tilting",
+                               detail: "Reveal this settings button")
+                }
+
+                Section {
+                    Button("Restore Defaults", role: .destructive) {
+                        settings.restoreDefaults()
+                    }
+                } footer: {
+                    Text("Carina Glide \(appVersion). An independent app, not affiliated with or endorsed by NASA.")
+                }
+            }
+            .navigationTitle("Carina Glide")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", systemImage: "checkmark") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+        // A solid-feeling material keeps text legible over the busy image behind the sheet.
+        .presentationBackground(.thickMaterial)
+        .presentationBackgroundInteraction(.enabled(upThrough: .medium))
+    }
+
+    private var appVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+}
+
+/// Labeled slider with tortoise/hare-style end icons and the current multiplier.
+private struct SpeedSlider: View {
+    let title: LocalizedStringKey
+    @Binding var value: Double
+    let range: ClosedRange<Double>
+    let lowIcon: String
+    let highIcon: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text(title)
+                Spacer()
+                Text(value, format: .number.precision(.fractionLength(1)))
+                    .monospacedDigit()
+                    .foregroundStyle(.secondary)
+            }
+            Slider(value: $value, in: range) {
+                Text(title)
+            } minimumValueLabel: {
+                Image(systemName: lowIcon).foregroundStyle(.secondary).accessibilityHidden(true)
+            } maximumValueLabel: {
+                Image(systemName: highIcon).foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+        }
+    }
+}
+
+private struct ControlRow: View {
+    let icon: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        } icon: {
+            Image(systemName: icon)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Top row of settings: a thumbnail of the mosaic and the headline credit.
+private struct CreditsRow: View {
+    var body: some View {
+        HStack(spacing: 14) {
+            OverviewImage()
+                // Zoom past the mosaic's ragged outer edges so the thumbnail reads cleanly.
+                .scaleEffect(1.15)
+                .frame(width: 72, height: 45)
+                .clipShape(.rect(cornerRadius: 8))
+            VStack(alignment: .leading, spacing: 2) {
+                Text("About the Image")
+                    .font(.headline)
+                Text("Carina Nebula Complex · NASA Roman Space Telescope")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+/// The low-resolution overview of the whole mosaic that ships with the tiles.
+private struct OverviewImage: View {
+    var body: some View {
+        if let image = UIImage(contentsOfFile: TilePyramid.shared.overviewURL.path) {
+            Image(uiImage: image)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .accessibilityLabel("The full Carina Nebula Complex mosaic")
+        } else {
+            Color.black
+        }
+    }
+}
+
+/// Credits and links for the NASA image. Facts and credit text come from NASA's release page
+/// and image page for the Carina Nebula Complex (December 7, 2026).
+struct ImageCreditsView: View {
+    private struct ImageLink: Identifiable {
+        let title: LocalizedStringKey
+        let detail: LocalizedStringKey
+        let icon: String
+        let address: String
+        var id: String { address }
+    }
+
+    private let links = [
+        ImageLink(title: "News Release", detail: "NASA's Roman Sees Stellar Melting Pot in Carina Nebula Complex",
+                  icon: "newspaper",
+                  address: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-sees-stellar-melting-pot-in-carina-nebula-complex/"),
+        ImageLink(title: "Image Page", detail: "Zoomable image, description, and downloads",
+                  icon: "photo",
+                  address: "https://science.nasa.gov/asset/roman/carina-nebula-complex/"),
+        ImageLink(title: "Narrated Tour", detail: "Video tour of the Carina Nebula Complex",
+                  icon: "play.rectangle",
+                  address: "https://science.nasa.gov/asset/roman/narrated-tour-of-carina-nebula-complex/"),
+        ImageLink(title: "Expanding Our View", detail: "Interactive: star-forming regions seen by Roman",
+                  icon: "sparkle.magnifyingglass",
+                  address: "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/"),
+        ImageLink(title: "Full-Resolution Image", detail: "JPEG, 45,680 × 28,406 pixels, about 1.2 GB",
+                  icon: "arrow.down.circle",
+                  address: "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg/jcr:content/renditions/100.jpg"),
+    ]
+
+    var body: some View {
+        List {
+            Section {
+                OverviewImage()
+                    .aspectRatio(45680.0 / 28406.0, contentMode: .fit)
+                    .listRowInsets(EdgeInsets())
+            }
+
+            Section {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("Carina Nebula Complex")
+                        .font(.title2.bold())
+                    Text("One of the first images from NASA's Nancy Grace Roman Space Telescope, released December 7, 2026.")
+                    Text("Roman captured this 1.3-billion-pixel mosaic in about 9 hours of observing. It holds over 2 million stars across roughly 19,000 square light-years, about 7,500 light-years from Earth. Roman's infrared vision sees through dust that hides much of this region from visible-light telescopes.")
+                        .foregroundStyle(.secondary)
+                    Text("The great bubble near the center is Gum 31, carved out by intense radiation from the young stars of the open cluster NGC 3324.")
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 4)
+            }
+
+            Section("Credit") {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Image: NASA, STScI, Caltech/IPAC")
+                        .font(.headline)
+                    Text("Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                .padding(.vertical, 4)
+                .textSelection(.enabled)
+            }
+
+            Section {
+                ForEach(links) { link in
+                    if let url = URL(string: link.address) {
+                        Link(destination: url) {
+                            HStack {
+                                Label {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(link.title)
+                                            .foregroundStyle(Color.primary)
+                                        Text(link.detail)
+                                            .font(.footnote)
+                                            .foregroundStyle(Color.secondary)
+                                    }
+                                } icon: {
+                                    Image(systemName: link.icon)
+                                }
+                                Spacer()
+                                Image(systemName: "arrow.up.right")
+                                    .font(.footnote)
+                                    .foregroundStyle(Color.secondary)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                    }
+                }
+            } header: {
+                Text("From NASA")
+            } footer: {
+                Text("Thank you to NASA, the Space Telescope Science Institute, Caltech/IPAC, and the Roman team for making this image freely available. Carina Glide is an independent app and is not affiliated with or endorsed by NASA.")
+            }
+        }
+        .navigationTitle("About the Image")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+#Preview {
+    SettingsView(onResetView: {})
+        .environment(AppSettings())
+}
+#endif

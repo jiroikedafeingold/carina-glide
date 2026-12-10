@@ -1,0 +1,106 @@
+import Foundation
+import Observation
+
+/// How the tilt neutral angle is chosen.
+enum TiltMode: String, CaseIterable, Identifiable {
+    /// Neutral is however the phone is held, captured once it is briefly still.
+    case held
+    /// Neutral is lying flat, for a phone resting on a table or desk.
+    case tabletop
+
+    var id: String { rawValue }
+}
+
+/// User preferences, persisted to UserDefaults. The explorer reads these every frame, so changes
+/// in the settings screen take effect live.
+@Observable
+final class AppSettings {
+    var tiltEnabled: Bool { didSet { save(tiltEnabled, Key.tiltEnabled) } }
+    var tiltMode: TiltMode { didSet { save(tiltMode.rawValue, Key.tiltMode) } }
+    /// Multiplies tilt response; 2 means half the tilt reaches full speed.
+    var tiltSensitivity: Double { didSet { save(tiltSensitivity, Key.tiltSensitivity) } }
+    /// Tilt zoom speed at full tilt, in doublings per second.
+    var zoomSpeed: Double { didSet { save(zoomSpeed, Key.zoomSpeed) } }
+    /// Glide speed at full side tilt, in screen widths per second.
+    var glideSpeed: Double { didSet { save(glideSpeed, Key.glideSpeed) } }
+    /// When true, tilting the top edge away zooms out instead of in.
+    var invertZoom: Bool { didSet { save(invertZoom, Key.invertZoom) } }
+    /// Dives lead in the direction of travel while gliding.
+    var swoopEnabled: Bool { didSet { save(swoopEnabled, Key.swoopEnabled) } }
+    var hapticsEnabled: Bool { didSet { save(hapticsEnabled, Key.hapticsEnabled) } }
+    var edgeGlowEnabled: Bool { didSet { save(edgeGlowEnabled, Key.edgeGlowEnabled) } }
+    var showTiltIndicator: Bool { didSet { save(showTiltIndicator, Key.showTiltIndicator) } }
+    var keepScreenAwake: Bool { didSet { save(keepScreenAwake, Key.keepScreenAwake) } }
+    /// Whether the user has opened settings at least once; hides the first-run hint.
+    var hasOpenedSettings: Bool { didSet { save(hasOpenedSettings, Key.hasOpenedSettings) } }
+
+    static let sensitivityRange = 0.5...2.0
+    static let zoomSpeedRange = 0.4...1.6
+    static let glideSpeedRange = 0.25...1.0
+
+    @ObservationIgnored private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        tiltEnabled = defaults.object(forKey: Key.tiltEnabled) as? Bool ?? Default.tiltEnabled
+        tiltMode = (defaults.string(forKey: Key.tiltMode)).flatMap(TiltMode.init(rawValue:)) ?? Default.tiltMode
+        tiltSensitivity = defaults.object(forKey: Key.tiltSensitivity) as? Double ?? Default.tiltSensitivity
+        zoomSpeed = defaults.object(forKey: Key.zoomSpeed) as? Double ?? Default.zoomSpeed
+        glideSpeed = defaults.object(forKey: Key.glideSpeed) as? Double ?? Default.glideSpeed
+        invertZoom = defaults.object(forKey: Key.invertZoom) as? Bool ?? Default.invertZoom
+        swoopEnabled = defaults.object(forKey: Key.swoopEnabled) as? Bool ?? Default.swoopEnabled
+        hapticsEnabled = defaults.object(forKey: Key.hapticsEnabled) as? Bool ?? Default.hapticsEnabled
+        edgeGlowEnabled = defaults.object(forKey: Key.edgeGlowEnabled) as? Bool ?? Default.edgeGlowEnabled
+        showTiltIndicator = defaults.object(forKey: Key.showTiltIndicator) as? Bool ?? Default.showTiltIndicator
+        keepScreenAwake = defaults.object(forKey: Key.keepScreenAwake) as? Bool ?? Default.keepScreenAwake
+        hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
+    }
+
+    /// Restores every preference except the first-run flag.
+    func restoreDefaults() {
+        tiltEnabled = Default.tiltEnabled
+        tiltMode = Default.tiltMode
+        tiltSensitivity = Default.tiltSensitivity
+        zoomSpeed = Default.zoomSpeed
+        glideSpeed = Default.glideSpeed
+        invertZoom = Default.invertZoom
+        swoopEnabled = Default.swoopEnabled
+        hapticsEnabled = Default.hapticsEnabled
+        edgeGlowEnabled = Default.edgeGlowEnabled
+        showTiltIndicator = Default.showTiltIndicator
+        keepScreenAwake = Default.keepScreenAwake
+    }
+
+    private func save(_ value: Any, _ key: String) {
+        defaults.set(value, forKey: key)
+    }
+
+    private enum Default {
+        static let tiltEnabled = true
+        static let tiltMode = TiltMode.held
+        static let tiltSensitivity = 1.0
+        static let zoomSpeed = 0.9
+        static let glideSpeed = 0.5
+        static let invertZoom = false
+        static let swoopEnabled = true
+        static let hapticsEnabled = true
+        static let edgeGlowEnabled = true
+        static let showTiltIndicator = true
+        static let keepScreenAwake = true
+    }
+
+    private enum Key {
+        static let tiltEnabled = "tiltEnabled"
+        static let tiltMode = "tiltMode"
+        static let tiltSensitivity = "tiltSensitivity"
+        static let zoomSpeed = "zoomSpeed"
+        static let glideSpeed = "glideSpeed"
+        static let invertZoom = "invertZoom"
+        static let swoopEnabled = "swoopEnabled"
+        static let hapticsEnabled = "hapticsEnabled"
+        static let edgeGlowEnabled = "edgeGlowEnabled"
+        static let showTiltIndicator = "showTiltIndicator"
+        static let keepScreenAwake = "keepScreenAwake"
+        static let hasOpenedSettings = "hasOpenedSettings"
+    }
+}
