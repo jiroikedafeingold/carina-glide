@@ -327,7 +327,7 @@ struct ImageCreditsView: View {
         ImageLink(title: "Expanding Our View", detail: "Interactive: star-forming regions seen by Roman",
                   icon: "sparkle.magnifyingglass",
                   address: "https://science.nasa.gov/asset/roman/expanding-our-view-of-star-forming-regions/"),
-        ImageLink(title: "Full-Resolution Image", detail: "JPEG, 45,680 × 28,406 pixels, about 1.2 GB",
+        ImageLink(title: "Full-Resolution Image", detail: "JPEG, 45,680 × 28,406 pixels, about 1.3 GB",
                   icon: "arrow.down.circle",
                   address: "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M9127D0NP9VQR3GVYXKY7AYM.jpg/jcr:content/renditions/100.jpg"),
     ]

@@ -1,6 +1,6 @@
 Voe pelo complexo da Nebulosa de Carina em uma das maiores imagens espaciais já feitas.
 
-O Carina Glide coloca na palma da sua mão o complexo da Nebulosa de Carina, captado pelo telescópio espacial Nancy Grace Roman da NASA. A imagem completa tem 1,3 bilhão de pixels e mais de dois milhões de estrelas. Comece com o complexo inteiro na tela e depois aproxime-se até que estrelas isoladas e as bordas de enormes pilares de poeira preencham sua visão.
+O Carina Glide coloca na palma da sua mão o complexo da Nebulosa de Carina, captado pelo telescópio espacial Nancy Grace Roman da NASA. O original tem 45.680 × 28.406 pixels, cerca de 1,3 bilhão de pixels em um arquivo de 1,3 GB, e mais de dois milhões de estrelas. Cada um desses pixels está incluído no app, então não é preciso baixar nada. Comece com o complexo inteiro na tela e depois aproxime-se até que estrelas isoladas e as bordas de enormes pilares de poeira preencham sua visão.
 
 VOE INCLINANDO
 - Incline para a frente para mergulhar e para trás para subir.

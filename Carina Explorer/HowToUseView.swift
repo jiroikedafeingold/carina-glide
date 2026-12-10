@@ -6,7 +6,7 @@ struct HowToUseView: View {
     var body: some View {
         List {
             Section {
-                Text("Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex, 1.3 billion pixels across. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.")
+                Text("Carina Glide lets you fly through one of the largest space images ever made: NASA's Roman Space Telescope view of the Carina Nebula Complex. The original is 45,680 × 28,406 pixels, about 1.3 billion pixels in a 1.3 GB file, and every one of those pixels is built into the app, so nothing needs to download. Start with the whole Carina Nebula Complex on screen, then glide in as close as you like.")
                     .foregroundStyle(.secondary)
                     .padding(.vertical, 4)
             }

@@ -38,6 +38,7 @@ platform :ios do
       api_key: asc_api_key,
       app_version: options[:version],
       skip_binary_upload: true,
+      skip_screenshots: options[:skip_screenshots] || false,
       overwrite_screenshots: true,
       submit_for_review: false,
       run_precheck_before_submit: false,
