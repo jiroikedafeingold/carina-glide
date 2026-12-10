@@ -4368,60 +4368,60 @@
         }
       }
     },
-    "Rest a finger on the sky to open settings": {
+    "Rest a finger on the image to open settings": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege einen Finger auf den Himmel, um die Einstellungen zu öffnen"
+            "value": "Lege einen Finger auf das Bild, um die Einstellungen zu öffnen"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apoya un dedo en el cielo para abrir los ajustes"
+            "value": "Apoya un dedo en la imagen para abrir los ajustes"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Posez un doigt sur le ciel pour ouvrir les réglages"
+            "value": "Posez un doigt sur l’image pour ouvrir les réglages"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appoggia un dito sul cielo per aprire le impostazioni"
+            "value": "Appoggia un dito sull’immagine per aprire le impostazioni"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "空に指を置くと設定が開きます"
+            "value": "画像に指を置くと設定が開きます"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "하늘에 손가락을 올려 설정 열기"
+            "value": "이미지에 손가락을 올려 설정 열기"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apoie um dedo no céu para abrir os ajustes"
+            "value": "Apoie um dedo na imagem para abrir os ajustes"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Положите палец на небо, чтобы открыть настройки"
+            "value": "Положите палец на изображение, чтобы открыть настройки"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将一根手指放在星空上即可打开设置"
+            "value": "将一根手指放在图像上即可打开设置"
           }
         }
       }

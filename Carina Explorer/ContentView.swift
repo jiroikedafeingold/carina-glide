@@ -64,7 +64,7 @@ struct ContentView: View {
                     .transition(.opacity)
             }
             if showHint {
-                    Text("Rest a finger on the sky to open settings")
+                    Text("Rest a finger on the image to open settings")
                         .font(.footnote)
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 16)

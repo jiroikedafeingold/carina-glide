@@ -44,7 +44,7 @@
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "CODE_SIGN_ENTITLEMENTS": "Carina Explorer/Carina Explorer.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
-        "CURRENT_PROJECT_VERSION": "15",
+        "CURRENT_PROJECT_VERSION": "16",
         "DEVELOPMENT_TEAM": "TJ8LYQ4D36",
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_PREVIEWS": "YES",
