@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 source ~/Projects/AppStoreConnect/credentials.env
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+# xcode-select may point at the Command Line Tools; fastlane needs the full Xcode.
+export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 VERSION=$(grep -o '"MARKETING_VERSION": "[^"]*"' "Carina Explorer.xcodeproj/project.xcproj" | head -1 | cut -d'"' -f4)
 echo "== Carina Glide $VERSION =="
 python3 -I Scripts/app_store_setup.py configure

@@ -95,31 +95,36 @@ def set_age_rating(app_id):
                 result["data"][0])
     status, result = call("GET", f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
     declaration = result["data"]
-    # Nothing in the app touches any rated content; every frequency is NONE and every flag false.
-    attributes = {}
-    for key, value in declaration["attributes"].items():
-        if key in ("kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride"):
-            continue
-        attributes[key] = False if isinstance(value, bool) or key in BOOLEAN_KEYS else "NONE"
-    for key in BOOLEAN_KEYS:
-        attributes.setdefault(key, False)
-    for _ in range(6):
+    present = declaration["attributes"]
+    # Nothing in the app touches any rated content: every frequency is NONE and every flag false.
+    # Only the content questions are answered; regional overrides and info URLs are left alone.
+    attributes = {key: "NONE" for key in FREQUENCY_KEYS if key in present}
+    attributes.update({key: False for key in BOOLEAN_KEYS if key in present})
+    for _ in range(4):
         body = {"data": {"type": "ageRatingDeclarations", "id": declaration["id"], "attributes": attributes}}
         status, result = call("PATCH", f"/v1/ageRatingDeclarations/{declaration['id']}", body)
         if status < 300:
             print("  ✓ age rating: all content NONE (4+)"); return
-        bad = [e.get("source", {}).get("pointer", "").split("/")[-1] for e in result.get("errors", [])]
-        bad = [b for b in bad if b in attributes]
-        if not bad:
-            ok(status, result, "age rating"); return
-        for key in bad:
-            attributes.pop(key)
+        # A field whose type differs from the guess is retried with the other answer type.
+        retried = False
+        for error in result.get("errors", []):
+            key = error.get("source", {}).get("pointer", "").split("/")[-1]
+            if key in attributes:
+                attributes[key] = False if attributes[key] == "NONE" else "NONE"
+                retried = True
+        if not retried:
+            break
     ok(status, result, "age rating")
 
 
-BOOLEAN_KEYS = ["gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "parentalControls",
-                "ageAssurance", "userGeneratedContent", "advertising", "healthOrWellnessTopics",
-                "isAdvertisingTargeted"]
+FREQUENCY_KEYS = ["alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated", "gunsOrOtherWeapons",
+                  "medicalOrTreatmentInformation", "profanityOrCrudeHumor", "sexualContentGraphicAndNudity",
+                  "sexualContentOrNudity", "horrorOrFearThemes", "matureOrSuggestiveThemes",
+                  "violenceCartoonOrFantasy", "violenceRealisticProlongedGraphicOrSadistic", "violenceRealistic",
+                  "datingAndRelationships"]
+BOOLEAN_KEYS = ["advertising", "gambling", "healthOrWellnessTopics", "lootBox", "messagingAndChat",
+                "parentalControls", "ageAssurance", "sharedLocation", "socialMedia", "socialMediaAgeRestricted",
+                "unrestrictedWebAccess", "userGeneratedContent"]
 
 
 def set_up_testflight(app_id):
@@ -175,17 +180,30 @@ def submit(app_id):
        f"attached build {build['attributes']['version']} to version {version_string}")
     body = {"data": {"type": "appStoreVersions", "id": version["id"], "attributes": {"releaseType": "AFTER_APPROVAL"}}}
     ok(*call("PATCH", f"/v1/appStoreVersions/{version['id']}", body), "release automatically after approval")
-    body = {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
-                     "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}
-    status, result = call("POST", "/v1/reviewSubmissions", body)
-    if not ok(status, result, "review submission created"):
-        return
-    submission_id = result["data"]["id"]
+    # Reuse an open, unsubmitted review submission if an earlier attempt left one behind.
+    status, result = call("GET", f"/v1/apps/{app_id}/reviewSubmissions?filter[state]=READY_FOR_REVIEW&limit=1")
+    if result.get("data"):
+        submission_id = result["data"][0]["id"]
+        print("  ✓ reusing open review submission")
+    else:
+        body = {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                         "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}
+        status, result = call("POST", "/v1/reviewSubmissions", body)
+        if not ok(status, result, "review submission created"):
+            return
+        submission_id = result["data"]["id"]
     body = {"data": {"type": "reviewSubmissionItems", "relationships": {
         "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
         "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}}
-    if not ok(*call("POST", "/v1/reviewSubmissionItems", body), "version added to the submission"):
+    status, result = call("POST", "/v1/reviewSubmissionItems", body)
+    if status >= 300:
+        print("  ✗ App Store Connect is blocking the submission:")
+        for error in result.get("errors", []):
+            for path, problems in error.get("meta", {}).get("associatedErrors", {}).items():
+                for problem in problems:
+                    print(f"      - {problem.get('title')} ({problem.get('detail')})")
         return
+    print("  ✓ version added to the submission")
     body = {"data": {"type": "reviewSubmissions", "id": submission_id, "attributes": {"submitted": True}}}
     ok(*call("PATCH", f"/v1/reviewSubmissions/{submission_id}", body), "SUBMITTED FOR REVIEW")
 
