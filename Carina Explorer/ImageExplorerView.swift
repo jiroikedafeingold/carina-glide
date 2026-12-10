@@ -470,6 +470,11 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             fingerLocation = gesture.numberOfTouches == 1 ? gesture.location(in: self) : nil
         default:
             fingerLocation = nil
+            // Lifting a finger that was dragging or aiming doesn't hand control straight back to
+            // whatever angle the device happens to be at.
+            if CACurrentMediaTime() - fingerDownTime > maxTapDuration {
+                tilt.disarm()
+            }
         }
     }
 
@@ -491,11 +496,14 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         limitHits.removeAll()
 
         var input = readTilt(deltaTime: deltaTime)
-        // A stroll flies itself; tilt is ignored until it ends.
+        // A stroll flies itself, and Settings or a drag or pinch has the person's attention: tilt
+        // is ignored, and stays off afterwards until the device passes back through level.
         let strollRoute = controller?.stroll
-        if strollRoute != nil {
+        let busy = strollRoute != nil || controller?.tiltSuspended == true || isPanning || isTwoFingerInteracting
+        if busy {
             input.zoom = 0
             input.glide = 0
+            tilt.disarm()
         }
         if let strollRoute {
             if !wasStrolling {

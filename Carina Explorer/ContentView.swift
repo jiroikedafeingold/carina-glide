@@ -110,6 +110,9 @@ struct ContentView: View {
         .onChange(of: settings.keepScreenAwake, initial: true) { _, awake in
             UIApplication.shared.isIdleTimerDisabled = awake
         }
+        .onChange(of: showSettings) { _, open in
+            controller.tiltSuspended = open
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView(controller: controller, onResetView: { resetRequest += 1 })
         }

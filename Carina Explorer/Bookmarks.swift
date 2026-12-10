@@ -113,6 +113,8 @@ enum StrollRoute: String, CaseIterable, Identifiable {
 final class ExplorerController {
     /// The route of the stroll in progress, or nil when not strolling.
     var stroll: StrollRoute?
+    /// True while something else has the person's attention (such as Settings); tilt is ignored.
+    var tiltSuspended = false
     /// Bookmarks the stroll visits, in order, when the route is `.bookmarks`.
     @ObservationIgnored var strollStops: [SavedView] = []
     /// Set by the explorer: the view on screen right now.

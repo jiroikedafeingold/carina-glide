@@ -23,10 +23,13 @@ struct TiltInput {
 final class TiltNavigator {
     /// Tilt within this many degrees of level does nothing, so a hand that wanders a little
     /// leaves the view still.
-    private let deadZoneDegrees = 4.5
+    private let deadZoneDegrees = 8.0
     /// Tilt that reaches full speed at sensitivity 1.
-    private let pitchFullDegrees = 15.0
-    private let rollFullDegrees = 13.0
+    private let pitchFullDegrees = 22.0
+    private let rollFullDegrees = 20.0
+    /// A tilt must stay past the dead zone this long before it moves anything, so a brief wobble
+    /// (picking the device up, shifting a grip) doesn't start a drift.
+    private let engageDelay = 0.35
     private let smoothingTimeConstant = 0.12
     private let healingTimeConstant = 2.0
     /// Neutral is captured after the phone rotates slower than this (rad/s) for `stillDuration`
@@ -55,6 +58,12 @@ final class TiltNavigator {
     private var baseRoll = 0.0
     private var captureCurrentAttitude = false
     private var stillFor = 0.0
+    /// After `disarm()`, an axis stays off until the device passes back through level on it.
+    private var pitchArmed = true
+    private var rollArmed = true
+    /// How long each axis has been tilted past the dead zone.
+    private var pitchBeyondFor = 0.0
+    private var rollBeyondFor = 0.0
     private var waitedForNeutral = 0.0
 
     var isRunning: Bool { motionManager.isDeviceMotionActive }
@@ -98,6 +107,15 @@ final class TiltNavigator {
         captureCurrentAttitude = false
         stillFor = 0
         waitedForNeutral = 0
+    }
+
+    /// Turns tilt off until the device returns to level, for example after the person has been
+    /// panning or pinching, so a grip held during a touch doesn't carry on as a drift.
+    func disarm() {
+        pitchArmed = false
+        rollArmed = false
+        pitchBeyondFor = 0
+        rollBeyondFor = 0
     }
 
     /// Makes the current attitude neutral, once the phone is briefly still, in either mode.
@@ -176,9 +194,16 @@ final class TiltNavigator {
         let rollFull = max(rollFullDegrees / sensitivity, deadZoneDegrees + 3)
         let pitchDelta = currentPitch - pitchOrigin
         let rollDelta = currentRoll - rollOrigin
+        // Re-arm an axis once it is back inside the dead zone; count how long it has been past it.
+        if abs(pitchDelta) <= deadZoneDegrees { pitchArmed = true; pitchBeyondFor = 0 } else { pitchBeyondFor += deltaTime }
+        if abs(rollDelta) <= deadZoneDegrees { rollArmed = true; rollBeyondFor = 0 } else { rollBeyondFor += deltaTime }
         var input = TiltInput()
-        input.zoom = response(pitchDelta, full: pitchFull)
-        input.glide = response(rollDelta, full: rollFull)
+        if pitchArmed, pitchBeyondFor >= engageDelay {
+            input.zoom = response(pitchDelta, full: pitchFull)
+        }
+        if rollArmed, rollBeyondFor >= engageDelay {
+            input.glide = response(rollDelta, full: rollFull)
+        }
         input.pitchFraction = min(1, max(-1, pitchDelta / pitchFull))
         input.rollFraction = min(1, max(-1, rollDelta / rollFull))
         return input
