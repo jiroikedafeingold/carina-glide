@@ -121,14 +121,20 @@ final class ImageLibrary {
                 // download below has to fetch the current version.
                 try? await AssetPackManager.shared.remove(assetPackWithID: image.id)
             }
+            // The phone caches its list of packs, and a stale list hands back an old version.
+            // Refresh it from Apple's servers first.
+            _ = try? await AssetPackManager.shared.checkForUpdates()
             guard let pack = try await AssetPackManager.shared.manifest.assetPack(withID: image.id) else {
                 throw ManagedBackgroundAssetsError.assetPackNotFound(withID: image.id)
             }
             // Require the latest version, so an outdated pack is replaced rather than kept.
             try await AssetPackManager.shared.ensureLocalAvailability(of: pack, requireLatestVersion: true)
-            statuses[image.id] = directory(for: image) == nil
-                ? .failed(String(localized: "The download was an older version of this image."))
-                : .available
+            if directory(for: image) == nil {
+                let version = (try? AssetPackManager.shared.localVersion(ofAssetPackWithID: image.id)) ?? pack.version
+                statuses[image.id] = .failed(String(localized: "The download was an older version of this image (version \(version))."))
+            } else {
+                statuses[image.id] = .available
+            }
         } catch {
             let wasCancelled = progressByID[image.id]?.isCancelled == true || error is CancellationError
             statuses[image.id] = wasCancelled ? .notDownloaded : .failed(error.localizedDescription)

@@ -9228,60 +9228,60 @@
         }
       }
     },
-    "The download was an older version of this image." : {
+    "The download was an older version of this image (version %lld)." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Download war eine ältere Version dieses Bildes."
+            "value" : "Der Download war eine ältere Version dieses Bildes (Version %lld)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La descarga era una versión anterior de esta imagen."
+            "value" : "La descarga era una versión anterior de esta imagen (versión %lld)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le téléchargement était une ancienne version de cette image."
+            "value" : "Le téléchargement était une ancienne version de cette image (version %lld)."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Il download era una versione precedente di questa immagine."
+            "value" : "Il download era una versione precedente di questa immagine (versione %lld)."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ダウンロードされたのはこの画像の古いバージョンでした。"
+            "value" : "ダウンロードされたのはこの画像の古いバージョンでした（バージョン %lld）。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "다운로드된 항목은 이 이미지의 이전 버전이었습니다."
+            "value" : "다운로드된 항목은 이 이미지의 이전 버전이었습니다(버전 %lld)."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O download era uma versão anterior desta imagem."
+            "value" : "O download era uma versão anterior desta imagem (versão %lld)."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Загружена старая версия этого изображения."
+            "value" : "Загружена старая версия этого изображения (версия %lld)."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "下载的是此图像的旧版本。"
+            "value" : "下载的是此图像的旧版本（版本 %lld）。"
           }
         }
       }
