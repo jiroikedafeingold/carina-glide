@@ -1,0 +1,5 @@
+Five more of Roman's first images: the Orion Nebula, the Milky Way core at its full 10.5 billion pixels, the Large Magellanic Cloud, Fornax A and Abell 3128. Pick one under Image in Settings. It downloads when you choose it and can be removed any time.
+
+Full zoom now shows exactly one image pixel per screen pixel, so stars are as sharp as the telescope recorded them.
+
+Bookmarks and shared links now remember which image they belong to.

@@ -207,6 +207,21 @@ def submit(app_id):
                     print(f"      - {problem.get('title')} ({problem.get('detail')})")
         return
     print("  ✓ version added to the submission")
+    # Downloadable images are Apple-hosted asset packs; App Store users only get a pack version
+    # once it's approved, so submit the newest processed version of each with the app.
+    for pack in get_all(f"/v1/apps/{app_id}/backgroundAssets"):
+        pack_id = pack["attributes"]["assetPackIdentifier"]
+        versions = [v for v in get_all(f"/v1/backgroundAssets/{pack['id']}/versions")
+                    if v["attributes"].get("state") == "COMPLETE"]
+        if not versions:
+            print(f"  ✗ {pack_id}: no processed version to submit")
+            continue
+        newest = max(versions, key=lambda v: int(v["attributes"]["version"]))
+        body = {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission_id}},
+            "backgroundAssetVersion": {"data": {"type": "backgroundAssetVersions", "id": newest["id"]}}}}}
+        ok(*call("POST", "/v1/reviewSubmissionItems", body),
+           f"asset pack {pack_id} version {newest['attributes']['version']} added")
     body = {"data": {"type": "reviewSubmissions", "id": submission_id, "attributes": {"submitted": True}}}
     ok(*call("PATCH", f"/v1/reviewSubmissions/{submission_id}", body), "SUBMITTED FOR REVIEW")
 

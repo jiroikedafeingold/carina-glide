@@ -1,10 +1,16 @@
-Voe pelo complexo da Nebulosa de Carina em uma das maiores imagens espaciais já feitas.
+Voe por seis das primeiras imagens do telescópio espacial Nancy Grace Roman da NASA, algumas das maiores imagens espaciais já feitas.
 
-O Carina Glide coloca na palma da sua mão o complexo da Nebulosa de Carina, captado pelo telescópio espacial Nancy Grace Roman da NASA. O original tem 45.680 × 28.406 pixels, cerca de 1,3 bilhão de pixels em um arquivo de 1,3 GB, e mais de dois milhões de estrelas. Cada um desses pixels está incluído no app, então não é preciso baixar nada. Comece com o complexo inteiro na tela e depois aproxime-se até que estrelas isoladas e as bordas de enormes pilares de poeira preencham sua visão.
+O Carina Glide coloca o complexo da Nebulosa de Carina na palma da sua mão: 45.680 × 28.406 pixels, cerca de 1,3 bilhão de pixels e mais de dois milhões de estrelas, tudo incluído no app. Outras cinco das primeiras imagens do Roman são baixadas quando você as escolhe, cada uma em resolução total:
+- Nebulosa de Órion: 3,2 bilhões de pixels do grande berçário de estrelas mais próximo.
+- Núcleo da Via Láctea: todos os seus 10,5 bilhões de pixels e mais de 300 milhões de estrelas ao redor do buraco negro central da nossa galáxia.
+- Grande Nuvem de Magalhães: 1,6 bilhão de pixels e 10 milhões de estrelas na maior das galáxias satélites da Via Láctea.
+- Fornax A: uma galáxia gigante em plena fusão.
+- Abell 3128: um aglomerado de algumas centenas de galáxias a 800 milhões de anos-luz.
+Comece com uma imagem inteira na tela e aproxime-se até que estrelas individuais encham sua visão, cada pixel exatamente como o telescópio o registrou.
 
 VOE INCLINANDO
 - Incline para a frente para mergulhar e para trás para subir.
-- Incline para a esquerda ou para a direita para deslizar sobre o complexo da Nebulosa de Carina.
+- Incline para a esquerda ou para a direita para deslizar sobre a imagem.
 - Incline enquanto mergulha para fazer a curva em direção ao que está à frente.
 - Apoie um dedo em um ponto e incline para ir direto até ele.
 
@@ -21,13 +27,13 @@ SALVE, COMPARTILHE E PASSEIE
 FEITO PARA SER GOSTOSO DE USAR
 - Modos “Na mão” e “Na mesa”, com sensibilidade, velocidade de zoom e de deslize ajustáveis.
 - Escolha qual borda da tela fica mais perto de você; o app detecta automaticamente ao abrir.
-- No iPhone e no iPad, em qualquer orientação e totalmente offline.
+- Funciona no iPhone e no iPad, em qualquer orientação. A Carina funciona totalmente offline, e as imagens baixadas ficam no seu dispositivo até você removê-las.
 - Sem contas, sem anúncios, sem rastreamento.
 
 ALGUMAS SURPRESAS
 Explore as bordas pretas e não mapeadas do levantamento para descobrir o que os antigos cartógrafos escreviam ali.
 
-SOBRE A IMAGEM
-Imagem: NASA, STScI, Caltech/IPAC. Processamento de imagem: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC). Divulgada em 7 de dezembro de 2026. Os links para a página da imagem e o comunicado da NASA estão no app.
+SOBRE AS IMAGENS
+Imagens: NASA, STScI, Caltech/IPAC. Publicadas em 7 de dezembro de 2026. Os créditos completos de cada imagem e os links para as páginas das imagens e os comunicados da NASA estão no app.
 
 O Carina Glide é um app independente, sem afiliação ou endosso da NASA.

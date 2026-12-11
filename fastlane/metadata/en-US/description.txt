@@ -1,10 +1,16 @@
-Fly through the Carina Nebula Complex in one of the largest space images ever made.
+Fly through six of the first images from NASA's Nancy Grace Roman Space Telescope, some of the largest space images ever made.
 
-Carina Glide puts the Carina Nebula Complex, captured by NASA's Nancy Grace Roman Space Telescope, in the palm of your hand. The original is 45,680 × 28,406 pixels, about 1.3 billion pixels in a 1.3 GB file, and holds over two million stars. Every one of those pixels is built into the app, so nothing needs to download. Start with the whole complex on screen, then glide in until single stars and the edges of towering dust pillars fill your view.
+Carina Glide puts the Carina Nebula Complex in the palm of your hand: 45,680 × 28,406 pixels, about 1.3 billion pixels and over two million stars, all built into the app. Five more of Roman's first images download whenever you choose them, each at full resolution:
+- Orion Nebula: 3.2 billion pixels of the nearest large stellar nursery.
+- Milky Way core: all 10.5 billion pixels and more than 300 million stars around our galaxy's central black hole.
+- Large Magellanic Cloud: 1.6 billion pixels and 10 million stars in the largest of the Milky Way's satellite galaxies.
+- Fornax A: a giant galaxy caught in the middle of a merger.
+- Abell 3128: a cluster of a few hundred galaxies, 800 million light-years away.
+Start with a whole image on screen, then glide in until single stars fill your view, every pixel exactly as the telescope recorded it.
 
 FLY WITH TILT
 - Tilt forward to dive in, tilt back to climb out.
-- Bank left or right to glide across the Carina Nebula Complex.
+- Bank left or right to glide across the image.
 - Bank while diving to swoop into whatever is ahead.
 - Rest a finger on a spot and tilt to dive straight toward it.
 
@@ -21,13 +27,13 @@ SAVE, SHARE AND STROLL
 MADE TO FEEL RIGHT
 - In Hand and Tabletop modes, with adjustable sensitivity, zoom speed and glide speed.
 - Choose which screen edge is nearest you; the app detects it automatically when it opens.
-- Works on iPhone and iPad, in any orientation, fully offline.
+- Works on iPhone and iPad, in any orientation. Carina works fully offline, and downloaded images stay on your device until you remove them.
 - No accounts, no ads, no tracking.
 
 A FEW SURPRISES
 Explore the uncharted black edges of the survey to find out what old mapmakers wrote there.
 
-ABOUT THE IMAGE
-Image: NASA, STScI, Caltech/IPAC. Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC). Released December 7, 2026. Links to NASA's image page and news release are in the app.
+ABOUT THE IMAGES
+Images: NASA, STScI, Caltech/IPAC. Released December 7, 2026. Full credits for each image, plus links to NASA's image pages and news releases, are in the app.
 
 Carina Glide is an independent app and is not affiliated with or endorsed by NASA.

@@ -1,10 +1,16 @@
-Fliege durch den Carinanebel-Komplex – in einer der größten Weltraumaufnahmen, die je gemacht wurden.
+Fliege durch sechs der ersten Aufnahmen des Nancy-Grace-Roman-Weltraumteleskops der NASA – einige der größten Weltraumbilder, die je gemacht wurden.
 
-Carina Glide legt den Carinanebel-Komplex, aufgenommen vom Nancy-Grace-Roman-Weltraumteleskop der NASA, in deine Hand. Das Original misst 45.680 × 28.406 Pixel, rund 1,3 Milliarden Pixel in einer 1,3 GB großen Datei, und enthält über zwei Millionen Sterne. Jedes dieser Pixel ist in die App eingebaut, sodass nichts heruntergeladen werden muss. Beginne mit dem ganzen Komplex auf dem Bildschirm und gleite so nah heran, bis einzelne Sterne und die Ränder hoch aufragender Staubsäulen dein Blickfeld füllen.
+Carina Glide legt den Carinanebel-Komplex in deine Hand: 45.680 × 28.406 Pixel, rund 1,3 Milliarden Pixel und über zwei Millionen Sterne, alle in die App eingebaut. Fünf weitere der ersten Roman-Bilder lädst du, wann immer du sie auswählst, jeweils in voller Auflösung:
+- Orionnebel: 3,2 Milliarden Pixel der nächstgelegenen großen Sternentstehungsregion.
+- Kern der Milchstraße: alle 10,5 Milliarden Pixel und mehr als 300 Millionen Sterne rund um das zentrale Schwarze Loch unserer Galaxie.
+- Große Magellansche Wolke: 1,6 Milliarden Pixel und 10 Millionen Sterne in der größten Satellitengalaxie der Milchstraße.
+- Fornax A: eine riesige Galaxie mitten in einer Verschmelzung.
+- Abell 3128: ein Haufen aus einigen hundert Galaxien, 800 Millionen Lichtjahre entfernt.
+Beginne mit einem ganzen Bild auf dem Bildschirm und gleite heran, bis einzelne Sterne dein Blickfeld füllen – jedes Pixel genau so, wie das Teleskop es aufgenommen hat.
 
 MIT NEIGUNG FLIEGEN
 - Nach vorne neigen zum Abtauchen, nach hinten zum Aufsteigen.
-- Nach links oder rechts kippen, um über den Carinanebel-Komplex zu gleiten.
+- Nach links oder rechts kippen, um über das Bild zu gleiten.
 - Beim Abtauchen kippen, um in das hineinzuschwingen, was vor dir liegt.
 - Einen Finger auf eine Stelle legen und neigen, um direkt darauf zuzufliegen.
 
@@ -21,13 +27,13 @@ MERKEN, TEILEN UND STREIFZÜGE
 FÜHLT SICH RICHTIG AN
 - Modi „In der Hand“ und „Tisch“ mit einstellbarer Empfindlichkeit, Zoom- und Gleitgeschwindigkeit.
 - Wähle, welcher Bildschirmrand dir am nächsten ist; die App erkennt ihn beim Start automatisch.
-- Für iPhone und iPad, in jeder Ausrichtung, komplett offline.
+- Für iPhone und iPad, in jeder Ausrichtung. Carina funktioniert komplett offline, und geladene Bilder bleiben auf deinem Gerät, bis du sie entfernst.
 - Keine Konten, keine Werbung, kein Tracking.
 
 EIN PAAR ÜBERRASCHUNGEN
 Erkunde die unkartierten schwarzen Ränder der Durchmusterung und finde heraus, was alte Kartografen dorthin schrieben.
 
-ÜBER DAS BILD
-Bild: NASA, STScI, Caltech/IPAC. Bildbearbeitung: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC). Veröffentlicht am 7. Dezember 2026. Links zur Bildseite und Pressemitteilung der NASA findest du in der App.
+ÜBER DIE BILDER
+Bilder: NASA, STScI, Caltech/IPAC. Veröffentlicht am 7. Dezember 2026. Vollständige Bildnachweise zu jedem Bild sowie Links zu den Bildseiten und Pressemitteilungen der NASA findest du in der App.
 
 Carina Glide ist eine unabhängige App und nicht mit der NASA verbunden oder von ihr unterstützt.

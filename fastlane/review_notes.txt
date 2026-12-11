@@ -1,4 +1,6 @@
-Carina Glide is a viewer for NASA's public Roman Space Telescope image of the Carina Nebula Complex. No account, login or network connection is needed; the image is bundled in the app.
+Carina Glide is a viewer for NASA's public Roman Space Telescope images. The Carina Nebula Complex is bundled in the app, so no account, login or network connection is needed to use it.
+
+Version 1.1 adds five more of Roman's first images (Orion Nebula, Milky Way core, Large Magellanic Cloud, Fornax A, Abell 3128). They are Apple-hosted, on-demand asset packs included in this submission. To try one: open Settings (see below), and under Image tap an image to download it; it appears behind the sheet when it's ready. Fornax A (243 MB) and Abell 3128 (274 MB) are the quickest to test; the Milky Way core is about 9.8 GB. Swipe a downloaded image to remove it.
 
 How to try it:
 - The app opens showing the whole Carina Nebula Complex. Drag to pan, tap to zoom, pinch to zoom, twist to rotate.

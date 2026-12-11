@@ -1,0 +1,5 @@
+Cinq autres des premières images de Roman : la nébuleuse d’Orion, le cœur de la Voie lactée avec ses 10,5 milliards de pixels, le Grand Nuage de Magellan, Fornax A et Abell 3128. Choisissez-en une sous Image dans Réglages. Elle se télécharge quand vous la choisissez et peut être supprimée à tout moment.
+
+Au zoom maximal, chaque pixel de l’écran affiche désormais exactement un pixel de l’image : les étoiles sont aussi nettes que le télescope les a enregistrées.
+
+Les signets et les liens partagés se souviennent maintenant de l’image à laquelle ils appartiennent.
