@@ -16,7 +16,7 @@ final class ImageLibrary {
         /// Downloaded, but from an older or incomplete pack that doesn't match this version of
         /// the app (for example the half-scale Milky Way core before the full-resolution one).
         case outdated
-        /// The system's description of what went wrong (not shown to people).
+        /// What went wrong, shown in small print under the friendly message.
         case failed(String)
     }
 
@@ -93,6 +93,7 @@ final class ImageLibrary {
     func download(_ image: RomanImage) async -> Bool {
         guard !image.isBuiltIn, status(of: image) != .available else { return true }
         if case .downloading = status(of: image) { return false }
+        let wasOutdated = status(of: image) == .outdated
         statuses[image.id] = .downloading(0)
 
         // Follow the download's progress while it runs.
@@ -114,12 +115,20 @@ final class ImageLibrary {
         }
 
         do {
+            if wasOutdated {
+                // An outdated pack is unusable, and asking for "the latest version" while it is
+                // present can return at once with the old copy still in place. Remove it so the
+                // download below has to fetch the current version.
+                try? await AssetPackManager.shared.remove(assetPackWithID: image.id)
+            }
             guard let pack = try await AssetPackManager.shared.manifest.assetPack(withID: image.id) else {
                 throw ManagedBackgroundAssetsError.assetPackNotFound(withID: image.id)
             }
             // Require the latest version, so an outdated pack is replaced rather than kept.
             try await AssetPackManager.shared.ensureLocalAvailability(of: pack, requireLatestVersion: true)
-            statuses[image.id] = directory(for: image) == nil ? .failed("Downloaded tiles not found") : .available
+            statuses[image.id] = directory(for: image) == nil
+                ? .failed(String(localized: "The download was an older version of this image."))
+                : .available
         } catch {
             let wasCancelled = progressByID[image.id]?.isCancelled == true || error is CancellationError
             statuses[image.id] = wasCancelled ? .notDownloaded : .failed(error.localizedDescription)

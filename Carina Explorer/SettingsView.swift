@@ -351,6 +351,13 @@ private struct ImageRow: View {
                         if case .downloading(let fraction) = status {
                             ProgressView(value: fraction)
                         }
+                        if case .failed(let reason) = status {
+                            // The system's own words, so a failure can be diagnosed.
+                            Text(reason)
+                                .font(.caption2)
+                                .foregroundStyle(Color.secondary)
+                                .lineLimit(3)
+                        }
                     }
                     Spacer(minLength: 0)
                 }
