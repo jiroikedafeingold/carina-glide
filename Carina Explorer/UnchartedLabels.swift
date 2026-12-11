@@ -67,7 +67,7 @@ final class UnchartedLabels {
     /// The zoomed-out ornaments are hand-placed in the Carina mosaic's margins, so they are drawn
     /// only when `isCarina`; the zoomed-in inscription finds blank space in any image.
     func install(contentLayer: CALayer, overlayLayer: CALayer, displayScale: CGFloat,
-                 overviewURL: URL, imageSize: CGSize, isCarina: Bool) {
+                 overviewURL: URL?, imageSize: CGSize, isCarina: Bool) {
         if isCarina {
             installOverviewOrnaments(in: contentLayer)
         }
@@ -92,7 +92,7 @@ final class UnchartedLabels {
 
         // The overview of the whole mosaic doubles as a map of where it is blank.
         Task.detached(priority: .utility) {
-            let mask = BlankMask(overviewURL: overviewURL, imageSize: imageSize)
+            let mask = overviewURL.flatMap { BlankMask(overviewURL: $0, imageSize: imageSize) }
             await MainActor.run { self.blankMask = mask }
         }
     }

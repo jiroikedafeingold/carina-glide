@@ -31,7 +31,7 @@ final class ImageLibrary {
 
     /// What's on the device for the image right now (ignoring downloads in progress).
     private func currentStatus(of image: RomanImage) -> Status {
-        if directory(for: image) != nil { return .available }
+        if locator(for: image) != nil { return .available }
         return AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) ? .outdated : .notDownloaded
     }
 
@@ -45,46 +45,58 @@ final class ImageLibrary {
         statuses[image.id] ?? .notDownloaded
     }
 
-    /// The folder holding the image's tiles, or nil if it isn't on this device.
-    func directory(for image: RomanImage) -> URL? {
-        if image.isBuiltIn { return TilePyramid.builtInDirectory }
-        let overview = "Images/\(image.id)/\(image.id)_overview.jpg"
-        if AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id),
-           let url = try? AssetPackManager.shared.url(for: FilePath(overview)),
-           FileManager.default.fileExists(atPath: url.path),
-           tilesMatch(image, in: url.deletingLastPathComponent()) {
-            return url.deletingLastPathComponent()
+    /// Finds the image's files, or nil if it isn't fully on this device.
+    func locator(for image: RomanImage) -> TilePyramid.Locator? {
+        if image.isBuiltIn {
+            let folder = TilePyramid.builtInDirectory
+            return { @Sendable name in folder.appendingPathComponent(name) }
+        }
+        if AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) {
+            let locate = Self.packLocator(for: image.id)
+            if missingFile(of: image, locate: locate) == nil { return locate }
         }
         #if DEBUG
         // For trying images in the simulator without a download server: copy a tile folder to
         // the app's Documents/Images/<id>.
         if let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
             let folder = documents.appendingPathComponent("Images/\(image.id)", isDirectory: true)
-            if FileManager.default.fileExists(atPath: folder.appendingPathComponent("\(image.id)_overview.jpg").path),
-               tilesMatch(image, in: folder) {
-                return folder
+            let locate: TilePyramid.Locator = { @Sendable name in
+                let url = folder.appendingPathComponent(name)
+                return FileManager.default.fileExists(atPath: url.path) ? url : nil
             }
+            if missingFile(of: image, locate: locate) == nil { return locate }
         }
         #endif
         return nil
     }
 
-    /// Whether the folder has the last full-resolution tile that the image's size calls for. An
-    /// older pack built at another size (or a partial one) lacks it, and drawing it would leave
-    /// most of the image blank.
-    private func tilesMatch(_ image: RomanImage, in folder: URL) -> Bool {
+    /// Looks up each file through the asset pack manager. All downloaded packs share one
+    /// namespace, and the system doesn't promise their files sit together in one folder.
+    nonisolated private static func packLocator(for id: String) -> TilePyramid.Locator {
+        { @Sendable name in
+            guard let url = try? AssetPackManager.shared.url(for: FilePath("Images/\(id)/\(name)")),
+                  FileManager.default.fileExists(atPath: url.path) else { return nil }
+            return url
+        }
+    }
+
+    /// The first expected file that can't be found, or nil if the image is complete. An older pack
+    /// built at another size (or a partial one) lacks the last full-resolution tile that this
+    /// version's size calls for, and drawing it would leave most of the image blank.
+    private func missingFile(of image: RomanImage, locate: TilePyramid.Locator) -> String? {
         let tile = 512.0
         let lastColumn = Int((image.width / tile).rounded(.up)) - 1
         let lastRow = Int((image.height / tile).rounded(.up)) - 1
-        return FileManager.default.fileExists(
-            atPath: folder.appendingPathComponent("\(image.id)_L0_\(lastColumn)_\(lastRow).jpg").path)
+        for name in ["\(image.id)_overview.jpg", "\(image.id)_L0_\(lastColumn)_\(lastRow).jpg"] where locate(name) == nil {
+            return name
+        }
+        return nil
     }
 
     /// A tile pyramid for the image, or nil if it isn't on this device.
     func pyramid(for image: RomanImage) -> TilePyramid? {
-        directory(for: image).map {
-            TilePyramid(imageID: image.id, imageSize: CGSize(width: image.width, height: image.height), directory: $0)
-        }
+        guard let locate: TilePyramid.Locator = locator(for: image) else { return nil }
+        return TilePyramid(imageID: image.id, imageSize: CGSize(width: image.width, height: image.height), locate: locate)
     }
 
     /// Downloads the image's asset pack, reporting progress through `statuses`. Returns whether
@@ -129,9 +141,11 @@ final class ImageLibrary {
             }
             // Require the latest version, so an outdated pack is replaced rather than kept.
             try await AssetPackManager.shared.ensureLocalAvailability(of: pack, requireLatestVersion: true)
-            if directory(for: image) == nil {
+            if locator(for: image) == nil {
                 let version = (try? AssetPackManager.shared.localVersion(ofAssetPackWithID: image.id)) ?? pack.version
-                statuses[image.id] = .failed(String(localized: "The download was an older version of this image (version \(version))."))
+                let missing = missingFile(of: image, locate: Self.packLocator(for: image.id)) ?? "?"
+                statuses[image.id] = .failed(String(localized: "The download was an older version of this image (version \(version)).")
+                                             + " [missing \(missing)]")
             } else {
                 statuses[image.id] = .available
             }

@@ -15,14 +15,24 @@ nonisolated final class TilePyramid: @unchecked Sendable {
     /// Number of levels; level `k` is the full image downscaled by 2^k.
     let levelCount = 6
 
-    private let tileDirectory: URL
+    /// Finds one of the image's files by name, or returns nil if it isn't on this device.
+    typealias Locator = @Sendable (String) -> URL?
+
+    private let locate: Locator
     private let cache = NSCache<NSString, CGImage>()
 
-    init(imageID: String, imageSize: CGSize, directory: URL) {
+    /// `locate` finds each file by name. Downloaded images must be looked up file by file:
+    /// the system doesn't promise that a pack's files share one folder.
+    init(imageID: String, imageSize: CGSize, locate: @escaping Locator) {
         self.imageID = imageID
         self.imageSize = imageSize
-        tileDirectory = directory
+        self.locate = locate
         cache.totalCostLimit = 256 << 20
+    }
+
+    /// For tiles that all sit in one folder, such as the built-in Carina tiles.
+    convenience init(imageID: String, imageSize: CGSize, directory: URL) {
+        self.init(imageID: imageID, imageSize: imageSize) { directory.appendingPathComponent($0) }
     }
 
     /// Where the built-in Carina tiles live in the app bundle.
@@ -33,8 +43,8 @@ nonisolated final class TilePyramid: @unchecked Sendable {
         return FileManager.default.fileExists(atPath: folder.path) ? folder : resources
     }
 
-    var overviewURL: URL {
-        tileDirectory.appendingPathComponent("\(imageID)_overview.jpg")
+    var overviewURL: URL? {
+        locate("\(imageID)_overview.jpg")
     }
 
     /// The pyramid level whose pixels are at least as dense as `scale` screen pixels per image pixel.
@@ -48,9 +58,9 @@ nonisolated final class TilePyramid: @unchecked Sendable {
         if let cached = cache.object(forKey: key) {
             return cached
         }
-        let url = tileDirectory.appendingPathComponent("\(imageID)_L\(level)_\(column)_\(row).jpg")
         let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+        guard let url = locate("\(imageID)_L\(level)_\(column)_\(row).jpg"),
+              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, options) else {
             return nil
         }

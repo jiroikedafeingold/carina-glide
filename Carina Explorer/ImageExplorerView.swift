@@ -148,7 +148,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         // Low-resolution copy of the whole image shown underneath while tiles load.
         let overview = CALayer()
         overview.frame = CGRect(origin: .zero, size: imageSize)
-        overview.contents = UIImage(contentsOfFile: pyramid.overviewURL.path)?.cgImage
+        overview.contents = pyramid.overviewURL.flatMap { UIImage(contentsOfFile: $0.path)?.cgImage }
         overview.contentsGravity = .resize
         contentView.layer.addSublayer(overview)
 
