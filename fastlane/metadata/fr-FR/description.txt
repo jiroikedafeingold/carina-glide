@@ -30,9 +30,6 @@ PENSÉ POUR ÊTRE AGRÉABLE
 - Fonctionne sur iPhone et iPad, dans toutes les orientations. Carina fonctionne entièrement hors ligne, et les images téléchargées restent sur votre appareil jusqu’à ce que vous les supprimiez.
 - Pas de compte, pas de publicité, pas de suivi.
 
-QUELQUES SURPRISES
-Explorez les bords noirs et inexplorés du relevé pour découvrir ce que les anciens cartographes y écrivaient.
-
 À PROPOS DES IMAGES
 Images : NASA, STScI, Caltech/IPAC. Publiées le 7 décembre 2026. Les crédits complets de chaque image, ainsi que les liens vers les pages d’image et les communiqués de la NASA, se trouvent dans l’app.
 
