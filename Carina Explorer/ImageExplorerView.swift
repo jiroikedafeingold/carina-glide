@@ -19,6 +19,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private let indicator = TiltIndicatorView()
     private let feedback = LimitFeedback()
     private let unchartedLabels = UnchartedLabels()
+    private lazy var nativeTiles = NativeTileOverlay(pyramid: pyramid)
     private let tilt = TiltNavigator()
     /// Limits pushed against since the last frame, reported to `feedback` each tick.
     private var limitHits: Set<LimitFeedback.Limit> = []
@@ -152,6 +153,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         contentView.layer.addSublayer(overview)
 
         contentView.addSubview(TiledImageView(pyramid: pyramid))
+        nativeTiles.install(in: contentView.layer)
         unchartedLabels.install(contentLayer: contentView.layer, overlayLayer: layer,
                                 displayScale: traitCollection.displayScale,
                                 overviewURL: pyramid.overviewURL, imageSize: imageSize,
@@ -811,6 +813,9 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         CATransaction.setDisableActions(true)
         unchartedLabels.update(scale: scale, minScale: minScale, imageToView: imageToView,
                                rotation: rotation, viewBounds: bounds)
+        let displayScale = traitCollection.displayScale
+        nativeTiles.update(screenPixelsPerImagePixel: scale * displayScale, displayScale: displayScale,
+                           visibleImageRect: bounds.applying(imageToView.inverted()))
         CATransaction.commit()
     }
 
@@ -841,8 +846,17 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
 
         CATransaction.begin()
         CATransaction.setDisableActions(true)
+        // At full zoom and upright, each image pixel covers exactly one screen pixel. Snap the
+        // displayed position to whole screen pixels so the GPU doesn't blend neighboring image
+        // pixels (a fractional offset softens fine stars). The stored translation is unchanged.
+        let displayScale = traitCollection.displayScale
+        var shown = translation
+        if abs(scale * displayScale - 1) < 0.001, abs(sin(rotation)) < 0.0001, cos(rotation) > 0 {
+            shown = CGPoint(x: (shown.x * displayScale).rounded() / displayScale,
+                            y: (shown.y * displayScale).rounded() / displayScale)
+        }
         let transform = contentMatrix(scale: scale, rotation: rotation)
-            .concatenating(CGAffineTransform(translationX: translation.x, y: translation.y))
+            .concatenating(CGAffineTransform(translationX: shown.x, y: shown.y))
         contentView.layer.setAffineTransform(transform)
         updateOrnaments()
         CATransaction.commit()
