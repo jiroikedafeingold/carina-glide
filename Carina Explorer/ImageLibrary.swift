@@ -13,6 +13,9 @@ final class ImageLibrary {
         /// Fraction complete, 0...1.
         case downloading(Double)
         case available
+        /// Downloaded, but from an older or incomplete pack that doesn't match this version of
+        /// the app (for example the half-scale Milky Way core before the full-resolution one).
+        case outdated
         /// The system's description of what went wrong (not shown to people).
         case failed(String)
     }
@@ -22,8 +25,14 @@ final class ImageLibrary {
 
     init() {
         for image in RomanImage.all {
-            statuses[image.id] = directory(for: image) == nil ? .notDownloaded : .available
+            statuses[image.id] = currentStatus(of: image)
         }
+    }
+
+    /// What's on the device for the image right now (ignoring downloads in progress).
+    private func currentStatus(of image: RomanImage) -> Status {
+        if directory(for: image) != nil { return .available }
+        return AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) ? .outdated : .notDownloaded
     }
 
     /// The image to show: the chosen one if it is on this device, otherwise Carina.
@@ -42,7 +51,8 @@ final class ImageLibrary {
         let overview = "Images/\(image.id)/\(image.id)_overview.jpg"
         if AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id),
            let url = try? AssetPackManager.shared.url(for: FilePath(overview)),
-           FileManager.default.fileExists(atPath: url.path) {
+           FileManager.default.fileExists(atPath: url.path),
+           tilesMatch(image, in: url.deletingLastPathComponent()) {
             return url.deletingLastPathComponent()
         }
         #if DEBUG
@@ -50,12 +60,24 @@ final class ImageLibrary {
         // the app's Documents/Images/<id>.
         if let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
             let folder = documents.appendingPathComponent("Images/\(image.id)", isDirectory: true)
-            if FileManager.default.fileExists(atPath: folder.appendingPathComponent("\(image.id)_overview.jpg").path) {
+            if FileManager.default.fileExists(atPath: folder.appendingPathComponent("\(image.id)_overview.jpg").path),
+               tilesMatch(image, in: folder) {
                 return folder
             }
         }
         #endif
         return nil
+    }
+
+    /// Whether the folder has the last full-resolution tile that the image's size calls for. An
+    /// older pack built at another size (or a partial one) lacks it, and drawing it would leave
+    /// most of the image blank.
+    private func tilesMatch(_ image: RomanImage, in folder: URL) -> Bool {
+        let tile = 512.0
+        let lastColumn = Int((image.width / tile).rounded(.up)) - 1
+        let lastRow = Int((image.height / tile).rounded(.up)) - 1
+        return FileManager.default.fileExists(
+            atPath: folder.appendingPathComponent("\(image.id)_L0_\(lastColumn)_\(lastRow).jpg").path)
     }
 
     /// A tile pyramid for the image, or nil if it isn't on this device.
@@ -95,7 +117,8 @@ final class ImageLibrary {
             guard let pack = try await AssetPackManager.shared.manifest.assetPack(withID: image.id) else {
                 throw ManagedBackgroundAssetsError.assetPackNotFound(withID: image.id)
             }
-            try await AssetPackManager.shared.ensureLocalAvailability(of: pack)
+            // Require the latest version, so an outdated pack is replaced rather than kept.
+            try await AssetPackManager.shared.ensureLocalAvailability(of: pack, requireLatestVersion: true)
             statuses[image.id] = directory(for: image) == nil ? .failed("Downloaded tiles not found") : .available
         } catch {
             let wasCancelled = progressByID[image.id]?.isCancelled == true || error is CancellationError
@@ -113,6 +136,6 @@ final class ImageLibrary {
     func remove(_ image: RomanImage) async {
         guard !image.isBuiltIn else { return }
         try? await AssetPackManager.shared.remove(assetPackWithID: image.id)
-        statuses[image.id] = directory(for: image) == nil ? .notDownloaded : .available
+        statuses[image.id] = currentStatus(of: image)
     }
 }

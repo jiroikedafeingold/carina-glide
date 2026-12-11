@@ -35,12 +35,12 @@ struct SettingsView: View {
                             library.cancelDownload(of: candidate)
                         }
                         .swipeActions {
-                            if !candidate.isBuiltIn, status == .available {
+                            if !candidate.isBuiltIn, status == .available || status == .outdated {
                                 Button("Remove", systemImage: "trash", role: .destructive) { remove(candidate) }
                             }
                         }
                         .contextMenu {
-                            if !candidate.isBuiltIn, status == .available {
+                            if !candidate.isBuiltIn, status == .available || status == .outdated {
                                 Button("Remove Download", systemImage: "trash", role: .destructive) { remove(candidate) }
                             }
                         }
@@ -366,7 +366,7 @@ private struct ImageRow: View {
                     .accessibilityHidden(true)
             } else {
                 switch status {
-                case .notDownloaded, .failed:
+                case .notDownloaded, .failed, .outdated:
                     Image(systemName: "arrow.down.circle")
                         .foregroundStyle(.tint)
                         .accessibilityHidden(true)
@@ -389,6 +389,8 @@ private struct ImageRow: View {
             Text(image.facts)
         case .notDownloaded:
             Text("\(Text(image.facts)) · \(image.downloadBytes.formatted(.byteCount(style: .file)))")
+        case .outdated:
+            Text("New version available · \(image.downloadBytes.formatted(.byteCount(style: .file)))")
         case .downloading(let fraction):
             Text("Downloading… \(fraction.formatted(.percent.precision(.fractionLength(0))))")
         case .failed:
@@ -399,7 +401,7 @@ private struct ImageRow: View {
     private var hint: Text {
         switch status {
         case .available: Text("Shows this image")
-        case .notDownloaded, .failed: Text("Downloads this image")
+        case .notDownloaded, .failed, .outdated: Text("Downloads this image")
         case .downloading: Text("Downloading")
         }
     }
@@ -407,7 +409,7 @@ private struct ImageRow: View {
     private func primaryAction() {
         switch status {
         case .available: choose()
-        case .notDownloaded, .failed: download()
+        case .notDownloaded, .failed, .outdated: download()
         case .downloading: break
         }
     }
