@@ -958,6 +958,64 @@
         }
       }
     },
+    "Back leaves Carina Glide. From the menu you can choose an image, bookmark a view, take a stroll that glides from spot to spot on its own, or reset the view." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „Zurück“ verlässt du Carina Glide. Im Menü kannst du ein Bild wählen, eine Ansicht merken, einen Streifzug starten, der von selbst von Ort zu Ort gleitet, oder die Ansicht zurücksetzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás sale de Carina Glide. Desde el menú puedes elegir una imagen, guardar una vista, dar un paseo que se desliza solo de un lugar a otro o restablecer la vista."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retour quitte Carina Glide. Depuis le menu, vous pouvez choisir une image, mettre une vue en signet, faire une balade qui glisse d’un endroit à l’autre toute seule ou réinitialiser la vue."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro esce da Carina Glide. Dal menu puoi scegliere un’immagine, salvare una vista, fare una passeggiata che plana da un punto all’altro da sola o ripristinare la vista."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「戻る」で Carina Glide を終了します。メニューでは、画像の選択、表示のブックマーク、場所から場所へ自動で滑空する散歩、表示のリセットができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤로 버튼을 누르면 Carina Glide가 종료됩니다. 메뉴에서 이미지를 고르고, 보기를 책갈피에 추가하고, 이곳저곳을 저절로 활공하는 산책을 하거나 보기를 재설정할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voltar sai do Carina Glide. No menu, você pode escolher uma imagem, favoritar uma visualização, fazer um passeio que desliza sozinho de um ponto a outro ou redefinir a visualização."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Кнопка «Назад» закрывает Carina Glide. В меню можно выбрать изображение, добавить вид в закладки, отправиться на прогулку, которая сама скользит от места к месту, или сбросить вид."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按“返回”会退出 Carina Glide。在菜单中，你可以选择图像、将视图加入书签、开始自动在各处之间滑行的漫游，或重置视图。"
+          }
+        }
+      }
+    },
     "Bank left or right to drift across the image. Bank while diving to swoop into whatever is ahead." : {
       "localizations" : {
         "de" : {
@@ -1662,6 +1720,64 @@
         }
       }
     },
+    "Carina Glide lets you fly through the first images from NASA's Nancy Grace Roman Space Telescope, from the whole picture down to single stars." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit Carina Glide fliegst du durch die ersten Bilder des Nancy-Grace-Roman-Weltraumteleskops der NASA – vom ganzen Bild bis hinunter zu einzelnen Sternen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide te permite volar por las primeras imágenes del telescopio espacial Nancy Grace Roman de la NASA, desde la imagen completa hasta estrellas individuales."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide vous fait voler à travers les premières images du télescope spatial Nancy Grace Roman de la NASA, de l’image entière jusqu’aux étoiles une à une."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide ti fa volare tra le prime immagini del telescopio spaziale Nancy Grace Roman della NASA, dall’immagine intera fino alle singole stelle."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide なら、NASA のナンシー・グレース・ローマン宇宙望遠鏡の最初の画像の中を、全体像からひとつひとつの星まで飛び回れます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide로 NASA 낸시 그레이스 로먼 우주망원경의 첫 이미지 속을, 전체 모습에서 별 하나하나까지 날아 보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Com o Carina Glide você voa pelas primeiras imagens do telescópio espacial Nancy Grace Roman da NASA, da imagem inteira até estrelas individuais."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide позволяет пролететь по первым снимкам космического телескопа NASA «Нэнси Грейс Роман» — от всего изображения до отдельных звёзд."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carina Glide 带你飞越 NASA 南希·格雷斯·罗曼太空望远镜的首批图像，从整幅画面一直飞到一颗颗恒星。"
+          }
+        }
+      }
+    },
     "Carina Glide runs on iPhone and iPad." : {
       "localizations" : {
         "de" : {
@@ -1778,6 +1894,122 @@
         }
       }
     },
+    "Click and hold an edge of the clickpad to glide that way." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke auf einen Rand des Clickpads und halte ihn, um in diese Richtung zu gleiten."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en un borde del clickpad y mantenlo pulsado para deslizarte en esa dirección."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez sur un bord du clickpad et maintenez-le pour glisser dans cette direction."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic su un bordo del clickpad e tienilo premuto per planare in quella direzione."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックパッドの端をクリックしたまま押さえると、その方向へ滑空します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클릭패드의 가장자리를 클릭한 채로 누르고 있으면 그 방향으로 활공합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique e segure uma borda do clickpad para deslizar nessa direção."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите и удерживайте край кликпэда, чтобы скользить в эту сторону."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按住点按板的边缘，即可朝该方向滑行。"
+          }
+        }
+      }
+    },
+    "Click the center or press Play/Pause to open the menu." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Klicke in die Mitte oder drücke Wiedergabe/Pause, um das Menü zu öffnen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haz clic en el centro o pulsa Reproducir/Pausa para abrir el menú."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cliquez au centre ou appuyez sur Lecture/Pause pour ouvrir le menu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic al centro o premi Riproduci/Pausa per aprire il menu."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "中央をクリックするか、再生/一時停止を押すとメニューが開きます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가운데를 클릭하거나 재생/일시 정지를 누르면 메뉴가 열립니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clique no centro ou pressione Reproduzir/Pausar para abrir o menu."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Нажмите в центре или кнопку «Воспроизведение/пауза», чтобы открыть меню."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "点按中央或按下“播放/暂停”即可打开菜单。"
+          }
+        }
+      }
+    },
     "Couldn't download. Check your connection and storage, then tap to try again." : {
       "localizations" : {
         "de" : {
@@ -1832,6 +2064,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "无法下载。请检查网络连接和存储空间，然后轻点重试。"
+          }
+        }
+      }
+    },
+    "Couldn't download. Check your connection and storage, then try again. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laden fehlgeschlagen. Prüfe Verbindung und Speicherplatz und versuche es erneut. %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo descargar. Revisa la conexión y el espacio, y vuelve a intentarlo. %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Téléchargement impossible. Vérifiez la connexion et l’espace disponible, puis réessayez. %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download non riuscito. Controlla la connessione e lo spazio, poi riprova. %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダウンロードできませんでした。通信状況と空き容量を確認して、もう一度お試しください。%@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다운로드할 수 없습니다. 연결 상태와 저장 공간을 확인한 후 다시 시도하십시오. %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível baixar. Verifique a conexão e o espaço livre e tente de novo. %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось загрузить. Проверьте подключение и свободное место и повторите попытку. %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法下载。请检查网络连接和存储空间，然后重试。%@"
           }
         }
       }
@@ -2652,6 +2942,64 @@
         }
       }
     },
+    "Fast" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schnell"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rápida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rapide"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veloce"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "速い"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠르게"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rápida"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Быстро"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "快"
+          }
+        }
+      }
+    },
     "Feedback" : {
       "localizations" : {
         "de" : {
@@ -2944,6 +3292,64 @@
         }
       }
     },
+    "Flying with the Siri Remote" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fliegen mit der Siri Remote"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volar con el Siri Remote"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voler avec la Siri Remote"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volare con il Siri Remote"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri Remote で飛ぶ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri Remote로 날기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voando com o Siri Remote"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Полёт с пультом Siri Remote"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "用 Siri 遥控器飞行"
+          }
+        }
+      }
+    },
     "Fornax A" : {
       "comment" : "Name of the galaxy in the Roman image.",
       "isCommentAutoGenerated" : true,
@@ -3178,6 +3584,64 @@
         }
       }
     },
+    "Glides from spot to spot on its own, lingering five seconds at each. Press any button to stop." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gleitet von selbst von Ort zu Ort und verweilt jeweils fünf Sekunden. Drücke eine beliebige Taste, um aufzuhören."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se desliza solo de un lugar a otro y se detiene cinco segundos en cada uno. Pulsa cualquier botón para parar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glisse d’un endroit à l’autre tout seul, en s’attardant cinq secondes sur chacun. Appuyez sur n’importe quel bouton pour arrêter."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plana da un punto all’altro da sola, soffermandosi cinque secondi su ciascuno. Premi un tasto qualsiasi per fermarla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "場所から場所へ自動で滑空し、それぞれ 5 秒間とどまります。いずれかのボタンを押すと止まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이곳저곳을 저절로 활공하며 각 지점에서 5초간 머뭅니다. 아무 버튼이나 누르면 멈춥니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza sozinho de um ponto a outro, parando cinco segundos em cada um. Pressione qualquer botão para parar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Само скользит от места к месту, задерживаясь на каждом на пять секунд. Нажмите любую кнопку, чтобы остановить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自动在各处之间滑行，每处停留五秒。按任意按钮即可停止。"
+          }
+        }
+      }
+    },
     "Glides from spot to spot on its own, lingering five seconds at each. Touch anywhere to stop." : {
       "localizations" : {
         "de" : {
@@ -3290,6 +3754,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小贴士"
+          }
+        }
+      }
+    },
+    "Got It" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstanden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’ai compris"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ho capito"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확인"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendi"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Понятно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知道了"
           }
         }
       }
@@ -5651,6 +6173,64 @@
         }
       }
     },
+    "More about this image, including NASA's narrated tours, is at science.nasa.gov." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr über dieses Bild, auch die geführten Touren der NASA, findest du auf science.nasa.gov."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encontrarás más sobre esta imagen, incluidos los recorridos narrados de la NASA, en science.nasa.gov."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour en savoir plus sur cette image, y compris les visites commentées de la NASA, rendez-vous sur science.nasa.gov."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre informazioni su questa immagine, compresi i tour narrati della NASA, sono su science.nasa.gov."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NASA のナレーション付きツアーなど、この画像の詳細は science.nasa.gov で見られます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NASA 해설 투어를 비롯해 이 이미지에 대한 자세한 내용은 science.nasa.gov에서 볼 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mais sobre esta imagem, incluindo os tours narrados da NASA, está em science.nasa.gov."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подробнее об этом изображении, включая экскурсии NASA с комментариями, — на science.nasa.gov."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有关此图像的更多信息（包括 NASA 的解说导览），请访问 science.nasa.gov。"
+          }
+        }
+      }
+    },
     "My Bookmarks" : {
       "localizations" : {
         "de" : {
@@ -6295,6 +6875,64 @@
         }
       }
     },
+    "Normal" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normale"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normale"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "標準"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보통"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обычно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "正常"
+          }
+        }
+      }
+    },
     "One of the first images from NASA's Nancy Grace Roman Space Telescope, released December 7, 2026." : {
       "localizations" : {
         "de" : {
@@ -6591,6 +7229,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "变化中星系的肖像"
+          }
+        }
+      }
+    },
+    "Remote Tips" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipps zur Fernbedienung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consejos del mando"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Astuces pour la télécommande"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggerimenti per il telecomando"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リモコンのヒント"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "리모컨 사용 팁"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dicas do controle"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Советы по пульту"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遥控器提示"
           }
         }
       }
@@ -8294,6 +8990,64 @@
         }
       }
     },
+    "Slow" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langsam"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lente"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenta"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遅い"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "느리게"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lenta"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Медленно"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "慢"
+          }
+        }
+      }
+    },
     "Spinoffs" : {
       "localizations" : {
         "de" : {
@@ -8762,6 +9516,180 @@
         }
       }
     },
+    "Swipe left or right to scroll across the image." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wische nach links oder rechts, um über das Bild zu scrollen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza a la izquierda o a la derecha para recorrer la imagen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez vers la gauche ou la droite pour parcourir l’image."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri a sinistra o a destra per muoverti sull’immagine."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "左右にスワイプすると、画像の上を移動します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "왼쪽이나 오른쪽으로 쓸어 이미지를 가로질러 이동하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslize para a esquerda ou para a direita para percorrer a imagem."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Смахивайте влево или вправо, чтобы перемещаться по изображению."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "向左或向右轻扫即可在图像上移动。"
+          }
+        }
+      }
+    },
+    "Swipe up or down on the clickpad to zoom in or out." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wische auf dem Clickpad nach oben oder unten, um hinein- oder herauszuzoomen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desliza hacia arriba o hacia abajo en el clickpad para acercar o alejar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Balayez vers le haut ou le bas sur le clickpad pour zoomer ou dézoomer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorri in su o in giù sul clickpad per ingrandire o ridurre."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックパッドを上下にスワイプすると、ズームイン・ズームアウトします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클릭패드에서 위나 아래로 쓸어 확대하거나 축소하세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deslize para cima ou para baixo no clickpad para aproximar ou afastar."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Смахивайте вверх или вниз по кликпэду, чтобы приблизить или отдалить."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在点按板上向上或向下轻扫即可放大或缩小。"
+          }
+        }
+      }
+    },
+    "Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Wischen muss Touch aktiviert sein: Öffne auf dem Apple TV die App „Einstellungen“, gehe zu „Fernbedienungen und Geräte“ und stelle das Clickpad auf „Clickpad und Touch“."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para deslizar, el tacto debe estar activado: en la app Ajustes del Apple TV, ve a Mandos y dispositivos y configura el clickpad como Clickpad y tacto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le balayage nécessite le tactile : dans l’app Réglages de l’Apple TV, allez dans Télécommandes et appareils et réglez le clickpad sur Clickpad et toucher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per scorrere deve essere attivo il tocco: nell’app Impostazioni dell’Apple TV, vai in Telecomandi e dispositivi e imposta il clickpad su Clickpad e tocco."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スワイプを使うにはタッチをオンにする必要があります。Apple TV の設定 App で「リモコンとデバイス」を開き、クリックパッドを「クリックパッドとタッチ」に設定してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "쓸어넘기기를 사용하려면 터치를 켜야 합니다. Apple TV의 설정 앱에서 ‘리모컨 및 기기’로 이동해 클릭패드를 ‘클릭패드 및 터치’로 설정하십시오."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para deslizar, o toque precisa estar ativado: no app Ajustes da Apple TV, vá em Controles e Dispositivos e defina o clickpad como Clickpad e Toque."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для смахивания нужно включить касание: в приложении «Настройки» на Apple TV откройте «Пульты и устройства» и выберите для кликпэда «Кликпэд и касание»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轻扫需要开启触控：在 Apple TV 的“设置”App 中前往“遥控器与设备”，将点按板设为“点按板和触控”。"
+          }
+        }
+      }
+    },
     "Switch Holding Style to Tabletop, then lift the far edge to dive and the near edge to climb." : {
       "localizations" : {
         "de" : {
@@ -9166,6 +10094,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "感谢 NASA、空间望远镜科学研究所、Caltech/IPAC 和罗曼团队免费公开这幅图像。Carina Glide 是一款独立应用，与 NASA 无关联，也未获其认可。"
+          }
+        }
+      }
+    },
+    "The Carina Nebula Complex is built in. The other images download from Apple when you choose them. Press and hold a downloaded image to remove it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Carinanebel-Komplex ist integriert. Die anderen Bilder werden von Apple geladen, wenn du sie auswählst. Halte ein geladenes Bild gedrückt, um es zu entfernen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El complejo de la nebulosa de Carina viene incluido. Las demás imágenes se descargan de Apple cuando las eliges. Mantén pulsada una imagen descargada para eliminarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le complexe de la nébuleuse de la Carène est intégré. Les autres images se téléchargent depuis Apple quand vous les choisissez. Maintenez une image téléchargée pour la supprimer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il complesso della Nebulosa della Carena è incluso. Le altre immagini si scaricano da Apple quando le scegli. Tieni premuta un’immagine scaricata per rimuoverla."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "りゅうこつ座大星雲複合体は内蔵されています。ほかの画像は選ぶと Apple からダウンロードされます。ダウンロード済みの画像を長押しすると削除できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "용골자리 성운 복합체는 내장되어 있습니다. 다른 이미지는 선택하면 Apple에서 다운로드됩니다. 다운로드한 이미지를 길게 누르면 제거할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O complexo da Nebulosa de Carina já vem incluído. As outras imagens são baixadas da Apple quando você as escolhe. Mantenha pressionada uma imagem baixada para removê-la."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Комплекс туманности Киля встроен в приложение. Остальные изображения загружаются с серверов Apple, когда вы их выбираете. Нажмите и удерживайте загруженное изображение, чтобы удалить его."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "船底座星云复合体已内置。其他图像在你选择时从 Apple 下载。按住已下载的图像即可移除。"
           }
         }
       }
