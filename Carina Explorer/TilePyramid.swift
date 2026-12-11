@@ -15,24 +15,26 @@ nonisolated final class TilePyramid: @unchecked Sendable {
     /// Number of levels; level `k` is the full image downscaled by 2^k.
     let levelCount = 6
 
-    /// Finds one of the image's files by name, or returns nil if it isn't on this device.
-    typealias Locator = @Sendable (String) -> URL?
+    /// Reads one of the image's files by name, or returns nil if it isn't on this device.
+    typealias Loader = @Sendable (String) -> Data?
 
-    private let locate: Locator
+    private let load: Loader
     private let cache = NSCache<NSString, CGImage>()
 
-    /// `locate` finds each file by name. Downloaded images must be looked up file by file:
-    /// the system doesn't promise that a pack's files share one folder.
-    init(imageID: String, imageSize: CGSize, locate: @escaping Locator) {
+    /// `load` reads each file by name. Downloaded images are read through the asset pack
+    /// manager from their own pack, not by folder path.
+    init(imageID: String, imageSize: CGSize, load: @escaping Loader) {
         self.imageID = imageID
         self.imageSize = imageSize
-        self.locate = locate
+        self.load = load
         cache.totalCostLimit = 256 << 20
     }
 
     /// For tiles that all sit in one folder, such as the built-in Carina tiles.
     convenience init(imageID: String, imageSize: CGSize, directory: URL) {
-        self.init(imageID: imageID, imageSize: imageSize) { directory.appendingPathComponent($0) }
+        self.init(imageID: imageID, imageSize: imageSize) {
+            try? Data(contentsOf: directory.appendingPathComponent($0), options: .mappedIfSafe)
+        }
     }
 
     /// Where the built-in Carina tiles live in the app bundle.
@@ -43,8 +45,9 @@ nonisolated final class TilePyramid: @unchecked Sendable {
         return FileManager.default.fileExists(atPath: folder.path) ? folder : resources
     }
 
-    var overviewURL: URL? {
-        locate("\(imageID)_overview.jpg")
+    /// The low-resolution picture of the whole image (JPEG data).
+    var overviewData: Data? {
+        load("\(imageID)_overview.jpg")
     }
 
     /// The pyramid level whose pixels are at least as dense as `scale` screen pixels per image pixel.
@@ -59,8 +62,8 @@ nonisolated final class TilePyramid: @unchecked Sendable {
             return cached
         }
         let options = [kCGImageSourceShouldCacheImmediately: true] as CFDictionary
-        guard let url = locate("\(imageID)_L\(level)_\(column)_\(row).jpg"),
-              let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+        guard let data = load("\(imageID)_L\(level)_\(column)_\(row).jpg"),
+              let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, options) else {
             return nil
         }

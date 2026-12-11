@@ -31,8 +31,17 @@ final class ImageLibrary {
 
     /// What's on the device for the image right now (ignoring downloads in progress).
     private func currentStatus(of image: RomanImage) -> Status {
-        if locator(for: image) != nil { return .available }
+        if loader(for: image) != nil { return .available }
         return AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) ? .outdated : .notDownloaded
+    }
+
+    /// Re-checks every image that isn't mid-download. Downloading or removing one pack can
+    /// affect what the system reports for the others.
+    private func refreshOthers(than id: String) {
+        for image in RomanImage.all where image.id != id {
+            if case .downloading = status(of: image) { continue }
+            statuses[image.id] = currentStatus(of: image)
+        }
     }
 
     /// The image to show: the chosen one if it is on this device, otherwise Carina.
@@ -45,49 +54,47 @@ final class ImageLibrary {
         statuses[image.id] ?? .notDownloaded
     }
 
-    /// Finds the image's files, or nil if it isn't fully on this device.
-    func locator(for image: RomanImage) -> TilePyramid.Locator? {
+    /// Reads the image's files, or nil if it isn't fully on this device.
+    func loader(for image: RomanImage) -> TilePyramid.Loader? {
         if image.isBuiltIn {
             let folder = TilePyramid.builtInDirectory
-            return { @Sendable name in folder.appendingPathComponent(name) }
+            return { @Sendable name in try? Data(contentsOf: folder.appendingPathComponent(name), options: .mappedIfSafe) }
         }
         if AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) {
-            let locate = Self.packLocator(for: image.id)
-            if missingFile(of: image, locate: locate) == nil { return locate }
+            let load = Self.packLoader(for: image.id)
+            if missingFile(of: image, load: load) == nil { return load }
         }
         #if DEBUG
         // For trying images in the simulator without a download server: copy a tile folder to
         // the app's Documents/Images/<id>.
         if let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first {
             let folder = documents.appendingPathComponent("Images/\(image.id)", isDirectory: true)
-            let locate: TilePyramid.Locator = { @Sendable name in
-                let url = folder.appendingPathComponent(name)
-                return FileManager.default.fileExists(atPath: url.path) ? url : nil
+            let load: TilePyramid.Loader = { @Sendable name in
+                try? Data(contentsOf: folder.appendingPathComponent(name), options: .mappedIfSafe)
             }
-            if missingFile(of: image, locate: locate) == nil { return locate }
+            if missingFile(of: image, load: load) == nil { return load }
         }
         #endif
         return nil
     }
 
-    /// Looks up each file through the asset pack manager. All downloaded packs share one
-    /// namespace, and the system doesn't promise their files sit together in one folder.
-    nonisolated private static func packLocator(for id: String) -> TilePyramid.Locator {
+    /// Reads a file from the image's own asset pack only. Searching all downloaded packs together
+    /// lost track of the Milky Way core's files once other images were downloaded.
+    nonisolated private static func packLoader(for id: String) -> TilePyramid.Loader {
         { @Sendable name in
-            guard let url = try? AssetPackManager.shared.url(for: FilePath("Images/\(id)/\(name)")),
-                  FileManager.default.fileExists(atPath: url.path) else { return nil }
-            return url
+            try? AssetPackManager.shared.contents(at: FilePath("Images/\(id)/\(name)"),
+                                                  searchingInAssetPackWithID: id, options: .mappedIfSafe)
         }
     }
 
-    /// The first expected file that can't be found, or nil if the image is complete. An older pack
+    /// The first expected file that can't be read, or nil if the image is complete. An older pack
     /// built at another size (or a partial one) lacks the last full-resolution tile that this
     /// version's size calls for, and drawing it would leave most of the image blank.
-    private func missingFile(of image: RomanImage, locate: TilePyramid.Locator) -> String? {
+    private func missingFile(of image: RomanImage, load: TilePyramid.Loader) -> String? {
         let tile = 512.0
         let lastColumn = Int((image.width / tile).rounded(.up)) - 1
         let lastRow = Int((image.height / tile).rounded(.up)) - 1
-        for name in ["\(image.id)_overview.jpg", "\(image.id)_L0_\(lastColumn)_\(lastRow).jpg"] where locate(name) == nil {
+        for name in ["\(image.id)_overview.jpg", "\(image.id)_L0_\(lastColumn)_\(lastRow).jpg"] where load(name) == nil {
             return name
         }
         return nil
@@ -95,8 +102,8 @@ final class ImageLibrary {
 
     /// A tile pyramid for the image, or nil if it isn't on this device.
     func pyramid(for image: RomanImage) -> TilePyramid? {
-        guard let locate: TilePyramid.Locator = locator(for: image) else { return nil }
-        return TilePyramid(imageID: image.id, imageSize: CGSize(width: image.width, height: image.height), locate: locate)
+        guard let load: TilePyramid.Loader = loader(for: image) else { return nil }
+        return TilePyramid(imageID: image.id, imageSize: CGSize(width: image.width, height: image.height), load: load)
     }
 
     /// Downloads the image's asset pack, reporting progress through `statuses`. Returns whether
@@ -105,7 +112,6 @@ final class ImageLibrary {
     func download(_ image: RomanImage) async -> Bool {
         guard !image.isBuiltIn, status(of: image) != .available else { return true }
         if case .downloading = status(of: image) { return false }
-        let wasOutdated = status(of: image) == .outdated
         statuses[image.id] = .downloading(0)
 
         // Follow the download's progress while it runs.
@@ -127,23 +133,17 @@ final class ImageLibrary {
         }
 
         do {
-            if wasOutdated {
-                // An outdated pack is unusable, and asking for "the latest version" while it is
-                // present can return at once with the old copy still in place. Remove it so the
-                // download below has to fetch the current version.
+            if AssetPackManager.shared.assetPackIsAvailableLocally(withID: image.id) {
+                // The pack is on the device but unusable (outdated or incomplete). Asking for it
+                // again would return at once with the same copy, so remove it and fetch it fresh.
                 try? await AssetPackManager.shared.remove(assetPackWithID: image.id)
             }
-            // The phone caches its list of packs, and a stale list hands back an old version.
-            // Refresh it from Apple's servers first.
-            _ = try? await AssetPackManager.shared.checkForUpdates()
             guard let pack = try await AssetPackManager.shared.manifest.assetPack(withID: image.id) else {
                 throw ManagedBackgroundAssetsError.assetPackNotFound(withID: image.id)
             }
-            // Require the latest version, so an outdated pack is replaced rather than kept.
             try await AssetPackManager.shared.ensureLocalAvailability(of: pack, requireLatestVersion: true)
-            if locator(for: image) == nil {
+            if let missing = missingFile(of: image, load: Self.packLoader(for: image.id)) {
                 let version = (try? AssetPackManager.shared.localVersion(ofAssetPackWithID: image.id)) ?? pack.version
-                let missing = missingFile(of: image, locate: Self.packLocator(for: image.id)) ?? "?"
                 statuses[image.id] = .failed(String(localized: "The download was an older version of this image (version \(version)).")
                                              + " [missing \(missing)]")
             } else {
@@ -153,6 +153,7 @@ final class ImageLibrary {
             let wasCancelled = progressByID[image.id]?.isCancelled == true || error is CancellationError
             statuses[image.id] = wasCancelled ? .notDownloaded : .failed(error.localizedDescription)
         }
+        refreshOthers(than: image.id)
         return status(of: image) == .available
     }
 
@@ -166,5 +167,6 @@ final class ImageLibrary {
         guard !image.isBuiltIn else { return }
         try? await AssetPackManager.shared.remove(assetPackWithID: image.id)
         statuses[image.id] = currentStatus(of: image)
+        refreshOthers(than: image.id)
     }
 }

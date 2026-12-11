@@ -91,6 +91,14 @@ struct ContentView: View {
                 settingsButtonAnchor = nil
             }
         }
+        #if DEBUG
+        .task {
+            // For scripted App Store screenshots: open Settings right away.
+            if ProcessInfo.processInfo.arguments.contains("-ScreenshotShowSettings") {
+                showSettings = true
+            }
+        }
+        #endif
         .task {
             // Each launch, gently remind people how to reach settings.
             try? await Task.sleep(for: .seconds(2))

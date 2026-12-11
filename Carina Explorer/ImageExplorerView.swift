@@ -148,7 +148,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         // Low-resolution copy of the whole image shown underneath while tiles load.
         let overview = CALayer()
         overview.frame = CGRect(origin: .zero, size: imageSize)
-        overview.contents = pyramid.overviewURL.flatMap { UIImage(contentsOfFile: $0.path)?.cgImage }
+        overview.contents = pyramid.overviewData.flatMap { UIImage(data: $0)?.cgImage }
         overview.contentsGravity = .resize
         contentView.layer.addSublayer(overview)
 
@@ -156,7 +156,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         nativeTiles.install(in: contentView.layer)
         unchartedLabels.install(contentLayer: contentView.layer, overlayLayer: layer,
                                 displayScale: traitCollection.displayScale,
-                                overviewURL: pyramid.overviewURL, imageSize: imageSize,
+                                overview: pyramid.overviewData, imageSize: imageSize,
                                 isCarina: pyramid.imageID == RomanImage.carina.id)
         feedback.install(in: layer)
         nearEdgeHighlight.install(in: layer)
