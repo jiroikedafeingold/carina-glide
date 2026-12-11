@@ -22,17 +22,28 @@ mkdir -p "$SOURCES" "$OUT/Images" "$OUT/manifests" "$OUT/tmp"
 # ba-package stages copies in the temp folder; keep that off a nearly full internal disk.
 export TMPDIR=$OUT/tmp
 
-# id, NASA asset name, rendition (the largest lossless or near-lossless file NASA offers)
+# id, NASA asset name, rendition (the largest lossless or near-lossless file NASA offers).
+# "manifest.dzi" means the full resolution is only published as STScI's zoomable viewer, so the
+# tiles are built from that viewer's Deep Zoom tiles instead of a single file.
 IMAGES=(
   lmc      STScI-01M912A0QA0JKBN3A99GAVHWZQ 100.jpg
   fornax   STScI-01M90ZZTSTZEH4SZN6SVCJZVN4 100.jpg
   abell    STScI-01M8YEM6DKGDVYNZAXYC0F3DBX 100.jpg
   orion    STScI-01M912197P56F57W76FA1F75HH Full-Res-For-Print.tif
-  milkyway STScI-01M91239P2E7R443PXVB8R7Y3H 50-Full-Res-For-Print.tif
+  milkyway STScI-01M8S7KHFSSGZG3Y26GBBRKDS8 manifest.dzi
 )
 
 for id asset rendition in $IMAGES; do
   if (( ${#ONLY} )) && (( ! ${ONLY[(Ie)$id]} )); then continue; fi
+  tiles=$OUT/Images/$id
+  if [[ $rendition == manifest.dzi ]]; then
+    if [[ ! -s $tiles/${id}_overview.jpg ]]; then
+      echo "Building $id from Deep Zoom tiles (resumable)..."
+      rm -rf "$tiles"
+      python3 -I "$SCRIPTS/make_tiles_from_deepzoom.py" "https://stsci-opo.org/$asset/manifest.dzi" \
+        "$SOURCES/$id-deepzoom" "$tiles" "$id"
+    fi
+  else
   url="$NASA/$asset.jpg/jcr:content/renditions/$rendition"
   source=$SOURCES/$id.${rendition:e}
   expected=$(curl -sfIL "$url" | awk 'tolower($1)=="content-length:" {n=$2} END {print n+0}' | tr -d '\r')
@@ -41,11 +52,11 @@ for id asset rendition in $IMAGES; do
     curl -fL --retry 5 -C - -o "$source" "$url"
   fi
 
-  tiles=$OUT/Images/$id
   if [[ ! -s $tiles/${id}_overview.jpg ]]; then
     echo "Tiling $id..."
     rm -rf "$tiles"
     python3 -I "$SCRIPTS/make_tiles.py" "$source" "$tiles" "$id"
+  fi
   fi
 
   manifest=$OUT/manifests/$id.json

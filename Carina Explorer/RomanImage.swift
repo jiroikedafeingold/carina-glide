@@ -193,12 +193,12 @@ nonisolated struct RomanImage: Identifiable, Equatable, Sendable {
 
     static let milkyWayCore = RomanImage(
         id: "milkyway",
-        width: 48_751, height: 53_910,
+        width: 97_501, height: 107_819,
         name: "Milky Way Core",
-        facts: "2.6 billion pixels · 300 million stars",
+        facts: "10.5 billion pixels · 300 million stars",
         introduction: "One of the first images from NASA's Nancy Grace Roman Space Telescope, released December 7, 2026.",
         details: [
-            "In under a day, Roman captured 28 fields of view of the heart of our galaxy, a 10-gigapixel mosaic holding more than 300 million stars. Carina Glide shows the half-scale version, the largest that NASA offers for download. The fiery orange region left of center surrounds the Milky Way's central supermassive black hole.",
+            "In under a day, Roman captured 28 fields of view of the heart of our galaxy, a 10-gigapixel mosaic holding more than 300 million stars. Carina Glide shows every pixel of it, rebuilt from STScI's full-resolution zoomable image. The fiery orange region left of center surrounds the Milky Way's central supermassive black hole.",
             "Look for a planetary nebula in the upper-left corner and a ghostly blue-white one along the upper-left edge, star-forming regions at upper right and in a dusty strand near the middle, and a quill-like jet from a newborn star at lower right.",
         ],
         credit: "Image: NASA, STScI, Caltech/IPAC",
