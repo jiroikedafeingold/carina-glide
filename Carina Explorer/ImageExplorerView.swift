@@ -38,8 +38,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private var translation: CGPoint = .zero
     /// Fit the full image height into the view.
     private var minScale: CGFloat = 1
-    /// One image pixel per point.
-    private let maxScale: CGFloat = 1
+    /// Full zoom shows one image pixel per screen pixel: the sharpest view the data allows.
+    /// Zooming further would only enlarge and soften pixels. Follows the current display, so it
+    /// stays right when the window moves between displays of different scales.
+    private var maxScale: CGFloat { 1 / max(traitCollection.displayScale, 1) }
     private let tapZoomFactor: CGFloat = 1.75
     private let tapZoomDuration: CFTimeInterval = 0.45
     private var lastLaidOutSize: CGSize = .zero
