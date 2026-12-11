@@ -31,3 +31,37 @@ The zoomed-out ornaments are hand-placed in Carina's margins, so they only appea
 zoomed-in inscription works on every image. Hand-placing ornaments in the black margins of the
 other images (Fornax A and Abell 3128 have large ones) would bring the old-map touch back at
 the zoomed-out view.
+
+## Apple TV version
+
+Requested 2026-12-11. Bring Carina Glide to tvOS so the images fill a living-room screen.
+
+**Controls (Siri Remote)**
+- **Touch surface:** swipe up or down on the clickpad to zoom in or out, and swipe left or right
+  to scroll sideways. This needs the remote's touch mode on: Settings > Remotes and Devices >
+  Clickpad set to "Clickpad and Touch". An app can't change that setting. On first launch, and
+  whenever swipes aren't arriving, show a short, friendly prompt explaining where to turn it
+  on, with a "Don't show again" option.
+- **Outer ring clicks:** up, down, left and right move across the image, with press-and-hold
+  to keep gliding. Ease in and out, like the iPhone glide, rather than jumping.
+- **Clickpad-only fallback:** if touch is off, clicks alone should still be enough, for example
+  center click to zoom in a step and Play/Pause to zoom out a step.
+
+**Keeping the menu**
+- Apple requires the Back (Menu) button at the top level to return to the Home Screen, so it
+  can't be the only way into settings.
+- Option A: Play/Pause opens the menu overlay, and Back closes it.
+- Option B: long-press the center of the clickpad to open the menu, which mirrors "rest a
+  finger" on iPhone.
+- Either way, show the hint once ("Press ▶︎❙❙ for Settings") and list it in How to Use.
+- The menu reuses Settings: Image picker, Bookmarks, Stroll, About the Image, plus
+  remote-specific speed sliders. Tilt settings are hidden on tvOS.
+
+**Notes**
+- Tilt doesn't apply. Stroll mode is a natural screen-saver-like default on TV.
+- CATiledLayer, the tile pyramid and Background Assets all work on tvOS. Asset packs need
+  "tvOS" in their manifests' platforms, and the app record needs the tvOS platform added.
+  Carina (604 MB) can stay built in.
+- Layout at 1080p and 4K, with focus-engine-friendly menus, safe-area margins for TV overscan,
+  and larger type.
+- tvOS storage is tight on some models. Show download sizes clearly and make Remove easy.
