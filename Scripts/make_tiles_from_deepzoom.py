@@ -8,7 +8,7 @@ Usage:
 
 1. Downloads the full-resolution level's tiles into CACHE_DIR (resumable; already-downloaded tiles
    are skipped, so rerun it after an interruption).
-2. Writes the same output as make_tiles.py: 512 px JPEG tiles {prefix}_L{level}_{col}_{row}.jpg
+2. Writes (resumably) the same output as make_tiles.py: 512 px JPEG tiles {prefix}_L{level}_{col}_{row}.jpg
    for 6 levels, plus {prefix}_overview.jpg. It works one tile at a time, so the whole image never
    has to fit in memory.
 """
@@ -21,14 +21,18 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor
 
-from PIL import Image
+from PIL import Image, ImageFile
+
+# Optimized encoding needs a whole compressed tile in one buffer; dense star fields overflow
+# Pillow's default ("broken data stream").
+ImageFile.MAXBLOCK = 8 << 20
 
 TILE = 512
 LEVELS = 6
 QUALITY = 92        # same as make_tiles.py
 SUBSAMPLING = 0     # 4:4:4
 OVERVIEW_WIDTH = 2048
-DOWNLOAD_WORKERS = 8
+DOWNLOAD_WORKERS = 16
 USER_AGENT = "CarinaGlideTileBuilder/1.0"
 
 
@@ -78,12 +82,16 @@ def download_level(base, level, columns, rows, cache, extension):
 # --- Pyramid building (module-level so worker processes can use it) ---
 
 def save(image, path):
-    image.save(path, "JPEG", quality=QUALITY, subsampling=SUBSAMPLING, optimize=True)
+    # Write then rename, so an interrupted run never leaves a truncated tile that looks finished.
+    image.save(path + ".part", "JPEG", quality=QUALITY, subsampling=SUBSAMPLING, optimize=True)
+    os.replace(path + ".part", path)
 
 
 def build_base_tile(job):
     """Level 0 tile from the 2x2 source tiles it covers, trimming the Deep Zoom overlap."""
     column, row, width, height, source_tile, overlap, cache, extension, destination, prefix = job
+    if os.path.exists(os.path.join(destination, f"{prefix}_L0_{column}_{row}.jpg")):
+        return  # already built by an earlier, interrupted run
     x0, y0 = column * TILE, row * TILE
     w, h = min(TILE, width - x0), min(TILE, height - y0)
     canvas = Image.new("RGB", (w, h))
@@ -106,6 +114,8 @@ def build_base_tile(job):
 def build_reduced_tile(job):
     """Level k tile: the four level k-1 tiles it covers, halved."""
     level, column, row, below_columns, below_rows, destination, prefix = job
+    if os.path.exists(os.path.join(destination, f"{prefix}_L{level}_{column}_{row}.jpg")):
+        return
     pieces = {}
     for dr in range(2):
         for dc in range(2):

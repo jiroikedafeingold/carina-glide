@@ -217,5 +217,5 @@ nonisolated struct RomanImage: Identifiable, Equatable, Sendable {
                  icon: "arrow.down.circle",
                  address: "https://assets.science.nasa.gov/content/dam/science/missions/rst/releases/2026/12/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg/jcr:content/renditions/50-Full-Res-For-Print.tif"),
         ],
-        downloadBytes: 3_139_000_000)
+        downloadBytes: 9_827_000_000)
 }

@@ -74,6 +74,16 @@ python3 -I Scripts/app_store_setup.py asset-packs [folder] [image id ...]
 ```
 
 Each upload adds a new version of the pack. Do this before releasing a build that offers it.
+For very large packs (the full-resolution Milky Way core is about 9.8 GB), upload in steps
+that each stay short; rerun until it reports "committed":
+
+```sh
+python3 -I Scripts/upload_asset_pack_in_steps.py milkyway /Volumes/Sandisk/Builds/CarinaGlide/AssetPacks/milkyway.aar
+```
+
+The Milky Way core is built from STScI's full-resolution Deep Zoom viewer tiles
+(`make_tiles_from_deepzoom.py`), because NASA's largest download of it is half scale. That
+download of about 160,000 tiles is resumable.
 Pack IDs must match the image IDs in `RomanImage.swift`.
 
 In the simulator, Debug builds also look for tiles in the app's `Documents/Images/<id>/` folder.
