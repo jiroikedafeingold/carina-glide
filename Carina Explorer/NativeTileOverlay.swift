@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import UIKit
 
 /// Shows the full-resolution (level 0) tiles as plain layers at the deepest zooms.

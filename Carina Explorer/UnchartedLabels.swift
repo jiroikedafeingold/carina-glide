@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import UIKit
 
 /// Old-map ornaments in the black, unmapped margins of the mosaic, in faded ink.

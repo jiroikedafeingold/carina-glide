@@ -148,6 +148,8 @@ struct ContentView: View {
             SettingsView(controller: controller, onResetView: { resetRequest += 1 })
         }
         .preferredColorScheme(.dark)
+        #elseif os(tvOS)
+        TVContentView()
         #else
         Text("Carina Glide runs on iPhone and iPad.")
             .padding()

@@ -61,6 +61,8 @@ final class AppSettings {
         case .right: .right
         }
     }
+    /// Apple TV: whether the remote tip (turning on touch swiping) has been dismissed.
+    var hasSeenRemoteTip: Bool { didSet { save(hasSeenRemoteTip, Key.hasSeenRemoteTip) } }
     /// The `RomanImage` being explored. Not reset by Restore Defaults.
     var selectedImageID: String { didSet { save(selectedImageID, Key.selectedImageID) } }
     /// Whether the user has opened settings at least once; hides the first-run hint.
@@ -90,6 +92,7 @@ final class AppSettings {
             ?? Default.nearEdgeChoice
         hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
         selectedImageID = defaults.string(forKey: Key.selectedImageID) ?? RomanImage.carina.id
+        hasSeenRemoteTip = defaults.bool(forKey: Key.hasSeenRemoteTip)
     }
 
     /// Restores every preference except the first-run flag and the chosen image.
@@ -145,5 +148,6 @@ final class AppSettings {
         static let nearEdgeChoice = "nearEdgeChoice"
         static let hasOpenedSettings = "hasOpenedSettings"
         static let selectedImageID = "selectedImageID"
+        static let hasSeenRemoteTip = "hasSeenRemoteTip"
     }
 }

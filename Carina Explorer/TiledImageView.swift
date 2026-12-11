@@ -1,4 +1,4 @@
-#if os(iOS)
+#if os(iOS) || os(tvOS)
 import UIKit
 
 /// Draws the tile pyramid through a CATiledLayer. The view's coordinate space is image pixels:
