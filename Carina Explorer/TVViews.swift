@@ -75,6 +75,12 @@ struct TVContentView: View {
                     showRemoteTip = false
                     showMenu = true
                 }
+                // For scripted screenshots: fly to a shared link (`-ScreenshotLink <url>`).
+                let arguments = ProcessInfo.processInfo.arguments
+                if let index = arguments.firstIndex(of: "-ScreenshotLink"), index + 1 < arguments.count,
+                   let url = URL(string: arguments[index + 1]), let view = SavedView(url: url) {
+                    controller.visit(view) { settings.selectedImageID = $0.id }
+                }
                 #endif
             }
             .onChange(of: showMenu) { _, open in

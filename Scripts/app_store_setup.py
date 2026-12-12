@@ -6,6 +6,7 @@ Usage (after `source ~/Projects/AppStoreConnect/credentials.env`):
     python3 -I Scripts/app_store_setup.py duo         # upload iPhone Duo screenshots (fastlane can't yet)
     python3 -I Scripts/app_store_setup.py submit      # attach newest build and submit the version for review
     python3 -I Scripts/app_store_setup.py asset-packs [folder] [id ...]  # upload .aar asset packs
+    python3 -I Scripts/app_store_setup.py tv-listing  # Apple TV description, promo text and screenshots
 
 The app record itself and the App Privacy answers cannot be created through the API; they are
 done once in App Store Connect on the web (see fastlane/SUBMISSION.md).
@@ -152,8 +153,8 @@ def set_up_testflight(app_id):
         ok(status, result, f"tester {TESTER['email']} added to TestFlight")
 
 
-def editable_version(app_id):
-    status, result = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=10")
+def editable_version(app_id, platform="IOS"):
+    status, result = call("GET", f"/v1/apps/{app_id}/appStoreVersions?filter[platform]={platform}&limit=10")
     for version in result.get("data", []):
         if version["attributes"]["appStoreState"] in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED",
                                                       "METADATA_REJECTED", "INVALID_BINARY"):
@@ -227,6 +228,8 @@ def submit(app_id):
 
 
 DUO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fastlane", "screenshots_duo")
+TV_METADATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fastlane", "metadata_tv")
+TV_SCREENSHOT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "fastlane", "screenshots_tv")
 
 
 def upload_duo_screenshots(app_id):
@@ -238,15 +241,20 @@ def upload_duo_screenshots(app_id):
         files = sorted(glob.glob(os.path.join(DUO_DIR, locale, "*.png")))
         if not files:
             continue
-        for existing in get_all(f"/v1/appStoreVersionLocalizations/{localization['id']}/appScreenshotSets"):
-            if existing["attributes"]["screenshotDisplayType"] == "APP_IPHONE_DUO":
-                call("DELETE", f"/v1/appScreenshotSets/{existing['id']}")
-        body = {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": "APP_IPHONE_DUO"},
-                         "relationships": {"appStoreVersionLocalization": {"data": {
-                             "type": "appStoreVersionLocalizations", "id": localization["id"]}}}}}
-        status, result = call("POST", "/v1/appScreenshotSets", body)
-        if not ok(status, result, f"{locale} iPhone Duo screenshot set"):
-            continue
+        upload_screenshot_set(localization, "APP_IPHONE_DUO", files)
+
+
+def upload_screenshot_set(localization, display_type, files):
+    """Replaces the localization's screenshots of one display type with `files`, in order."""
+    locale = localization["attributes"]["locale"]
+    for existing in get_all(f"/v1/appStoreVersionLocalizations/{localization['id']}/appScreenshotSets"):
+        if existing["attributes"]["screenshotDisplayType"] == display_type:
+            call("DELETE", f"/v1/appScreenshotSets/{existing['id']}")
+    body = {"data": {"type": "appScreenshotSets", "attributes": {"screenshotDisplayType": display_type},
+                     "relationships": {"appStoreVersionLocalization": {"data": {
+                         "type": "appStoreVersionLocalizations", "id": localization["id"]}}}}}
+    status, result = call("POST", "/v1/appScreenshotSets", body)
+    if ok(status, result, f"{locale} {display_type} screenshot set"):
         set_id = result["data"]["id"]
         for path in files:
             data = open(path, "rb").read()
@@ -266,6 +274,24 @@ def upload_duo_screenshots(app_id):
             body = {"data": {"type": "appScreenshots", "id": shot["id"],
                              "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}}
             ok(*call("PATCH", f"/v1/appScreenshots/{shot['id']}", body), f"  uploaded {os.path.basename(path)}")
+
+
+def upload_tv_listing(app_id):
+    """Sets the Apple TV version's description and promotional text from fastlane/metadata_tv, and its
+    screenshots from fastlane/screenshots_tv (other locales fall back to the en-US screenshots)."""
+    version = editable_version(app_id, "TV_OS")
+    for localization in get_all(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
+        locale = localization["attributes"]["locale"]
+        folder = os.path.join(TV_METADATA_DIR, locale)
+        if os.path.isdir(folder):
+            attributes = {key: open(os.path.join(folder, name)).read().strip()
+                          for key, name in (("description", "description.txt"),
+                                            ("promotionalText", "promotional_text.txt"))}
+            body = {"data": {"type": "appStoreVersionLocalizations", "id": localization["id"], "attributes": attributes}}
+            ok(*call("PATCH", f"/v1/appStoreVersionLocalizations/{localization['id']}", body), f"{locale} TV text")
+        files = sorted(glob.glob(os.path.join(TV_SCREENSHOT_DIR, locale, "*.png")))
+        if files:
+            upload_screenshot_set(localization, "APP_APPLE_TV", files)
 
 
 ASSET_PACKS = ["lmc", "fornax", "abell", "orion", "milkyway"]
@@ -353,6 +379,8 @@ def main():
         upload_duo_screenshots(app_id)
     elif command == "submit":
         submit(app_id)
+    elif command == "tv-listing":
+        upload_tv_listing(app_id)
     elif command == "asset-packs":
         folder = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] else ASSET_PACK_DIR
         upload_asset_packs(app_id, folder, sys.argv[3:] or ASSET_PACKS)

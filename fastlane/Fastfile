@@ -10,9 +10,10 @@ platform :ios do
     )
   end
 
-  desc "Archive, sign (cloud signing via the API key) and upload a build to TestFlight"
+  desc "Archive, sign (cloud signing via the API key) and upload a build to TestFlight (tv:true for Apple TV)"
   lane :beta do |options|
     api_key = asc_api_key
+    tv = options[:tv]
     # fastlane's build_app reads project.pbxproj, which Xcode 27's project.xcproj format doesn't
     # have, so archive and export with xcodebuild directly.
     root = File.expand_path("..", __dir__)
@@ -20,6 +21,7 @@ platform :ios do
     # external drive when it's connected; otherwise use build/ in the project.
     out = ENV["CARINA_BUILD_DIR"] ||
           (Dir.exist?("/Volumes/Sandisk") ? "/Volumes/Sandisk/Builds/CarinaGlide" : File.join(root, "build"))
+    out = File.join(out, "tvOS") if tv
     auth = "-allowProvisioningUpdates -authenticationKeyPath '#{ENV.fetch('ASC_KEY_PATH')}' " \
            "-authenticationKeyID #{ENV.fetch('ASC_KEY_ID')} -authenticationKeyIssuerID #{ENV.fetch('ASC_ISSUER_ID')}"
     # Clear only this lane's own outputs, never the folder itself. skip_archive:true reuses the
@@ -28,8 +30,16 @@ platform :ios do
     unless options[:skip_archive]
       sh("rm -rf '#{out}/CarinaGlide.xcarchive' '#{out}/Intermediates'")
       sh("cd '#{root}' && xcodebuild archive -project 'Carina Explorer.xcodeproj' " \
-       "-scheme 'Carina Explorer' -destination 'generic/platform=iOS' -archivePath '#{out}/CarinaGlide.xcarchive' " \
-       "OBJROOT='#{out}/Intermediates' #{auth} -quiet")
+       "-scheme 'Carina Explorer' -destination 'generic/platform=#{tv ? 'tvOS' : 'iOS'}' -archivePath '#{out}/CarinaGlide.xcarchive' " \
+       "OBJROOT='#{out}/Intermediates' #{tv ? 'CODE_SIGNING_ALLOWED=NO' : auth} -quiet")
+      if tv
+        # Development signing for tvOS needs a registered Apple TV, which the team doesn't have.
+        # So archive unsigned, ad-hoc sign with the entitlements (the app group the downloads
+        # need), and let the export re-sign for the App Store with cloud signing.
+        app = "#{out}/CarinaGlide.xcarchive/Products/Applications/Carina Explorer.app"
+        sh("codesign -f -s - --entitlements '#{root}/ImageDownloader/ImageDownloader.entitlements' '#{app}/Extensions/ImageDownloader.appex'")
+        sh("codesign -f -s - --entitlements '#{root}/Carina Explorer/Carina Explorer.entitlements' '#{app}'")
+      end
     end
     # Packaging zips the ~600 MB app in TMPDIR; keep that off the (small) internal disk too.
     sh("cd '#{root}' && TMPDIR='#{out}/tmp' xcodebuild -exportArchive -archivePath '#{out}/CarinaGlide.xcarchive' " \
@@ -39,7 +49,10 @@ platform :ios do
       ipa: File.join(out, "Carina Explorer.ipa"),
       skip_waiting_for_build_processing: false,
       distribute_external: false,
-      changelog: "New: five more of Roman's first images to download in Settings > Image: the Orion Nebula, the Milky Way core, the Large Magellanic Cloud, Fornax A and Abell 3128. Please try downloading, switching, removing, and bookmarks or shared links across images."
+      app_platform: tv ? "appletvos" : "ios",
+      changelog: tv ?
+        "First Apple TV build. Swipe up/down on the clickpad to zoom, left/right to scroll; hold the clickpad edges to glide; click the center or Play/Pause for the menu. Please try downloading images, bookmarks and Stroll." :
+        "Version 1.2 adds the Apple TV app; the iPhone and iPad app is unchanged. Please check that downloading and switching images still works."
     )
   end
 
