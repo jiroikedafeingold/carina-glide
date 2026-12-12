@@ -109,7 +109,7 @@ struct SettingsView: View {
                 } header: {
                     Text("Stroll")
                 } footer: {
-                    Text("Glides from spot to spot on its own, lingering five seconds at each. Touch anywhere to stop.")
+                    Text("Glides from spot to spot on its own, lingering ten seconds at each. Touch anywhere to stop.")
                 }
 
                 Section {

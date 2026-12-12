@@ -3584,118 +3584,118 @@
         }
       }
     },
-    "Glides from spot to spot on its own, lingering five seconds at each. Press any button to stop." : {
+    "Glides from spot to spot on its own, lingering ten seconds at each. Press any button to stop." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gleitet von selbst von Ort zu Ort und verweilt jeweils fünf Sekunden. Drücke eine beliebige Taste, um aufzuhören."
+            "value" : "Gleitet von selbst von Ort zu Ort und verweilt jeweils zehn Sekunden. Drücke eine beliebige Taste, um aufzuhören."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se desliza solo de un lugar a otro y se detiene cinco segundos en cada uno. Pulsa cualquier botón para parar."
+            "value" : "Se desliza solo de un lugar a otro y se detiene diez segundos en cada uno. Pulsa cualquier botón para parar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glisse d’un endroit à l’autre tout seul, en s’attardant cinq secondes sur chacun. Appuyez sur n’importe quel bouton pour arrêter."
+            "value" : "Glisse d’un endroit à l’autre tout seul, en s’attardant dix secondes sur chacun. Appuyez sur n’importe quel bouton pour arrêter."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plana da un punto all’altro da sola, soffermandosi cinque secondi su ciascuno. Premi un tasto qualsiasi per fermarla."
+            "value" : "Plana da un punto all’altro da sola, soffermandosi dieci secondi su ciascuno. Premi un tasto qualsiasi per fermarla."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "場所から場所へ自動で滑空し、それぞれ 5 秒間とどまります。いずれかのボタンを押すと止まります。"
+            "value" : "場所から場所へ自動で滑空し、それぞれ 10 秒間とどまります。いずれかのボタンを押すと止まります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이곳저곳을 저절로 활공하며 각 지점에서 5초간 머뭅니다. 아무 버튼이나 누르면 멈춥니다."
+            "value" : "이곳저곳을 저절로 활공하며 각 지점에서 10초간 머뭅니다. 아무 버튼이나 누르면 멈춥니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desliza sozinho de um ponto a outro, parando cinco segundos em cada um. Pressione qualquer botão para parar."
+            "value" : "Desliza sozinho de um ponto a outro, parando dez segundos em cada um. Pressione qualquer botão para parar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Само скользит от места к месту, задерживаясь на каждом на пять секунд. Нажмите любую кнопку, чтобы остановить."
+            "value" : "Само скользит от места к месту, задерживаясь на каждом на десять секунд. Нажмите любую кнопку, чтобы остановить."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自动在各处之间滑行，每处停留五秒。按任意按钮即可停止。"
+            "value" : "自动在各处之间滑行，每处停留十秒。按任意按钮即可停止。"
           }
         }
       }
     },
-    "Glides from spot to spot on its own, lingering five seconds at each. Touch anywhere to stop." : {
+    "Glides from spot to spot on its own, lingering ten seconds at each. Touch anywhere to stop." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gleitet von selbst von Ort zu Ort und verweilt jeweils fünf Sekunden. Berühre den Bildschirm, um anzuhalten."
+            "value" : "Gleitet von selbst von Ort zu Ort und verweilt jeweils zehn Sekunden. Berühre den Bildschirm, um anzuhalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se desliza solo de un lugar a otro y se detiene cinco segundos en cada uno. Toca la pantalla para parar."
+            "value" : "Se desliza solo de un lugar a otro y se detiene diez segundos en cada uno. Toca la pantalla para parar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Glisse tout seul d’un endroit à l’autre en s’attardant cinq secondes à chacun. Touchez l’écran pour arrêter."
+            "value" : "Glisse tout seul d’un endroit à l’autre en s’attardant dix secondes à chacun. Touchez l’écran pour arrêter."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Plana da sola da un punto all’altro, soffermandosi cinque secondi su ciascuno. Tocca lo schermo per fermarla."
+            "value" : "Plana da sola da un punto all’altro, soffermandosi dieci secondi su ciascuno. Tocca lo schermo per fermarla."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "場所から場所へ自動で滑空し、それぞれで 5 秒とどまります。画面に触れると止まります。"
+            "value" : "場所から場所へ自動で滑空し、それぞれで 10 秒とどまります。画面に触れると止まります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "저절로 한 곳에서 다른 곳으로 활공하며 각 지점에서 5초간 머뭅니다. 화면을 터치하면 멈춥니다."
+            "value" : "저절로 한 곳에서 다른 곳으로 활공하며 각 지점에서 10초간 머뭅니다. 화면을 터치하면 멈춥니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desliza sozinho de um ponto a outro, parando cinco segundos em cada um. Toque na tela para parar."
+            "value" : "Desliza sozinho de um ponto a outro, parando dez segundos em cada um. Toque na tela para parar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сама плавно переходит от места к месту, задерживаясь на каждом на пять секунд. Коснитесь экрана, чтобы остановить."
+            "value" : "Сама плавно переходит от места к месту, задерживаясь на каждом на десять секунд. Коснитесь экрана, чтобы остановить."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "自动从一处滑到另一处，每处停留五秒。触碰屏幕即可停止。"
+            "value" : "自动从一处滑到另一处，每处停留十秒。触碰屏幕即可停止。"
           }
         }
       }
@@ -9280,62 +9280,62 @@
         }
       }
     },
-    "Start Stroll glides through your bookmarks or to surprise spots, lingering five seconds at each. Touch anywhere to stop." : {
+    "Start Stroll glides through your bookmarks or to surprise spots, lingering ten seconds at each. Touch anywhere to stop." : {
       "comment" : "Instructions for using the Stroll feature.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Streifzug starten“ gleitet durch deine Lesezeichen oder zu überraschenden Stellen und verweilt jeweils fünf Sekunden. Berühre den Bildschirm, um anzuhalten."
+            "value" : "„Streifzug starten“ gleitet durch deine Lesezeichen oder zu überraschenden Stellen und verweilt jeweils zehn Sekunden. Berühre den Bildschirm, um anzuhalten."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Empezar paseo» recorre tus marcadores o lugares sorpresa y se detiene cinco segundos en cada uno. Toca la pantalla para parar."
+            "value" : "«Empezar paseo» recorre tus marcadores o lugares sorpresa y se detiene diez segundos en cada uno. Toca la pantalla para parar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "« Lancer la balade » parcourt vos signets ou des endroits surprises en s’attardant cinq secondes à chacun. Touchez l’écran pour arrêter."
+            "value" : "« Lancer la balade » parcourt vos signets ou des endroits surprises en s’attardant dix secondes à chacun. Touchez l’écran pour arrêter."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Inizia la passeggiata» attraversa i tuoi segnalibri o punti a sorpresa, soffermandosi cinque secondi su ciascuno. Tocca lo schermo per fermarla."
+            "value" : "«Inizia la passeggiata» attraversa i tuoi segnalibri o punti a sorpresa, soffermandosi dieci secondi su ciascuno. Tocca lo schermo per fermarla."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「散歩を開始」は、ブックマークやおすすめの場所をめぐり、それぞれで 5 秒とどまります。画面に触れると止まります。"
+            "value" : "「散歩を開始」は、ブックマークやおすすめの場所をめぐり、それぞれで 10 秒とどまります。画面に触れると止まります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘산책 시작’은 책갈피나 깜짝 지점을 차례로 돌며 각 지점에서 5초간 머뭅니다. 화면을 터치하면 멈춥니다."
+            "value" : "‘산책 시작’은 책갈피나 깜짝 지점을 차례로 돌며 각 지점에서 10초간 머뭅니다. 화면을 터치하면 멈춥니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“Iniciar passeio” percorre seus favoritos ou pontos surpresa, parando cinco segundos em cada um. Toque na tela para parar."
+            "value" : "“Iniciar passeio” percorre seus favoritos ou pontos surpresa, parando dez segundos em cada um. Toque na tela para parar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Начать прогулку» проводит по вашим закладкам или по случайным местам, задерживаясь на каждом на пять секунд. Коснитесь экрана, чтобы остановить."
+            "value" : "«Начать прогулку» проводит по вашим закладкам или по случайным местам, задерживаясь на каждом на десять секунд. Коснитесь экрана, чтобы остановить."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“开始漫游”会依次飞过你的书签或惊喜地点，每处停留五秒。触碰屏幕即可停止。"
+            "value" : "“开始漫游”会依次飞过你的书签或惊喜地点，每处停留十秒。触碰屏幕即可停止。"
           }
         }
       }

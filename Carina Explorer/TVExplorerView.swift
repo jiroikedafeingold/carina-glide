@@ -72,8 +72,8 @@ final class TVExplorerView: UIView {
     private var flight: Flight?
 
     // Stroll.
-    private let strollTravel: CFTimeInterval = 3.2
-    private let strollLinger: CFTimeInterval = 5
+    private let strollTravel: CFTimeInterval = 6.4
+    private let strollLinger: CFTimeInterval = 10
     private var strollNextAt: CFTimeInterval = 0
     private var strollIndex = 0
 

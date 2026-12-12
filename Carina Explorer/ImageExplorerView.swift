@@ -86,8 +86,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private var lastNearEdge: ScreenEdge?
 
     // Stroll: glide to a stop, linger, then move on.
-    private let strollTravel: CFTimeInterval = 3.2
-    private let strollLinger: CFTimeInterval = 5
+    private let strollTravel: CFTimeInterval = 6.4
+    private let strollLinger: CFTimeInterval = 10
     private var strollNextAt: CFTimeInterval = 0
     private var strollIndex = 0
     private var wasStrolling = false

@@ -274,7 +274,7 @@ struct TVSettingsView: View {
                 } header: {
                     Text("Stroll")
                 } footer: {
-                    Text("Glides from spot to spot on its own, lingering five seconds at each. Press any button to stop.")
+                    Text("Glides from spot to spot on its own, lingering ten seconds at each. Press any button to stop.")
                 }
 
                 Section {

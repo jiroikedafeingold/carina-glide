@@ -46,7 +46,7 @@ struct HowToUseView: View {
                 InstructionRow(icon: "square.and.arrow.up", title: "Share a view",
                                detail: "Share This View sends a link that opens Carina Glide right at that spot. Without the app, the link shows a preview.")
                 InstructionRow(icon: "figure.walk", title: "Take a stroll",
-                               detail: "Start Stroll glides through your bookmarks or to surprise spots, lingering five seconds at each. Touch anywhere to stop.")
+                               detail: "Start Stroll glides through your bookmarks or to surprise spots, lingering ten seconds at each. Touch anywhere to stop.")
             } header: {
                 Text("Bookmarks and Stroll")
             } footer: {
