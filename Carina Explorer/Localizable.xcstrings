@@ -7697,6 +7697,64 @@
         }
       }
     },
+    "Reset View glides back to the whole image, upright. Momentum lets zooms, turns and glides coast to a gentle stop. Room Past the Edges lets you move beyond the image, so its edges and corners are easy to reach." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Ansicht zurücksetzen“ gleitet zurück zum ganzen Bild, aufrecht. Schwung lässt Zoomen, Drehen und Gleiten sanft auslaufen. „Raum über die Ränder hinaus“ lässt dich über das Bild hinausfahren, damit seine Ränder und Ecken leicht erreichbar sind."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Restablecer vista» vuelve suavemente a toda la imagen, derecha. La inercia deja que los zooms, giros y deslizamientos se detengan con suavidad. Espacio más allá de los bordes te permite moverte fuera de la imagen para llegar fácilmente a sus bordes y esquinas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« Réinitialiser la vue » revient en douceur à toute l’image, à l’endroit. L’élan laisse les zooms, rotations et glissades s’arrêter en douceur. Marge au-delà des bords vous permet d’aller au-delà de l’image pour atteindre facilement ses bords et ses coins."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Ripristina vista» torna dolcemente all’intera immagine, dritta. Lo slancio fa terminare dolcemente zoom, rotazioni e planate. Spazio oltre i bordi ti permette di andare oltre l’immagine, così i bordi e gli angoli sono facili da raggiungere."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「表示をリセット」で、画像全体が正しい向きで表示される位置へなめらかに戻ります。慣性をオンにすると、ズーム・回転・滑空がゆるやかに止まります。「端の外側に余白」をオンにすると画像の外側まで移動でき、端や角に簡単に近づけます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "‘보기 재설정’은 바로 선 이미지 전체 화면으로 부드럽게 돌아갑니다. 관성은 확대, 회전, 활공이 부드럽게 멈추도록 합니다. ‘가장자리 바깥 여백’을 켜면 이미지 바깥까지 이동할 수 있어 가장자리와 모서리에 쉽게 닿을 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Redefinir visualização” volta suavemente à imagem inteira, na posição normal. A inércia faz zooms, giros e deslizes pararem suavemente. Espaço além das bordas permite ir além da imagem, para alcançar com facilidade as bordas e os cantos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«Сбросить вид» плавно возвращает к полному виду изображения без поворота. Инерция позволяет масштабированию, поворотам и скольжению мягко затухать. «Простор за краями» позволяет выходить за пределы изображения, чтобы легко добраться до его краёв и углов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“重置视图”会平滑回到端正的整幅图像。惯性让缩放、旋转和滑行平缓停下。开启“边缘外留白”后可移出图像范围，轻松抵达图像的边缘和角落。"
+          }
+        }
+      }
+    },
     "Rest a finger on the image to open settings" : {
       "localizations" : {
         "de" : {
@@ -8280,6 +8338,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "罗曼望远镜拍摄的大麦哲伦云致密棒状结构中有 1000 多万颗恒星。大麦哲伦云是银河系最大的卫星星系。罗曼望远镜一次又一次回到这里，捕捉到变星（主要是食双星）闪烁的瞬间。这类恒星是天文学家测量宇宙距离的基准。"
+          }
+        }
+      }
+    },
+    "Room Past the Edges" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Raum über die Ränder hinaus"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espacio más allá de los bordes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marge au-delà des bords"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spazio oltre i bordi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "端の外側に余白"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가장자리 바깥 여백"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Espaço além das bordas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Простор за краями"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "边缘外留白"
           }
         }
       }

@@ -74,6 +74,7 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
     private var easedTiltZoom = 0.0
 
     private var momentumEnabled: Bool { settings?.momentumEnabled ?? true }
+    private var roomPastEdges: Bool { settings?.roomPastEdges ?? true }
     /// Current sideways glide speed in points per second; positive flies toward screen-right.
     private var glideVelocity: CGFloat = 0
     private var fingerLocation: CGPoint?
@@ -787,12 +788,18 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         rotation += angle
     }
 
-    /// Keeps the visible area inside the image on each axis where the image is larger than the
-    /// view, and centers the image on axes where it is smaller.
+    /// With room past the edges, keeps the center of the view on the image, which leaves up to
+    /// half a view of blank space past each edge. Otherwise keeps the visible area inside the
+    /// image on each axis where the image is larger than the view, and centers it where smaller.
     private func constrainedTranslation(_ candidate: CGPoint, scale: CGFloat, rotation: CGFloat) -> CGPoint {
         let matrix = contentMatrix(scale: scale, rotation: rotation)
         let center = viewCenter
         let centerInImage = (center - candidate).applying(matrix.inverted())
+        if roomPastEdges {
+            let x = min(max(centerInImage.x, 0), imageSize.width)
+            let y = min(max(centerInImage.y, 0), imageSize.height)
+            return center - CGPoint(x: x, y: y).applying(matrix)
+        }
         let half = viewHalfExtentsInImage(scale: scale, rotation: rotation)
 
         let x = 2 * half.width <= imageSize.width
@@ -837,10 +844,10 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         let half = viewHalfExtentsInImage(scale: scale, rotation: rotation)
         if zoomAnimation != nil {
             // The tap animation's path may graze an edge; that is not the user pushing.
-        } else if 2 * half.width <= imageSize.width {
+        } else if roomPastEdges || 2 * half.width <= imageSize.width {
             if pushback.x > 0.5 { limitHits.insert(.right) } else if pushback.x < -0.5 { limitHits.insert(.left) }
         }
-        if zoomAnimation == nil, 2 * half.height <= imageSize.height {
+        if zoomAnimation == nil, roomPastEdges || 2 * half.height <= imageSize.height {
             if pushback.y > 0.5 { limitHits.insert(.bottom) } else if pushback.y < -0.5 { limitHits.insert(.top) }
         }
 

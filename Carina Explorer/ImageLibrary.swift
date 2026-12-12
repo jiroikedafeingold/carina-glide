@@ -114,21 +114,26 @@ final class ImageLibrary {
         if case .downloading = status(of: image) { return false }
         statuses[image.id] = .downloading(0)
 
-        // Follow the download's progress while it runs.
+        // Follow the download's progress while it runs. A download that pauses and resumes (as
+        // long ones can) reports a new Progress, so keep reading updates and show the latest one.
         let watcher = Task { [weak self] in
             for await update in AssetPackManager.shared.statusUpdates(forAssetPackWithID: image.id) {
-                guard case .downloading(_, let progress) = update else { continue }
-                self?.progressByID[image.id] = progress
-                while !Task.isCancelled, !progress.isFinished, !progress.isCancelled {
-                    if case .downloading = self?.statuses[image.id] {
-                        self?.statuses[image.id] = .downloading(progress.fractionCompleted)
-                    }
-                    try? await Task.sleep(for: .milliseconds(250))
+                if case .downloading(_, let progress) = update {
+                    self?.progressByID[image.id] = progress
                 }
+            }
+        }
+        let poller = Task { [weak self] in
+            while !Task.isCancelled {
+                if let progress = self?.progressByID[image.id], case .downloading = self?.statuses[image.id] {
+                    self?.statuses[image.id] = .downloading(progress.fractionCompleted)
+                }
+                try? await Task.sleep(for: .milliseconds(250))
             }
         }
         defer {
             watcher.cancel()
+            poller.cancel()
             progressByID[image.id] = nil
         }
 

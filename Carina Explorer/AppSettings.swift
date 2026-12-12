@@ -47,6 +47,8 @@ final class AppSettings {
     var keepScreenAwake: Bool { didSet { save(keepScreenAwake, Key.keepScreenAwake) } }
     /// Zooms, turns and glides coast to a gentle stop instead of halting.
     var momentumEnabled: Bool { didSet { save(momentumEnabled, Key.momentumEnabled) } }
+    /// Lets the view travel past the image edges, up to half a screen of blank space.
+    var roomPastEdges: Bool { didSet { save(roomPastEdges, Key.roomPastEdges) } }
     var nearEdgeChoice: NearEdgeChoice { didSet { save(nearEdgeChoice.rawValue, Key.nearEdgeChoice) } }
     /// The edge detected at launch, used when `nearEdgeChoice` is automatic. Not persisted.
     var detectedNearEdge: ScreenEdge = .bottom
@@ -88,6 +90,7 @@ final class AppSettings {
         showTiltIndicator = defaults.object(forKey: Key.showTiltIndicator) as? Bool ?? Default.showTiltIndicator
         keepScreenAwake = defaults.object(forKey: Key.keepScreenAwake) as? Bool ?? Default.keepScreenAwake
         momentumEnabled = defaults.object(forKey: Key.momentumEnabled) as? Bool ?? Default.momentumEnabled
+        roomPastEdges = defaults.object(forKey: Key.roomPastEdges) as? Bool ?? Default.roomPastEdges
         nearEdgeChoice = defaults.string(forKey: Key.nearEdgeChoice).flatMap(NearEdgeChoice.init(rawValue:))
             ?? Default.nearEdgeChoice
         hasOpenedSettings = defaults.bool(forKey: Key.hasOpenedSettings)
@@ -109,6 +112,7 @@ final class AppSettings {
         showTiltIndicator = Default.showTiltIndicator
         keepScreenAwake = Default.keepScreenAwake
         momentumEnabled = Default.momentumEnabled
+        roomPastEdges = Default.roomPastEdges
         nearEdgeChoice = Default.nearEdgeChoice
     }
 
@@ -129,6 +133,7 @@ final class AppSettings {
         static let showTiltIndicator = true
         static let keepScreenAwake = true
         static let momentumEnabled = true
+        static let roomPastEdges = true
         static let nearEdgeChoice = NearEdgeChoice.automatic
     }
 
@@ -145,6 +150,7 @@ final class AppSettings {
         static let showTiltIndicator = "showTiltIndicator"
         static let keepScreenAwake = "keepScreenAwake"
         static let momentumEnabled = "momentumEnabled"
+        static let roomPastEdges = "roomPastEdges"
         static let nearEdgeChoice = "nearEdgeChoice"
         static let hasOpenedSettings = "hasOpenedSettings"
         static let selectedImageID = "selectedImageID"

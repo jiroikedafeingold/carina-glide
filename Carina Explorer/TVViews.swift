@@ -261,6 +261,7 @@ struct TVSettingsView: View {
                         dismiss()
                     }
                     Toggle("Momentum", isOn: $settings.momentumEnabled)
+                    Toggle("Room Past the Edges", isOn: $settings.roomPastEdges)
                     Picker("Zoom Speed", selection: $settings.zoomSpeed) {
                         Text("Slow").tag(0.6)
                         Text("Normal").tag(0.9)

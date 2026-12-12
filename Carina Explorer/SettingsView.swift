@@ -118,11 +118,12 @@ struct SettingsView: View {
                         dismiss()
                     }
                     Toggle("Momentum", isOn: $settings.momentumEnabled)
+                    Toggle("Room Past the Edges", isOn: $settings.roomPastEdges)
                     Toggle("Keep Screen Awake", isOn: $settings.keepScreenAwake)
                 } header: {
                     Text("View")
                 } footer: {
-                    Text("Reset View glides back to the whole image, upright. Momentum lets zooms, turns and glides coast to a gentle stop.")
+                    Text("Reset View glides back to the whole image, upright. Momentum lets zooms, turns and glides coast to a gentle stop. Room Past the Edges lets you move beyond the image, so its edges and corners are easy to reach.")
                 }
 
                 Section {
