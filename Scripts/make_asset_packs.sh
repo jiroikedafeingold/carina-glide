@@ -46,7 +46,8 @@ for id asset rendition in $IMAGES; do
   else
   url="$NASA/$asset.jpg/jcr:content/renditions/$rendition"
   source=$SOURCES/$id.${rendition:e}
-  expected=$(curl -sfIL "$url" | awk 'tolower($1)=="content-length:" {n=$2} END {print n+0}' | tr -d '\r')
+  # NASA's server may refuse a size-only request; then just trust an existing download.
+  expected=$({ curl -sfIL "$url" || true; } | awk 'tolower($1)=="content-length:" {n=$2} END {print n+0}' | tr -d '\r')
   if [[ ! -s $source ]] || (( expected > 0 && $(stat -f %z "$source") != expected )); then
     echo "Downloading $id..."
     curl -fL --retry 5 -C - -o "$source" "$url"
@@ -65,7 +66,7 @@ for id asset rendition in $IMAGES; do
   "assetPackID": "$id",
   "downloadPolicy": { "onDemand": {} },
   "fileSelectors": [ { "directory": "Images/$id" } ],
-  "platforms": [ "iOS" ],
+  "platforms": [ "iOS", "tvOS" ],
   "sourceRoot": ".."
 }
 EOF
