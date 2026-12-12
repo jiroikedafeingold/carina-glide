@@ -108,6 +108,10 @@ struct TVContentView: View {
                 }
                 #endif
             }
+            .onChange(of: controller.stroll, initial: true) { _, route in
+                // A stroll is made for leaving on, so keep the screen saver away while it runs.
+                UIApplication.shared.isIdleTimerDisabled = route != nil
+            }
             .onChange(of: showMenu) { _, open in
                 controller.tiltSuspended = open
                 // When the launch menu closes, show how to get it back: the full remote tip
