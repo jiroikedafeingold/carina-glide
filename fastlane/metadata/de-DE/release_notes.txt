@@ -1,5 +1,11 @@
-Fünf weitere der ersten Roman-Bilder: der Orionnebel, der Kern der Milchstraße mit vollen 10,5 Milliarden Pixeln, die Große Magellansche Wolke, Fornax A und Abell 3128. Wähle eines unter „Bild“ in den Einstellungen. Es wird geladen, sobald du es auswählst, und lässt sich jederzeit wieder entfernen.
+Carina Glide gibt es jetzt auch für Apple TV. Fliege auf deinem Fernseher durch alle sechs Roman-Bilder: Wische auf der Siri Remote zum Zoomen und Scrollen, oder klicke auf einen Rand des Clickpads und halte ihn, um zu gleiten. Du findest Carina Glide im App Store auf deinem Apple TV.
 
-Beim stärksten Zoom zeigt jetzt jedes Bildschirmpixel genau ein Bildpixel, sodass Sterne so scharf sind, wie das Teleskop sie aufgenommen hat.
+Zum Wischen muss Touch aktiviert sein: Öffne auf dem Apple TV die App „Einstellungen“, gehe zu „Fernbedienungen und Geräte“ und stelle das Clickpad auf „Clickpad und Touch“.
 
-Lesezeichen und geteilte Links merken sich jetzt, zu welchem Bild sie gehören.
+Probiere auf dem Apple TV einen Streifzug: Öffne das Menü, wähle „Streifzug starten“, und die Ansicht gleitet von selbst von Ort zu Ort und verweilt jeweils zehn Sekunden.
+
+Außerdem neu:
+- Beim Start öffnen sich die Einstellungen, damit du die Bilder leicht findest.
+- „Raum über die Ränder hinaus“ (standardmäßig an) lässt dich über das Bild hinausfahren, damit Ränder und Ecken leicht erreichbar sind.
+- Streifzüge sind langsamer und bleiben an Stellen, an denen das Bild den Bildschirm füllt.
+- Der Download-Fortschritt bleibt stabil, auch wenn ein Download pausiert und fortgesetzt wird.

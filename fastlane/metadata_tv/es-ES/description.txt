@@ -14,6 +14,7 @@ VUELA CON EL SIRI REMOTE
 - Haz clic en un borde del clickpad y mantenlo pulsado para deslizarte en esa dirección.
 - Una inercia suave hace que cada movimiento se detenga con suavidad.
 - Haz clic en el centro o pulsa Reproducir/Pausa para abrir el menú.
+Para deslizar, el tacto debe estar activado: en la app Ajustes del Apple TV, ve a Mandos y dispositivos y configura el clickpad como Clickpad y tacto.
 
 MARCADORES Y PASEOS
 - Guarda cualquier vista y vuelve volando a ella.

@@ -1,5 +1,11 @@
-Outras cinco das primeiras imagens do Roman: a Nebulosa de Órion, o núcleo da Via Láctea com todos os seus 10,5 bilhões de pixels, a Grande Nuvem de Magalhães, Fornax A e Abell 3128. Escolha uma em Imagem, nos Ajustes. Ela é baixada quando você a escolhe e pode ser removida a qualquer momento.
+O Carina Glide chegou à Apple TV. Voe pelas seis imagens do Roman na sua TV: deslize no Siri Remote para dar zoom e percorrer a imagem, ou clique e segure uma borda do clickpad para deslizar. Encontre o Carina Glide na App Store da sua Apple TV.
 
-No zoom máximo, cada pixel da tela agora mostra exatamente um pixel da imagem, então as estrelas ficam tão nítidas quanto o telescópio as registrou.
+Para deslizar, o toque precisa estar ativado: no app Ajustes da Apple TV, vá em Controles e Dispositivos e defina o clickpad como Clickpad e Toque.
 
-Favoritos e links compartilhados agora lembram a qual imagem pertencem.
+Na Apple TV, experimente um passeio: abra o menu, escolha “Iniciar passeio” e a visualização desliza sozinha de um ponto a outro, dez segundos em cada um.
+
+Também é novidade:
+- Os ajustes abrem quando o app inicia, para você encontrar as imagens com facilidade.
+- Espaço além das bordas (ativado por padrão) permite ir além da imagem, para alcançar com facilidade as bordas e os cantos.
+- Os passeios são mais lentos e ficam em pontos onde a imagem preenche a tela.
+- O progresso dos downloads fica estável, mesmo quando um download pausa e é retomado.

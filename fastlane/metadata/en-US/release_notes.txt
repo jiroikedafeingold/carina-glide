@@ -1,5 +1,11 @@
-Five more of Roman's first images: the Orion Nebula, the Milky Way core at its full 10.5 billion pixels, the Large Magellanic Cloud, Fornax A and Abell 3128. Pick one under Image in Settings. It downloads when you choose it and can be removed any time.
+Carina Glide is now on Apple TV. Fly through all six of Roman's images on your TV: swipe on the Siri Remote to zoom and scroll, or click and hold an edge of the clickpad to glide. Find Carina Glide in the App Store on your Apple TV.
 
-Full zoom now shows exactly one image pixel per screen pixel, so stars are as sharp as the telescope recorded them.
+Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch.
 
-Bookmarks and shared links now remember which image they belong to.
+On Apple TV, try a stroll: open the menu, choose Start Stroll, and the view glides from spot to spot on its own, ten seconds at each.
+
+Also new:
+- Settings opens when the app starts, so the images are easy to find.
+- Room Past the Edges (on by default) lets you move beyond the image, so its edges and corners are easy to reach.
+- Strolls are slower and stay on spots where the image fills the screen.
+- Download progress stays steady, even when a download pauses and resumes.

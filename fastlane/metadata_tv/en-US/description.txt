@@ -14,6 +14,7 @@ FLY WITH THE SIRI REMOTE
 - Click and hold an edge of the clickpad to glide that way.
 - Gentle momentum lets every move coast to a soft stop.
 - Click the center or press Play/Pause to open the menu.
+Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch.
 
 BOOKMARKS AND STROLLS
 - Bookmark any view and fly back to it.

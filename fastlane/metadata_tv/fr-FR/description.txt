@@ -14,6 +14,7 @@ VOLER AVEC LA SIRI REMOTE
 - Cliquez sur un bord du clickpad et maintenez-le pour glisser dans cette direction.
 - Un léger élan laisse chaque mouvement s’arrêter en douceur.
 - Cliquez au centre ou appuyez sur Lecture/Pause pour ouvrir le menu.
+Le balayage nécessite le tactile : dans l’app Réglages de l’Apple TV, allez dans Télécommandes et appareils et réglez le clickpad sur Clickpad et toucher.
 
 SIGNETS ET BALADES
 - Mettez n’importe quelle vue en signet et revenez-y.

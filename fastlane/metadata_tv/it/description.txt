@@ -14,6 +14,7 @@ VOLA CON IL SIRI REMOTE
 - Fai clic su un bordo del clickpad e tienilo premuto per planare in quella direzione.
 - Un leggero slancio fa terminare dolcemente ogni movimento.
 - Fai clic al centro o premi Riproduci/Pausa per aprire il menu.
+Per scorrere deve essere attivo il tocco: nell’app Impostazioni dell’Apple TV, vai in Telecomandi e dispositivi e imposta il clickpad su Clickpad e tocco.
 
 SEGNALIBRI E PASSEGGIATE
 - Salva qualsiasi vista e tornaci in volo.

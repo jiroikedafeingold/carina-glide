@@ -1,10 +1,12 @@
 Carina Glide is a viewer for NASA's public Roman Space Telescope images. The Carina Nebula Complex is bundled in the app, so no account, login or network connection is needed to use it.
 
-Version 1.1 adds five more of Roman's first images (Orion Nebula, Milky Way core, Large Magellanic Cloud, Fornax A, Abell 3128). They are Apple-hosted, on-demand asset packs included in this submission. To try one: open Settings (see below), and under Image tap an image to download it; it appears behind the sheet when it's ready. Fornax A (243 MB) and Abell 3128 (274 MB) are the quickest to test; the Milky Way core is about 9.8 GB. Swipe a downloaded image to remove it.
+Version 1.2 adds the Apple TV version of the app (same app record, universal purchase). On Apple TV: swipe up or down on the Siri Remote clickpad to zoom, left or right to scroll, click and hold an edge of the clickpad to glide, and click the center or press Play/Pause for the menu. Swiping needs touch enabled (Settings > Remotes and Devices > Clickpad > Clickpad and Touch); without it, holding the clickpad edges still moves around the image. In the menu, Start Stroll glides through the image on its own.
+
+The other five images (Orion Nebula, Milky Way core, Large Magellanic Cloud, Fornax A, Abell 3128) are Apple-hosted, on-demand asset packs, now for iOS and tvOS; the newest versions are included in this submission. Under Image in Settings (or the Apple TV menu), choose an image to download it. Fornax A (243 MB) and Abell 3128 (274 MB) are the quickest to test; the Milky Way core is about 9.8 GB.
 
 How to try it:
-- The app opens showing the whole Carina Nebula Complex. Drag to pan, tap to zoom, pinch to zoom, twist to rotate.
+- The app opens with Settings showing over the whole Carina Nebula Complex; close it to explore. Drag to pan, tap to zoom, pinch to zoom, twist to rotate.
 - Tilt the device forward to zoom in and back to zoom out; tilt sideways to glide. This needs a physical device (the simulator has no motion sensors).
-- To open Settings, rest one finger still on the image for about half a second without tilting, then tap the gear button that appears. Settings include How to Use, About the Image (credits and links to nasa.gov), tilt options and feedback toggles. VoiceOver users can also use the "Settings" action on the image.
+- To reopen Settings, rest one finger still on the image for about half a second without tilting, then tap the gear button that appears. Settings include How to Use, About the Image (credits and links to nasa.gov), tilt options and feedback toggles. VoiceOver users can also use the "Settings" action on the image.
 
 Image credit: NASA, STScI, Caltech/IPAC (image processing credits are listed in the app). NASA imagery is generally not subject to copyright; the app credits NASA and states it is not affiliated with or endorsed by NASA.

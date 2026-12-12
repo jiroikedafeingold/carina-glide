@@ -5,6 +5,7 @@ Usage (after `source ~/Projects/AppStoreConnect/credentials.env`):
     python3 -I Scripts/app_store_setup.py configure   # pricing, availability, rights, age rating, TestFlight
     python3 -I Scripts/app_store_setup.py duo         # upload iPhone Duo screenshots (fastlane can't yet)
     python3 -I Scripts/app_store_setup.py submit      # attach newest build and submit the version for review
+    python3 -I Scripts/app_store_setup.py submit-tv   # the same for the Apple TV version (packs go with iOS)
     python3 -I Scripts/app_store_setup.py asset-packs [folder] [id ...]  # upload .aar asset packs
     python3 -I Scripts/app_store_setup.py tv-listing  # Apple TV description, promo text and screenshots
 
@@ -162,10 +163,10 @@ def editable_version(app_id, platform="IOS"):
     raise SystemExit("No editable App Store version found.")
 
 
-def newest_valid_build(app_id, version_string):
+def newest_valid_build(app_id, version_string, platform="IOS"):
     for _ in range(40):
         status, result = call("GET", f"/v1/builds?filter[app]={app_id}&filter[preReleaseVersion.version]={version_string}"
-                                      "&sort=-uploadedDate&limit=5")
+                                      f"&filter[preReleaseVersion.platform]={platform}&sort=-uploadedDate&limit=5")
         builds = result.get("data", [])
         valid = [b for b in builds if b["attributes"]["processingState"] == "VALID"]
         if valid:
@@ -175,22 +176,23 @@ def newest_valid_build(app_id, version_string):
     raise SystemExit("No processed build found for version " + version_string)
 
 
-def submit(app_id):
-    version = editable_version(app_id)
+def submit(app_id, platform="IOS", include_packs=True):
+    version = editable_version(app_id, platform)
     version_string = version["attributes"]["versionString"]
-    build = newest_valid_build(app_id, version_string)
+    build = newest_valid_build(app_id, version_string, platform)
     body = {"data": {"type": "builds", "id": build["id"]}}
     ok(*call("PATCH", f"/v1/appStoreVersions/{version['id']}/relationships/build", body),
        f"attached build {build['attributes']['version']} to version {version_string}")
     body = {"data": {"type": "appStoreVersions", "id": version["id"], "attributes": {"releaseType": "AFTER_APPROVAL"}}}
     ok(*call("PATCH", f"/v1/appStoreVersions/{version['id']}", body), "release automatically after approval")
     # Reuse an open, unsubmitted review submission if an earlier attempt left one behind.
-    status, result = call("GET", f"/v1/apps/{app_id}/reviewSubmissions?filter[state]=READY_FOR_REVIEW&limit=1")
+    status, result = call("GET", f"/v1/apps/{app_id}/reviewSubmissions?filter[state]=READY_FOR_REVIEW"
+                                 f"&filter[platform]={platform}&limit=1")
     if result.get("data"):
         submission_id = result["data"][0]["id"]
         print("  ✓ reusing open review submission")
     else:
-        body = {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+        body = {"data": {"type": "reviewSubmissions", "attributes": {"platform": platform},
                          "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}}
         status, result = call("POST", "/v1/reviewSubmissions", body)
         if not ok(status, result, "review submission created"):
@@ -210,7 +212,7 @@ def submit(app_id):
     print("  ✓ version added to the submission")
     # Downloadable images are Apple-hosted asset packs; App Store users only get a pack version
     # once it's approved, so submit the newest processed version of each with the app.
-    for pack in get_all(f"/v1/apps/{app_id}/backgroundAssets"):
+    for pack in (get_all(f"/v1/apps/{app_id}/backgroundAssets") if include_packs else []):
         pack_id = pack["attributes"]["assetPackIdentifier"]
         versions = [v for v in get_all(f"/v1/backgroundAssets/{pack['id']}/versions")
                     if v["attributes"].get("state") == "COMPLETE"]
@@ -379,6 +381,8 @@ def main():
         upload_duo_screenshots(app_id)
     elif command == "submit":
         submit(app_id)
+    elif command == "submit-tv":
+        submit(app_id, "TV_OS", include_packs=False)
     elif command == "tv-listing":
         upload_tv_listing(app_id)
     elif command == "asset-packs":

@@ -14,6 +14,7 @@ MIT DER SIRI REMOTE FLIEGEN
 - Klicke auf einen Rand des Clickpads und halte ihn, um in diese Richtung zu gleiten.
 - Sanfter Schwung lässt jede Bewegung weich auslaufen.
 - Klicke in die Mitte oder drücke Wiedergabe/Pause, um das Menü zu öffnen.
+Zum Wischen muss Touch aktiviert sein: Öffne auf dem Apple TV die App „Einstellungen“, gehe zu „Fernbedienungen und Geräte“ und stelle das Clickpad auf „Clickpad und Touch“.
 
 LESEZEICHEN UND STREIFZÜGE
 - Merke dir jede Ansicht und fliege zu ihr zurück.

@@ -1,5 +1,11 @@
-Cinq autres des premières images de Roman : la nébuleuse d’Orion, le cœur de la Voie lactée avec ses 10,5 milliards de pixels, le Grand Nuage de Magellan, Fornax A et Abell 3128. Choisissez-en une sous Image dans Réglages. Elle se télécharge quand vous la choisissez et peut être supprimée à tout moment.
+Carina Glide arrive sur Apple TV. Volez à travers les six images de Roman sur votre téléviseur : balayez sur la Siri Remote pour zoomer et vous déplacer, ou cliquez sur un bord du clickpad et maintenez-le pour glisser. Retrouvez Carina Glide dans l’App Store de votre Apple TV.
 
-Au zoom maximal, chaque pixel de l’écran affiche désormais exactement un pixel de l’image : les étoiles sont aussi nettes que le télescope les a enregistrées.
+Le balayage nécessite le tactile : dans l’app Réglages de l’Apple TV, allez dans Télécommandes et appareils et réglez le clickpad sur Clickpad et toucher.
 
-Les signets et les liens partagés se souviennent maintenant de l’image à laquelle ils appartiennent.
+Sur Apple TV, essayez une balade : ouvrez le menu, choisissez « Lancer la balade », et la vue glisse seule d’un endroit à l’autre, dix secondes à chacun.
+
+Aussi au programme :
+- Les réglages s’ouvrent au lancement, pour trouver facilement les images.
+- Marge au-delà des bords (activée par défaut) vous permet d’aller au-delà de l’image pour atteindre facilement ses bords et ses coins.
+- Les balades sont plus lentes et restent sur des endroits où l’image remplit l’écran.
+- La progression des téléchargements reste fluide, même quand un téléchargement est mis en pause puis reprend.

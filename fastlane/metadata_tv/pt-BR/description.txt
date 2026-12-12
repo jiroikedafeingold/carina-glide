@@ -14,6 +14,7 @@ VOE COM O SIRI REMOTE
 - Clique e segure uma borda do clickpad para deslizar nessa direção.
 - Uma inércia suave faz cada movimento parar com delicadeza.
 - Clique no centro ou pressione Reproduzir/Pausar para abrir o menu.
+Para deslizar, o toque precisa estar ativado: no app Ajustes da Apple TV, vá em Controles e Dispositivos e defina o clickpad como Clickpad e Toque.
 
 MARCADORES E PASSEIOS
 - Salve qualquer visualização e volte voando até ela.
