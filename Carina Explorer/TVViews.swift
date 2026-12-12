@@ -154,10 +154,17 @@ private struct RemoteTipCard: View {
         VStack(alignment: .leading, spacing: 18) {
             Text("Flying with the Siri Remote")
                 .font(.title3.bold())
+            // Swiping does nothing until touch is on, so this comes first and stands out.
+            Label {
+                Text("Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch.")
+            } icon: {
+                Image(systemName: "hand.point.up.left.fill")
+                    .foregroundStyle(.yellow)
+            }
+            .font(.callout.weight(.semibold))
+            .padding(20)
+            .background(.yellow.opacity(0.16), in: .rect(cornerRadius: 18))
             RemoteControlsList()
-            Text("Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch.")
-                .font(.callout)
-                .foregroundStyle(.secondary)
             Button(action: onDone) {
                 Text("Got It") + Text(verbatim: " (\(secondsLeft))")
             }
