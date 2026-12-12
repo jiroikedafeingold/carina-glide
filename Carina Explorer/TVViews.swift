@@ -39,13 +39,16 @@ struct TVExplorerRepresentable: UIViewRepresentable {
     }
 }
 
-/// The Apple TV screen: the image, the menu, and a one-time tip about the remote.
+/// The Apple TV screen: the image, the menu (open at launch), and a one-time tip about the remote.
 struct TVContentView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(ImageLibrary.self) private var library
     @State private var controller = ExplorerController()
     @State private var showMenu = false
     @State private var showRemoteTip = false
+    /// A brief reminder of how to reopen the menu, after the launch menu closes.
+    @State private var showMenuHint = false
+    @State private var hasClosedLaunchMenu = false
     @State private var resetRequest = 0
 
     var body: some View {
@@ -65,10 +68,24 @@ struct TVContentView: View {
                     }
                     .padding(.bottom, 60)
                     .transition(.opacity)
+                } else if showMenuHint {
+                    Text("Click the center or press Play/Pause to open the menu.")
+                        .font(.callout)
+                        .padding(.horizontal, 32)
+                        .padding(.vertical, 18)
+                        .background(.regularMaterial, in: Capsule())
+                        .padding(.bottom, 60)
+                        .transition(.opacity)
                 }
             }
+            .task(id: showMenuHint) {
+                guard showMenuHint else { return }
+                try? await Task.sleep(for: .seconds(5))
+                withAnimation { showMenuHint = false }
+            }
             .onAppear {
-                if !settings.hasSeenRemoteTip { showRemoteTip = true }
+                // Each launch starts in the menu, so the images and settings are easy to find.
+                showMenu = true
                 #if DEBUG
                 // For scripted screenshots: open the menu right away.
                 if ProcessInfo.processInfo.arguments.contains("-ScreenshotShowSettings") {
@@ -79,12 +96,22 @@ struct TVContentView: View {
                 let arguments = ProcessInfo.processInfo.arguments
                 if let index = arguments.firstIndex(of: "-ScreenshotLink"), index + 1 < arguments.count,
                    let url = URL(string: arguments[index + 1]), let view = SavedView(url: url) {
+                    showMenu = false
+                    hasClosedLaunchMenu = true
+                    if !settings.hasSeenRemoteTip { showRemoteTip = true }
                     controller.visit(view) { settings.selectedImageID = $0.id }
                 }
                 #endif
             }
             .onChange(of: showMenu) { _, open in
                 controller.tiltSuspended = open
+                // When the launch menu closes, show how to get it back: the full remote tip
+                // the first time, and a short reminder after that.
+                guard !open, !hasClosedLaunchMenu else { return }
+                hasClosedLaunchMenu = true
+                withAnimation {
+                    if settings.hasSeenRemoteTip { showMenuHint = true } else { showRemoteTip = true }
+                }
             }
             // A full-screen menu is the usual Apple TV layout, and its rows show focus correctly.
             .fullScreenCover(isPresented: $showMenu) {

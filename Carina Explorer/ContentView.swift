@@ -11,6 +11,9 @@ struct ContentView: View {
     @State private var settingsButtonAnchor: CGPoint?
     @State private var showSettings = false
     @State private var showHint = false
+    @State private var hasClosedLaunchSettings = false
+    /// A link opened the app, so it goes straight to the linked view instead of Settings.
+    @State private var openedFromLink = false
     @State private var resetRequest = 0
     @State private var controller = ExplorerController()
     @State private var showStrollNotice = false
@@ -100,9 +103,11 @@ struct ContentView: View {
         }
         #endif
         .task {
-            // Each launch, gently remind people how to reach settings.
-            try? await Task.sleep(for: .seconds(2))
-            withAnimation { showHint = true }
+            // Each launch starts in Settings, so the images and options are easy to find.
+            if !openedFromLink { showSettings = true }
+        }
+        .task(id: showHint) {
+            guard showHint else { return }
             try? await Task.sleep(for: .seconds(5))
             withAnimation { showHint = false }
         }
@@ -117,6 +122,7 @@ struct ContentView: View {
         .onOpenURL { url in
             // Shared links (and universal links) open straight to the saved view.
             if let view = SavedView(url: url) {
+                openedFromLink = true
                 showSettings = false
                 if library.status(of: view.image) == .available {
                     visit(view)
@@ -143,6 +149,10 @@ struct ContentView: View {
         }
         .onChange(of: showSettings) { _, open in
             controller.tiltSuspended = open
+            // When the launch Settings closes, remind people how to get back to it.
+            guard !open, !hasClosedLaunchSettings else { return }
+            hasClosedLaunchSettings = true
+            withAnimation { showHint = true }
         }
         .sheet(isPresented: $showSettings) {
             SettingsView(controller: controller, onResetView: { resetRequest += 1 })

@@ -38,10 +38,16 @@ final class TVExplorerView: UIView {
     // Swipes on the clickpad.
     private lazy var swipeGesture = UIPanGestureRecognizer(target: self, action: #selector(handleSwipe))
     private var lastSwipeTranslation: CGPoint = .zero
+    /// Each swipe either zooms or scrolls, decided by its first movement, so the slight vertical
+    /// drift of a sideways swipe doesn't zoom the view in and out.
+    private enum SwipeAxis { case zoom, scroll }
+    private var swipeAxis: SwipeAxis?
+    /// How far a swipe moves before its axis is decided, in points.
+    private let axisLockDistance: CGFloat = 12
     /// Zoom, in doublings per point of vertical swipe, at the default zoom speed.
-    private let zoomPerPoint: CGFloat = 1.0 / 420
+    private let zoomPerPoint: CGFloat = 1.0 / 1260
     /// Sideways scroll, in screen points per point of horizontal swipe.
-    private let scrollPerPoint: CGFloat = 1.6
+    private let scrollPerPoint: CGFloat = 1.6 / 3
     private var zoomCoast: CGFloat = 0
     private var scrollCoast: CGFloat = 0
     private let coastTimeConstant = 0.4
@@ -169,18 +175,29 @@ final class TVExplorerView: UIView {
         case .began:
             interrupt()
             lastSwipeTranslation = total
+            swipeAxis = nil
         case .changed:
             let delta = CGPoint(x: total.x - lastSwipeTranslation.x, y: total.y - lastSwipeTranslation.y)
+            if swipeAxis == nil {
+                guard hypot(delta.x, delta.y) >= axisLockDistance else { return }
+                swipeAxis = abs(delta.x) > abs(delta.y) ? .scroll : .zoom
+            }
             lastSwipeTranslation = total
             // Swipe up zooms in; swipe right moves on toward the right of the image.
-            zoom(by: pow(2, -delta.y * zoomPerPoint * zoomSpeed))
-            translation.x -= delta.x * scrollPerPoint
+            if swipeAxis == .zoom {
+                zoom(by: pow(2, -delta.y * zoomPerPoint * zoomSpeed))
+            } else {
+                translation.x -= delta.x * scrollPerPoint
+            }
             apply()
         case .ended:
-            guard settings?.momentumEnabled ?? true else { break }
+            guard settings?.momentumEnabled ?? true, let axis = swipeAxis else { break }
             let velocity = gesture.velocity(in: self)
-            zoomCoast = -velocity.y * zoomPerPoint * zoomSpeed * 0.5
-            scrollCoast = -velocity.x * scrollPerPoint * 0.5
+            if axis == .zoom {
+                zoomCoast = -velocity.y * zoomPerPoint * zoomSpeed * 0.5
+            } else {
+                scrollCoast = -velocity.x * scrollPerPoint * 0.5
+            }
         default:
             break
         }
@@ -367,13 +384,12 @@ final class TVExplorerView: UIView {
         translation = anchor - anchorInImage * scale
     }
 
-    /// Keeps the image covering the view on axes where it is larger, and centered where smaller.
+    /// Keeps the center of the screen on the image. That leaves up to half a screen of blank
+    /// space past each edge, so the image's edges and corners are easy to reach and zoom into.
     private func constrainedTranslation(_ candidate: CGPoint, scale: CGFloat) -> CGPoint {
-        let width = imageSize.width * scale
-        let height = imageSize.height * scale
-        let x = width <= bounds.width ? (bounds.width - width) / 2 : min(0, max(bounds.width - width, candidate.x))
-        let y = height <= bounds.height ? (bounds.height - height) / 2 : min(0, max(bounds.height - height, candidate.y))
-        return CGPoint(x: x, y: y)
+        let center = viewCenter
+        return CGPoint(x: min(center.x, max(center.x - imageSize.width * scale, candidate.x)),
+                       y: min(center.y, max(center.y - imageSize.height * scale, candidate.y)))
     }
 
     private func apply() {
