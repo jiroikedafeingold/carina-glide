@@ -415,7 +415,8 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
         strollNextAt = now + strollTravel + strollLinger
     }
 
-    /// A random spot that is filled with nebula rather than blank survey edge.
+    /// A random spot where the image fills the screen: no blank survey edge and nothing past the
+    /// image's edges, checked at the center, the corners and the middle of each side.
     private func randomStrollStop() -> SavedView {
         for _ in 0..<60 {
             let zoom = Double.random(in: 1.2...4.6)
@@ -423,13 +424,17 @@ final class ImageExplorerView: UIView, UIGestureRecognizerDelegate {
             let y = Double.random(in: 0.08...0.92)
             let center = CGPoint(x: x * imageSize.width, y: y * imageSize.height)
             let visibleScale = minScale * pow(2, CGFloat(zoom))
-            let halfWidth = bounds.width / (2 * visibleScale) * 0.85
-            let halfHeight = bounds.height / (2 * visibleScale) * 0.85
+            let halfWidth = bounds.width / (2 * visibleScale) * 0.97
+            let halfHeight = bounds.height / (2 * visibleScale) * 0.97
             let probes = [center,
                           CGPoint(x: center.x - halfWidth, y: center.y - halfHeight),
                           CGPoint(x: center.x + halfWidth, y: center.y - halfHeight),
                           CGPoint(x: center.x - halfWidth, y: center.y + halfHeight),
-                          CGPoint(x: center.x + halfWidth, y: center.y + halfHeight)]
+                          CGPoint(x: center.x + halfWidth, y: center.y + halfHeight),
+                          CGPoint(x: center.x, y: center.y - halfHeight),
+                          CGPoint(x: center.x, y: center.y + halfHeight),
+                          CGPoint(x: center.x - halfWidth, y: center.y),
+                          CGPoint(x: center.x + halfWidth, y: center.y)]
             if probes.allSatisfy({ !unchartedLabels.isBlank($0) }) {
                 return SavedView(name: "", imageID: pyramid.imageID, x: x, y: y, zoom: zoom, rotation: 0)
             }

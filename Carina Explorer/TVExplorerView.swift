@@ -209,7 +209,8 @@ final class TVExplorerView: UIView {
             if axis == .zoom, velocity.y * overall.y > 0 {
                 zoomCoast = -velocity.y * zoomPerPoint * zoomSpeed * 0.5
             } else if axis == .scroll, velocity.x * overall.x > 0 {
-                scrollCoast = -velocity.x * scrollPerPoint * 0.5
+                // Same sign as the swipe's own `translation.x -= delta.x * scrollPerPoint`.
+                scrollCoast = velocity.x * scrollPerPoint * 0.5
             }
         default:
             break
@@ -359,7 +360,8 @@ final class TVExplorerView: UIView {
         strollNextAt = now + strollTravel + strollLinger
     }
 
-    /// A random spot filled with the image rather than its blank edges.
+    /// A random spot where the image fills the screen: no blank survey edge and nothing past the
+    /// image's edges, checked at the center, the corners and the middle of each side.
     private func randomStrollStop() -> SavedView {
         for _ in 0..<60 {
             let zoom = Double.random(in: 1.2...4.6)
@@ -367,13 +369,17 @@ final class TVExplorerView: UIView {
             let y = Double.random(in: 0.08...0.92)
             let center = CGPoint(x: x * imageSize.width, y: y * imageSize.height)
             let visibleScale = minScale * pow(2, CGFloat(zoom))
-            let half = CGSize(width: bounds.width / (2 * visibleScale) * 0.85,
-                              height: bounds.height / (2 * visibleScale) * 0.85)
+            let half = CGSize(width: bounds.width / (2 * visibleScale) * 0.97,
+                              height: bounds.height / (2 * visibleScale) * 0.97)
             let probes = [center,
                           CGPoint(x: center.x - half.width, y: center.y - half.height),
                           CGPoint(x: center.x + half.width, y: center.y - half.height),
                           CGPoint(x: center.x - half.width, y: center.y + half.height),
-                          CGPoint(x: center.x + half.width, y: center.y + half.height)]
+                          CGPoint(x: center.x + half.width, y: center.y + half.height),
+                          CGPoint(x: center.x, y: center.y - half.height),
+                          CGPoint(x: center.x, y: center.y + half.height),
+                          CGPoint(x: center.x - half.width, y: center.y),
+                          CGPoint(x: center.x + half.width, y: center.y)]
             if probes.allSatisfy({ !unchartedLabels.isBlank($0) }) {
                 return SavedView(name: "", imageID: pyramid.imageID, x: x, y: y, zoom: zoom, rotation: 0)
             }

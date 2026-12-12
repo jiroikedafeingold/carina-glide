@@ -56,16 +56,21 @@ struct TVContentView: View {
         TVExplorerRepresentable(pyramid: library.pyramid(for: image) ?? builtInPyramid,
                                 settings: settings, controller: controller,
                                 resetRequest: resetRequest,
-                                onMenu: { showMenu = true })
+                                onMenu: {
+                                    // While the tip is up, a click closes it, even if focus has
+                                    // wandered off its button onto the image.
+                                    if showRemoteTip {
+                                        dismissRemoteTip()
+                                    } else {
+                                        showMenu = true
+                                    }
+                                })
             .id(image.id)
             .ignoresSafeArea()
             .accessibilityLabel(Text("\(Text(image.name)), imaged by NASA's Roman Space Telescope"))
             .overlay(alignment: .bottom) {
                 if showRemoteTip {
-                    RemoteTipCard {
-                        settings.hasSeenRemoteTip = true
-                        withAnimation { showRemoteTip = false }
-                    }
+                    RemoteTipCard(onDone: dismissRemoteTip)
                     .padding(.bottom, 60)
                     .transition(.opacity)
                 } else if showMenuHint {
@@ -121,6 +126,11 @@ struct TVContentView: View {
             }
     }
 
+    private func dismissRemoteTip() {
+        settings.hasSeenRemoteTip = true
+        withAnimation { showRemoteTip = false }
+    }
+
     /// Carina from the app bundle, which is always there.
     private var builtInPyramid: TilePyramid {
         TilePyramid(imageID: RomanImage.carina.id,
@@ -133,6 +143,8 @@ struct TVContentView: View {
 private struct RemoteTipCard: View {
     let onDone: () -> Void
     @FocusState private var buttonFocused: Bool
+    /// Seconds until the card closes on its own.
+    @State private var secondsLeft = 15
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
@@ -142,13 +154,23 @@ private struct RemoteTipCard: View {
             Text("Swiping needs touch turned on: in the Apple TV Settings app, go to Remotes and Devices and set the clickpad to Clickpad and Touch.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
-            Button("Got It", action: onDone)
-                .focused($buttonFocused)
+            Button(action: onDone) {
+                Text("Got It") + Text(verbatim: " (\(secondsLeft))")
+            }
+            .focused($buttonFocused)
         }
         .padding(40)
         .frame(maxWidth: 1100, alignment: .leading)
         .background(.regularMaterial, in: .rect(cornerRadius: 28))
         .onAppear { buttonFocused = true }
+        .task {
+            while secondsLeft > 0 {
+                try? await Task.sleep(for: .seconds(1))
+                guard !Task.isCancelled else { return }
+                secondsLeft -= 1
+            }
+            onDone()
+        }
     }
 }
 
